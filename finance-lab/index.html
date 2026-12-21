@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance Lab | Shabaka Hub</title>
+<link rel="icon" type="image/png" href="/assets/assets/images/lii-01-01.png">
+<meta name="claude:search" content="An interactive Finance Lab practice page for CMA students: choose a topic such as financial statements or budgeting and a session of 5, 10 or 15 questions, pick answers, and watch the statements or a budget worksheet update step by step with moving numbers and soft sounds, then see a score. White card on a warm grey page with navy and orange accents, styled like an animated explainer video. Similar to an accounting simulator or an interactive quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3f0,#0f1420);--card:light-dark(#fff,#161e2e);--ink:light-dark(#1e2936,#e8ecf3);--txt:light-dark(#2b2f36,#d5dbe5);
+--navy:light-dark(#1e3665,#a9c2f0);--navyf:#1e3665;--or:#f68027;--paleor:light-dark(#fde2c8,#4a3018);--paleor2:light-dark(#fabc82,#8a5524);--ortxt:light-dark(#c25a0c,#ffb070);
+--pale:light-dark(#e2ebf6,#20304d);--rowhl:light-dark(#dce7f4,#243a60);--blue:light-dark(#2e78be,#8cbcf0);
+--grey:light-dark(#7d838d,#98a1af);--border:light-dark(#c0c8cf,#33405a);--sep:light-dark(#e6e8ec,#273247);--todo:light-dark(#e1e6ee,#2a3550);--tip:light-dark(#eef2f7,#1b2539)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 Lato,Carlito,Calibri,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+
+/* site title bar (mock of shabakahub.com) */
+.bar{display:flex;align-items:center;gap:14px;padding:18px clamp(14px,3vw,28px);font-family:Roboto,Arial,sans-serif;color:var(--ink)}
+.bar .menu{width:40px;height:40px;border:0;background:none;display:grid;place-items:center}
+.bar nav{flex:1;display:flex;justify-content:center;gap:clamp(10px,2.4vw,34px);font-size:15px;font-weight:500}
+.bar nav a{color:inherit;text-decoration:none;padding:6px 2px;white-space:nowrap}
+.bar nav a.pill{background:linear-gradient(90deg,#f0703e,#f5ad48);color:#1b1b1b;border-radius:20px;padding:6px 26px}
+.bar nav a.on{color:var(--or);box-shadow:inset 0 -3px 0 var(--or)}
+.bar .ar{color:#f0703e;font-weight:700;font-size:17px}
+.bar .login{background:#111;color:#fff;border:0;border-radius:6px;padding:9px 14px;font-weight:500;font-size:13px}
+.bar .here{display:none;font-weight:700;color:var(--or)}
+@media(max-width:1080px){.bar nav{display:none}.bar .here{display:block;flex:1}}
+
+main{max-width:1180px;margin:0 auto;padding:8px clamp(12px,3vw,28px) 48px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.kick{color:var(--or);font:700 14px Roboto,Arial,sans-serif;letter-spacing:.22em}
+h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif;color:var(--ink)}
+.top p{margin:0;color:var(--grey)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{min-height:44px;border:1.5px solid var(--border);background:var(--card);border-radius:22px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--navy)}
+.tbtn[aria-pressed=true]{background:var(--pale);border-color:var(--pale)}
+
+.card{background:var(--card);border:2px solid var(--border);border-radius:8px;padding:clamp(14px,2.6vw,28px)}
+.head{display:flex;align-items:center;gap:16px;min-height:84px}
+.head .tx{flex:1}
+.head h2{margin:0;font:700 clamp(22px,2.8vw,30px)/1.15 Roboto,Arial,sans-serif;color:var(--ink)}
+.head .sub{color:var(--grey);font-size:clamp(15px,1.8vw,18px)}
+.ic{width:72px;height:72px;flex:none;border-radius:50%;background:var(--pale);display:grid;place-items:center}
+.ic svg{width:44px;height:44px}
+.swap{animation:swap .45s cubic-bezier(.2,.7,.3,1)}
+@keyframes swap{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.tag{display:inline-block;background:var(--pale);color:var(--blue);font-weight:700;border-radius:20px;padding:5px 16px;margin:6px 0 10px;font-family:Roboto,Arial,sans-serif;font-size:14px}
+.q{font-size:clamp(17px,2vw,20px);line-height:1.5;margin:0 0 6px;max-width:70ch}
+.q b{color:var(--navy)}
+.q .amt{background:var(--paleor);color:var(--ortxt);border-radius:4px;padding:0 5px;font-weight:900}
+
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+@media(max-width:700px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;min-height:56px;padding:10px 14px;border:2px solid var(--border);background:var(--card);border-radius:12px;font-size:16px;transition:border-color .2s,background .2s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--navy);transform:translateY(-1px)}
+.opt .L{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--pale);color:var(--navy)}
+.opt .mk{margin-inline-start:auto;flex:none;width:26px;height:26px}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.45}
+.opt.right{border-color:var(--navy);background:var(--rowhl)}
+.opt.right .L{background:var(--navyf);color:#fff}
+.opt.wrong{border-color:var(--or);background:var(--paleor)}
+.opt.wrong .L{background:var(--or);color:#fff}
+
+.turn{display:flex;align-items:center;gap:12px;margin:10px 0 2px;color:var(--navy);font-weight:700}
+.ring{width:46px;height:46px;position:relative;flex:none}
+.ring svg{width:46px;height:46px;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:15px}
+.verdict{display:none;align-items:center;gap:10px;margin:10px 0 2px;font-weight:900;font-size:18px}
+.verdict.ok{color:var(--navy)}.verdict.no{color:var(--ortxt)}
+
+.sts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px);margin-top:18px}
+@media(max-width:760px){.sts{grid-template-columns:minmax(0,1fr)}}
+.st{border:1.5px solid var(--sep);border-radius:12px;padding:14px 16px 10px}
+.st h3{margin:0;font:700 19px Roboto,Arial,sans-serif;color:var(--navy)}
+.st .per{color:var(--grey);font-size:14px;margin-bottom:6px}
+.grp{font:700 12.5px Roboto,Arial,sans-serif;letter-spacing:.14em;color:var(--grey);margin:10px 0 2px}
+.row{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:0 -8px;border-bottom:1px solid var(--sep);border-radius:6px;transition:background .35s;font-size:16.5px}
+.row>span:first-child{flex:1}
+.row b{font-weight:400;font-variant-numeric:tabular-nums;min-width:5.2em;text-align:end;display:inline-block}
+.row.tot{font-weight:900;color:var(--ink);border-bottom:0;border-top:2px solid var(--border);margin-top:2px}
+.row.tot b{font-weight:900}
+.row.big{background:var(--tip)}
+.row.hl{background:var(--rowhl)}
+.row.pop b{color:var(--ortxt);font-weight:900}
+.row .chip{font:700 13px Roboto,Arial,sans-serif;color:#fff;background:var(--or);border-radius:13px;padding:3px 10px;white-space:nowrap;animation:swap .35s}
+.row .chip.g{background:#9aa0a3}
+.row .chip.n{background:var(--navyf)}
+.slot{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.3,1)}
+.slot>div{overflow:hidden}
+.slot.open{grid-template-rows:1fr}
+.eq{display:none;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:12px;border-radius:12px;background:var(--rowhl);color:var(--navy);font-weight:900;font-size:clamp(16px,2vw,19px);text-align:center;flex-wrap:wrap}
+.eq.show{display:flex;animation:swap .45s}
+
+.pills{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:22px 0 14px}
+.pill{position:relative;height:38px;border-radius:19px;background:var(--todo);color:var(--grey);font:700 14px Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;white-space:nowrap}
+.pill i{position:absolute;inset:2px auto 2px 2px;width:0;border-radius:17px;background:var(--paleor2);transition:width linear}
+.pill em{position:relative;font-style:normal}
+.pill.cur{background:#fff7ee;color:#8a4a12}
+:root[data-theme=dark] .pill.cur{background:#3a2716;color:#ffd2a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pill.cur{background:#3a2716;color:#ffd2a8}}
+.pill.done{background:var(--or);color:#fff}
+.pill.done i{display:none}
+@media(max-width:640px){.pill .w{display:none}.pill{font-size:15px}}
+
+.box{border:2px solid var(--sep);border-radius:16px;padding:16px clamp(14px,2.4vw,24px) 18px;min-height:120px}
+.box .lab{font:700 13px Roboto,Arial,sans-serif;letter-spacing:.24em;color:var(--grey);margin-bottom:6px}
+.box .body{font-size:clamp(16px,1.9vw,19px);color:var(--txt)}
+.box ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.box li{display:flex;gap:10px;align-items:flex-start}
+.box li svg{flex:none;width:22px;height:22px;margin-top:3px}
+.box .tips li b{color:var(--blue);font-size:20px;width:22px;text-align:center}
+.after{display:none;gap:10px;flex-wrap:wrap;margin-top:16px}
+.after.show{display:flex}
+.cta{min-height:46px;border-radius:23px;padding:0 22px;font-weight:900;border:0;background:var(--or);color:#fff}
+.cta.alt{background:var(--pale);color:var(--navy)}
+.cta:disabled{opacity:.55;cursor:default}
+.foot{margin-top:14px;color:var(--grey);font-size:13.5px;text-align:end}
+
+.fly{position:fixed;left:0;top:0;z-index:50;pointer-events:none;font:900 17px Roboto,Arial,sans-serif;color:#fff;background:var(--or);border-radius:16px;padding:5px 13px;box-shadow:0 8px 24px rgba(246,128,39,.35);white-space:nowrap}
+.fly.n{background:var(--navyf);box-shadow:0 8px 24px rgba(30,54,101,.35)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.view{display:none}.view.on{display:block;animation:swap .45s cubic-bezier(.2,.7,.3,1)}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.topics{grid-template-columns:minmax(0,1fr)}}
+.topic{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.topic .th{display:flex;align-items:center;gap:14px}
+.topic .ic{width:60px;height:60px}.topic .ic svg{width:36px;height:36px}
+.topic h2{margin:0;font:700 22px/1.2 Roboto,Arial,sans-serif;color:var(--ink)}
+.topic p{margin:0;color:var(--txt)}
+.topic .meta{color:var(--grey);font-size:14px}
+.topic .soon{align-self:flex-start;background:var(--todo);color:var(--grey);font:700 13px Roboto,Arial,sans-serif;border-radius:14px;padding:4px 12px}
+.topic.off{opacity:.62}
+.counts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.counts span{color:var(--grey);font-size:14px;margin-inline-end:4px}
+.cnt{min-width:64px;min-height:44px;border-radius:22px;border:2px solid var(--navy);background:var(--card);color:var(--navy);font-weight:900;font-size:17px}
+.cnt:hover:not(:disabled){background:var(--navyf);color:#fff;border-color:var(--navyf)}
+.cnt:disabled{border-color:var(--todo);color:var(--grey);cursor:default}
+.note{color:var(--grey);font-size:14px;margin:14px 2px 0}
+
+.sbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.back{min-height:40px;border:0;background:var(--pale);color:var(--navy);border-radius:20px;padding:0 16px;font-weight:900}
+.sbar .tn{font:700 17px Roboto,Arial,sans-serif;color:var(--ink);flex:1}
+.sbar .qn,.sbar .sc{font-weight:900;color:var(--navy)}
+.sbar .sc{background:var(--tip);border-radius:16px;padding:4px 12px}
+.segs{display:flex;gap:4px;margin-bottom:6px}
+.seg{flex:1;height:8px;border-radius:4px;background:var(--todo);transition:background .3s}
+.seg.cur{background:var(--paleor2)}.seg.ok{background:var(--navyf)}.seg.no{background:var(--or)}
+:root[data-theme=dark] .seg.ok{background:#6f94d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg.ok{background:#6f94d8}}
+
+.panel{margin-top:18px}
+.ws .wrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 7.5em;align-items:center;gap:10px;padding:9px 10px;border-bottom:1px solid var(--sep);border-radius:6px;transition:background .35s;font-size:17px}
+.ws .wrow .ww{color:var(--grey);font-size:15px;opacity:0;transition:opacity .4s}
+.ws .wrow.done .ww{opacity:1}
+.ws .wrow b{text-align:end;font-variant-numeric:tabular-nums;color:var(--grey);font-weight:400}
+.ws .wrow.done b{color:var(--txt)}
+.ws .wrow.hl{background:var(--rowhl)}
+.ws .wrow.ans.done{background:var(--paleor);font-weight:900}
+.ws .wrow.ans.done b{color:var(--ortxt);font-weight:900}
+.ws .whead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 7.5em;gap:10px;padding:0 10px 4px;font:700 13px Roboto,Arial,sans-serif;letter-spacing:.14em;color:var(--grey)}
+.ws .whead span:last-child{text-align:end}
+@media(max-width:600px){.ws .wrow,.ws .whead{grid-template-columns:minmax(0,1fr) 6.5em}.ws .wrow .ww{grid-column:1;grid-row:2;font-size:14px}.ws .wrow b{grid-row:1/3;grid-column:2}.ws .whead span:nth-child(2){display:none}}
+.pills{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}
+
+.endc{text-align:center}
+.score{position:relative;width:150px;height:150px;margin:6px auto 8px}
+.score svg{width:150px;height:150px;transform:rotate(-90deg)}
+.score span{position:absolute;inset:0;display:grid;place-items:center;font:900 40px Roboto,Arial,sans-serif;color:var(--navy)}
+.endc h2{margin:6px 0 2px;font:700 clamp(26px,3.4vw,34px) Roboto,Arial,sans-serif;color:var(--ink)}
+.endc>p{margin:0 0 16px;color:var(--grey)}
+.rlist{list-style:none;padding:0;margin:0 auto 18px;max-width:560px;display:grid;gap:6px;text-align:start}
+.rlist li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--tip)}
+.rlist li svg{width:22px;height:22px;flex:none}
+.endc .after{justify-content:center}
+.st .none{color:var(--grey);font-size:14px;margin:8px 10px}
+
+.bar .logo img{display:block;width:54px;height:54px;object-fit:contain}
+.bar a.login{text-decoration:none;display:inline-block}
+.bar .menu{display:none;cursor:pointer}
+@media(max-width:1080px){.bar .menu{display:grid}.bar nav.open{display:flex;position:absolute;top:84px;left:12px;right:12px;z-index:40;flex-direction:column;gap:2px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.12)}.bar nav.open a{padding:12px 14px;border-radius:8px}.bar nav.open a.on{box-shadow:none;background:var(--paleor)}}
+.bar{position:relative}
+</style>
+</head>
+<body>
+<header class="bar">
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="16" viewBox="0 0 22 16"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2"/></svg></button>
+  <a class="logo" href="/#/home" aria-label="Shabaka Hub home"><img src="/assets/assets/images/lii-01-01.png" alt="Shabaka Hub" width="54" height="54"></a>
+  <span class="here">Finance Lab</span>
+  <nav aria-label="Site" id="nav">
+    <a href="/#/home">Home</a><a href="/#/category">Courses</a><a href="/#/all_instructors">Instructors</a><a href="/#/free_videos_categories">Videos</a><a href="/#/blender_models">Models</a>
+    <a href="/finance-lab/" class="on" aria-current="page">Finance Lab</a><a href="/#/about_us">About Us</a><a href="/#/contact_us">Contact</a>
+  </nav>
+  <a class="login" href="/#/login">Login To Course</a>
+</header>
+
+<main>
+  <div class="top">
+    <div>
+      <div class="kick">CMA PART 1 &nbsp;|&nbsp; PRACTICE</div>
+      <h1>Finance Lab</h1>
+      <p id="lead">Pick a topic and how many questions. Every answer comes with an animated walk-through.</p>
+    </div>
+    <div class="tools">
+      <button class="tbtn" id="snd" aria-pressed="true">Sound on</button>
+      <button class="tbtn" id="spd" aria-pressed="false">Slower</button>
+    </div>
+  </div>
+
+  <!-- topics -->
+  <section class="view on" id="home">
+    <div class="topics" id="topics"></div>
+    <p class="note">Questions rewritten from CMA practice material, with new numbers and fictional companies.</p>
+  </section>
+
+  <!-- a practice session -->
+  <section class="view" id="sess">
+    <div class="card" aria-live="polite">
+      <div class="sbar"><button class="back" id="back">← Topics</button><span class="tn" id="tname"></span><span class="qn" id="qnum"></span><span class="sc" id="score"></span></div>
+      <div class="segs" id="segs"></div>
+      <div class="head" id="head"><div class="tx"><h2 id="htitle"></h2><div class="sub" id="hsub"></div></div><div class="ic" id="hic"></div></div>
+      <span class="tag" id="qtag"></span>
+      <p class="q" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div class="turn" id="turn"><div class="ring"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="var(--todo)" stroke-width="5"/><circle id="arc" cx="23" cy="23" r="19" fill="none" stroke="var(--or)" stroke-width="5" stroke-dasharray="119.4" stroke-dashoffset="0" stroke-linecap="round"/></svg><span id="sec">30</span></div><span id="turnt">Your turn: pick an answer</span></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="panel" id="panel"></div>
+      <div class="pills" id="pills"></div>
+      <div class="box"><div class="lab" id="blab"></div><div class="body" id="bbody"></div></div>
+      <div class="after" id="after">
+        <button class="cta" id="next">Next question</button>
+        <button class="cta alt" id="replay">Watch the steps again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- end of session -->
+  <section class="view" id="end">
+    <div class="card endc">
+      <div class="score"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--todo)" stroke-width="12"/><circle id="earc" cx="75" cy="75" r="62" fill="none" stroke="var(--or)" stroke-width="12" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.3,1)"/></svg><span id="enum"></span></div>
+      <h2 id="etitle"></h2>
+      <p id="esub"></p>
+      <ul class="rlist" id="rlist"></ul>
+      <div class="after show">
+        <button class="cta" id="again">Practice this topic again</button>
+        <button class="cta alt" id="home2">Choose another topic</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = (n, dp = 0) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const sgn = n => (n < 0 ? '−' : '+') + fmt(Math.abs(n));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- icons, same family as the explainer videos ---------- */
+const NV = '#1e3665', OR = '#f68027';
+const ICON = {
+  doc: `<rect x="11" y="5" width="22" height="34" rx="4" fill="none" stroke="${NV}" stroke-width="3"/><path d="M16 15h12M16 22h12M16 29h12" stroke="${NV}" stroke-width="2.6" stroke-linecap="round"/>`,
+  check: `<circle cx="22" cy="22" r="18" fill="${NV}"/><path d="M14 22l6 6 11-12" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  arrow: `<path d="M22 32V8M13 17l9-9 9 9" fill="none" stroke="${NV}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 39h24" stroke="${OR}" stroke-width="3.4" stroke-linecap="round"/>`,
+  stack: `<rect x="3" y="9" width="38" height="12" rx="6" fill="${OR}"/><rect x="3" y="25" width="38" height="12" rx="6" fill="${NV}"/>`,
+  chart: `<path d="M6 5v33h34" fill="none" stroke="${NV}" stroke-width="3" stroke-linecap="round"/><path d="M12 14l9 8 7-4 10 12" fill="none" stroke="${OR}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  scale: `<path d="M22 6v32M5 14h34M13 39h18" stroke="${NV}" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="25" r="6.5" fill="${OR}"/><circle cx="36" cy="25" r="6.5" fill="${NV}"/>`,
+  bulb: `<circle cx="22" cy="18" r="13" fill="${OR}"/><rect x="15" y="32" width="14" height="8" rx="3" fill="${NV}"/>`,
+  pct: `<circle cx="22" cy="22" r="18" fill="${NV}"/><text x="22" y="29" text-anchor="middle" font-family="Arial" font-weight="700" font-size="21" fill="#fff">%</text>`,
+  cal: `<rect x="5" y="9" width="34" height="30" rx="4" fill="none" stroke="${NV}" stroke-width="3"/><path d="M5 18h34" stroke="${NV}" stroke-width="3"/><path d="M14 5v8M30 5v8" stroke="${OR}" stroke-width="3.4" stroke-linecap="round"/>`
+};
+const svgIcon = k => `<svg viewBox="0 0 44 44" aria-hidden="true">${ICON[k]}</svg>`;
+const OKMARK = `<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="${NV}"/><path d="M7.5 13.5l3.6 3.6 7-7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const XMARK = `<svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="${OR}"/><path d="M8.5 8.5l9 9M17.5 8.5l-9 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+
+/* =====================================================================
+   QUESTIONS, rewritten from the user's CMA practice bank with new
+   companies, new wording and slightly changed numbers.
+   Amounts in the question text are marked with A(key, text); the
+   animation flies numbers out of those marks.
+   Option 0 is always the right one; options are shuffled on screen.
+   Each line: [key, label, working, value, decimals, isAnswer]
+   Line keys: l.. worksheet line, b.. balance sheet line, i.. income
+   statement line. A fill names its line and the sources that feed it.
+   ===================================================================== */
+const A = (k, t) => `<span class="amt" data-k="${k}">${t}</span>`;
+
+const FS_Q = [
+  { short: 'Change in cash from projected statements', tag: 'Projected cash flow', src: '2.4.173',
+    q: `Cedar Co.\u2019s projected statements for next year show net income of ${A('a', '110,000')}, capital spending of ${A('b', '55,000')}, an increase in working capital of ${A('c', '25,000')}, and depreciation of ${A('d', '18,000')}. <b>By how much will cash go up?</b>`,
+    opts: [['48,000', 'Net income, plus depreciation, less the capital spending and the extra working capital.'], ['103,000', 'This leaves out the 55,000 of capital spending.'], ['172,000', 'This flips every sign: it adds the spending and takes away depreciation.'], ['30,000', 'This forgets to add back depreciation, which uses no cash.']],
+    lines: [['i1', 'Net income', 'from the question', 110000], ['i2', '+ Depreciation (no cash)', 'added back', 18000],
+      ['b1', '− Capital spending', 'new equipment', 55000], ['b2', '− More working capital', 'cash tied up', 25000], ['b3', 'Increase in cash', '110,000 + 18,000 − 55,000 − 25,000', 48000, 0, 1]],
+    steps: [{ p: 'Profit', t: 'Start from profit', s: 'Add back what used no cash', ic: 'chart', lab: 'THE INCOME STATEMENT', txt: 'Net income counts depreciation as a cost, but no cash left for it, so it goes back in.', fills: [['i1', ['a']], ['i2', ['d']]] },
+      { p: 'Balance', t: 'Balance sheet changes', s: 'Spending and working capital use cash', ic: 'stack', lab: 'THE BALANCE SHEET', txt: 'Buying equipment and building up working capital both take cash out.', fills: [['b1', ['b']], ['b2', ['c']]] },
+      { p: 'Cash', t: 'The change in cash', s: 'Put the pieces together', ic: 'arrow', lab: 'THE ANSWER', txt: 'Cash rises by 48,000.', fills: [['b3', ['i1', 'i2', 'b1', 'b2']]] }],
+    tip: 'Cash change = net income + non-cash costs − new spending − extra working capital.' },
+
+  { short: 'Cash paid for inventory', tag: 'Projected cash payments', src: '2.3.100',
+    q: `Delta Traders projects sales of ${A('a', '2,500,000')} with a gross margin of ${A('b', '40%')}. Inventory will fall by ${A('c', '50,000')} and accounts payable will fall by ${A('d', '90,000')}. <b>How much cash will it pay for inventory?</b>`,
+    opts: [['1,540,000', 'Cost of sales 1,500,000, less the inventory drop, plus the payables drop.'], ['960,000', 'This uses 40% of sales as the cost and gets both adjustments backwards.'], ['1,040,000', 'This uses 40% of sales as the cost of goods sold. The gross margin is the profit share, not the cost.'], ['1,460,000', 'This gets both the inventory and the payables adjustments backwards.']],
+    lines: [['i1', 'Sales', 'from the question', 2500000], ['i2', 'Cost of goods sold (60%)', '2,500,000 × 60%', 1500000],
+      ['b1', '− Inventory decrease', 'goods already on hand', 50000], ['b2', 'Purchases', '1,500,000 − 50,000', 1450000], ['b3', '+ Payables decrease', 'old bills paid off', 90000], ['b4', 'Cash paid for inventory', '1,450,000 + 90,000', 1540000, 0, 1]],
+    steps: [{ p: 'Cost', t: 'Cost of goods sold', s: 'Sales × (1 − gross margin)', ic: 'pct', lab: 'THE INCOME STATEMENT', txt: 'A 40% gross margin means goods cost 60% of sales.', fills: [['i1', ['a']], ['i2', ['i1', 'b']]] },
+      { p: 'Buy', t: 'Purchases', s: 'Less inventory means fewer purchases', ic: 'stack', lab: 'INVENTORY', txt: 'Some goods sold came from stock, so purchases are 50,000 lower than cost of sales.', fills: [['b1', ['c']], ['b2', ['i2', 'b1']]] },
+      { p: 'Pay', t: 'Cash paid', s: 'Fewer payables means more cash out', ic: 'arrow', lab: 'THE ANSWER', txt: 'Paying down suppliers adds 90,000 to the cash paid.', fills: [['b3', ['d']], ['b4', ['b2', 'b3']]] }],
+    tip: 'Inventory changes turn cost of sales into purchases. Payables changes turn purchases into cash paid.' },
+
+  { short: 'Direct labor from cost of goods sold', tag: 'Cost of goods manufactured', src: '2.3.141',
+    q: `Palm Planters budgets cost of goods sold of ${A('a', '420,000')}, direct materials used of ${A('b', '105,000')}, beginning finished goods of ${A('c', '12,000')} and ending finished goods of ${A('d', '24,000')}. There is no work in process. Overhead is ${A('e', 'twice')} direct labor. <b>What is the direct labor budget?</b>`,
+    opts: [['109,000', 'Labor plus overhead is 327,000, and labor is one third of it.'], ['327,000', 'This is labor and overhead together.'], ['218,000', 'This is the overhead.'], ['163,500', 'This treats overhead as equal to labor, not twice labor.']],
+    lines: [['i1', 'Cost of goods sold', 'from the question', 420000], ['b1', '+ Ending finished goods', 'still on the shelf', 24000], ['b2', '− Beginning finished goods', 'made last year', 12000],
+      ['i2', 'Cost of goods manufactured', '420,000 + 24,000 − 12,000', 432000], ['i3', '− Direct materials', 'from the question', 105000], ['i4', 'Labor + overhead', '432,000 − 105,000', 327000], ['i5', 'Direct labor', '327,000 ÷ 3', 109000, 0, 1]],
+    steps: [{ p: 'Made', t: 'Cost of goods made', s: 'Sold + ending stock − beginning stock', ic: 'stack', lab: 'FINISHED GOODS', txt: 'What was made this year is what was sold, plus what is left, less what was there at the start.', fills: [['i1', ['a']], ['b1', ['d']], ['b2', ['c']], ['i2', ['i1', 'b1', 'b2']]] },
+      { p: 'Split', t: 'Take out materials', s: 'The rest is labor and overhead', ic: 'doc', lab: 'CONVERSION COST', txt: 'Materials were 105,000, so labor and overhead together were 327,000.', fills: [['i3', ['b']], ['i4', ['i2', 'i3']]] },
+      { p: 'Labor', t: 'Find the labor', s: 'Labor + 2 × labor = 3 × labor', ic: 'pct', lab: 'THE ANSWER', txt: 'Overhead is twice labor, so labor is one third of 327,000.', fills: [['i5', ['i4', 'e']]] }],
+    tip: 'Work back from cost of goods sold through the finished goods inventory.' },
+
+  { short: 'Cash change with a net loss', tag: 'Projected cash flow', src: '2.3.98',
+    q: `Harbor Co. budgets a net loss of ${A('a', '110,000')} for August. Payables rise ${A('b', '45,000')}, receivables fall ${A('c', '70,000')}, depreciation is ${A('d', '40,000')}, and a warranty cost of ${A('e', '12,000')} is accrued. It also buys equipment for ${A('f', '20,000')} on 90-day credit. Inventory does not change. <b>What is the change in cash?</b>`,
+    opts: [['57,000 increase', 'The loss, plus the costs that use no cash, plus the payables rise and the receivables drop.'], ['13,000 decrease', 'This leaves out the 70,000 drop in receivables.'], ['25,000 decrease', 'This leaves out both the warranty accrual and the receivables drop.'], ['37,000 increase', 'The equipment is bought on credit, so it uses no cash in August.']],
+    lines: [['i1', 'Net loss', 'from the question', -110000], ['i2', '+ Depreciation', 'no cash', 40000], ['i3', '+ Warranty cost accrued', 'no cash yet', 12000],
+      ['b1', '+ Payables increase', 'bills not yet paid', 45000], ['b2', '+ Receivables decrease', 'customers paid', 70000], ['b3', 'Equipment on credit', 'no cash in August', 0], ['b4', 'Change in cash', '−110,000 + 40,000 + 12,000 + 45,000 + 70,000', 57000, 0, 1]],
+    steps: [{ p: 'Loss', t: 'Start from the loss', s: 'Add back costs that used no cash', ic: 'chart', lab: 'THE INCOME STATEMENT', txt: 'Depreciation and the warranty accrual lowered profit but did not use cash.', fills: [['i1', ['a']], ['i2', ['d']], ['i3', ['e']]] },
+      { p: 'Balance', t: 'Balance sheet changes', s: 'Which ones bring cash in?', ic: 'stack', lab: 'THE BALANCE SHEET', txt: 'Higher payables keep cash in. Lower receivables mean customers paid. Equipment on credit moves no cash.', fills: [['b1', ['b']], ['b2', ['c']], ['b3', ['f']]] },
+      { p: 'Cash', t: 'The change in cash', s: 'Add it all up', ic: 'arrow', lab: 'THE ANSWER', txt: 'Cash goes up by 57,000, even with a loss.', fills: [['b4', ['i1', 'i2', 'i3', 'b1', 'b2']]] }],
+    tip: 'A loss can still bring in cash when non-cash costs and working capital move the right way.' },
+
+  { short: 'Cost of goods sold from inventories', tag: 'Cost of goods sold', src: '3.3.94',
+    q: `For January, Apex Co. had finished goods of ${A('j', '120,000')} at the start and ${A('k', '115,000')} at the end, work in process of ${A('h', '230,000')} and ${A('i', '245,000')}, and materials of ${A('a', '130,000')} and ${A('e', '120,000')}. It bought materials for ${A('b', '190,000')}, with returns of ${A('c', '2,000')} and freight-in of ${A('d', '4,000')}. Direct labor was ${A('f', '300,000')}. Overhead is applied at ${A('g', '60%')} of direct labor; actual overhead was 178,000 and the difference is deferred. <b>What is cost of goods sold?</b>`,
+    opts: [['672,000', 'Cost of goods manufactured 667,000, plus the 5,000 drop in finished goods.'], ['697,000', 'This adds the rise in work in process instead of taking it away.'], ['682,000', 'This stops at manufacturing cost and ignores both inventory changes.'], ['662,000', 'This gets the finished goods change backwards.']],
+    lines: [['b1', 'Direct materials used', '130,000 + 190,000 − 2,000 + 4,000 − 120,000', 202000], ['i1', '+ Direct labor', 'from the question', 300000], ['i2', '+ Overhead applied', '300,000 × 60%', 180000],
+      ['i3', 'Manufacturing cost', '202,000 + 300,000 + 180,000', 682000], ['b2', 'Work in process change', '230,000 − 245,000', -15000], ['i4', 'Cost of goods manufactured', '682,000 − 15,000', 667000],
+      ['b3', 'Finished goods change', '120,000 − 115,000', 5000], ['i5', 'Cost of goods sold', '667,000 + 5,000', 672000, 0, 1]],
+    steps: [{ p: 'Inputs', t: 'Manufacturing cost', s: 'Materials + labor + applied overhead', ic: 'stack', lab: 'THIS MONTH\u2019S COST', txt: 'Use applied overhead, not actual: the difference is deferred to year-end.', fills: [['b1', ['a', 'b', 'c', 'd', 'e']], ['i1', ['f']], ['i2', ['f', 'g']], ['i3', ['b1', 'i1', 'i2']]] },
+      { p: 'WIP', t: 'Work in process', s: 'More left unfinished means less finished', ic: 'doc', lab: 'WORK IN PROCESS', txt: 'Work in process rose 15,000, so that much was not finished this month.', fills: [['b2', ['h', 'i']], ['i4', ['i3', 'b2']]] },
+      { p: 'Sold', t: 'Finished goods', s: 'Less on the shelf means more sold', ic: 'arrow', lab: 'THE ANSWER', txt: 'Finished goods fell 5,000, so cost of goods sold is 5,000 more than what was made.', fills: [['b3', ['j', 'k']], ['i5', ['i4', 'b3']]] }],
+    tip: 'Follow the cost: materials, then work in process, then finished goods, then sold.' },
+
+  { short: 'Absorption costing operating income', tag: 'Absorption costing', src: '5.1.20',
+    q: `In its first year Orion Inc. made ${A('a', '200,000')} units with variable manufacturing cost of ${A('b', '30')} per unit and fixed manufacturing cost of ${A('c', '640,000')}. Selling and admin costs were ${A('d', '420,000')}. It sold ${A('e', '125,000')} units at ${A('f', '40')} each. <b>What is operating income under absorption costing?</b>`,
+    opts: [['430,000', 'Gross profit 850,000 less 420,000 of selling and admin.'], ['190,000', 'This is variable costing income, which expenses all the fixed overhead.'], ['850,000', 'This is gross profit, before selling and admin costs.'], ['587,500', 'This also holds back part of selling and admin in inventory. Those costs are always expensed.']],
+    lines: [['i1', 'Sales', '125,000 × 40', 5000000], ['b1', 'Cost per unit made', '30 + 640,000 ÷ 200,000', 33.2, 2], ['i2', '− Cost of goods sold', '125,000 × 33.20', 4150000],
+      ['b2', 'Ending inventory', '75,000 × 33.20', 2490000], ['i3', 'Gross profit', '5,000,000 − 4,150,000', 850000], ['i4', '− Selling and admin', 'always expensed', 420000], ['i5', 'Operating income', '850,000 − 420,000', 430000, 0, 1]],
+    steps: [{ p: 'Unit', t: 'Full cost per unit', s: 'Fixed overhead is spread over units made', ic: 'pct', lab: 'UNIT COST', txt: 'Under absorption costing each unit carries 3.20 of fixed overhead on top of its 30 of variable cost.', fills: [['b1', ['b', 'c', 'a']]] },
+      { p: 'Sold', t: 'Units sold and units kept', s: 'Some fixed cost stays in inventory', ic: 'stack', lab: 'THE TWO STATEMENTS', txt: 'Units sold go to cost of goods sold. The 75,000 unsold units go to the balance sheet.', fills: [['i1', ['e', 'f']], ['i2', ['e', 'b1']], ['b2', ['b1']]] },
+      { p: 'Income', t: 'Operating income', s: 'Gross profit less period costs', ic: 'arrow', lab: 'THE ANSWER', txt: 'Selling and admin costs are period costs, so all 420,000 is expensed.', fills: [['i3', ['i1', 'i2']], ['i4', ['d']], ['i5', ['i3', 'i4']]] }],
+    tip: 'Absorption costing parks some fixed overhead in ending inventory.' },
+
+  { short: 'Absorption vs variable costing gap', tag: 'Absorption costing', src: '5.1.18',
+    q: `Valmor Co. applies fixed manufacturing overhead at ${A('a', '6.00')} per unit. It started the year with ${A('b', '30,000')} units in finished goods, made ${A('c', '132,000')} units and sold ${A('d', '126,000')}. <b>By how much does absorption costing income differ from variable costing income?</b>`,
+    opts: [['36,000', 'Inventory grew by 6,000 units, each holding 6.00 of fixed overhead.'], ['6,000', 'This is the change in units, not in money.'], ['180,000', 'This uses the beginning inventory, not the change in inventory.'], ['756,000', 'This is the fixed overhead on the units sold.']],
+    lines: [['b1', 'Beginning units', 'from the question', 30000], ['b2', '+ Units made', 'from the question', 132000], ['b3', '− Units sold', 'from the question', 126000],
+      ['b4', 'Ending units', '30,000 + 132,000 − 126,000', 36000], ['b5', 'Increase in units', '36,000 − 30,000', 6000], ['i1', 'Income gap', '6,000 × 6.00', 36000, 0, 1]],
+    steps: [{ p: 'Units', t: 'How much inventory grew', s: 'Made more than it sold', ic: 'stack', lab: 'INVENTORY', txt: 'Inventory grew by 6,000 units.', fills: [['b1', ['b']], ['b2', ['c']], ['b3', ['d']], ['b4', ['b1', 'b2', 'b3']], ['b5', ['b4', 'b1']]] },
+      { p: 'Gap', t: 'Fixed overhead held back', s: 'Units added × fixed rate', ic: 'arrow', lab: 'THE ANSWER', txt: 'Absorption costing keeps 6.00 of fixed overhead in each extra unit, so its income is 36,000 higher.', fills: [['i1', ['b5', 'a']]] }],
+    tip: 'Inventory up: absorption income is higher. Inventory down: it is lower.' },
+
+  { short: 'Projected gross profit', tag: 'Pro forma income statement', src: '2.4.198',
+    q: `Stor-All budgets December sales of ${A('a', '530,000')}. Cost of goods sold is ${A('b', '80%')} of sales. Receivables on November 30 are 150,000. <b>What is projected gross profit for December?</b>`,
+    opts: [['106,000', 'Gross profit is the other 20% of sales.'], ['424,000', 'This is cost of goods sold.'], ['136,000', 'This takes 20% of sales plus the old receivables. Receivables are not profit.'], ['530,000', 'This is sales, before any cost.']],
+    lines: [['i1', 'Sales', 'from the question', 530000], ['i2', '− Cost of goods sold', '530,000 × 80%', 424000], ['i3', 'Gross profit', '530,000 − 424,000', 106000, 0, 1],
+      ['b1', 'Receivables', 'not part of profit', 150000]],
+    steps: [{ p: 'Cost', t: 'Cost of goods sold', s: '80% of sales', ic: 'pct', lab: 'THE INCOME STATEMENT', txt: 'Cost of goods sold is 80% of December sales.', fills: [['i1', ['a']], ['i2', ['i1', 'b']]] },
+      { p: 'Profit', t: 'Gross profit', s: 'Sales less cost of goods sold', ic: 'arrow', lab: 'THE ANSWER', txt: 'The receivables sit on the balance sheet and play no part in profit.', fills: [['b1', ['i1']], ['i3', ['i1', 'i2']]] }],
+    tip: 'Gross profit comes from the income statement only.' },
+
+  { short: 'Projected accounts payable', tag: 'Pro forma balance sheet', src: '2.4.197',
+    q: `Stor-All budgets sales of ${A('a', '530,000')} for December and ${A('b', '510,000')} for January. Cost of goods sold is ${A('c', '80%')} of sales, and parts are ${A('d', '40%')} of cost of goods sold. It buys ${A('e', '80%')} of the parts in the month before the sale and ${A('f', '20%')} in the month of sale, and pays the month after buying. <b>What are accounts payable on December 31?</b>`,
+    opts: [['164,480', 'December buys 20% of December parts and 80% of January parts.'], ['332,800', 'This adds all of December\u2019s and January\u2019s parts.'], ['169,600', 'This is December\u2019s parts.'], ['424,000', 'This is December\u2019s cost of goods sold.']],
+    lines: [['i1', 'December cost of goods sold', '530,000 × 80%', 424000], ['i2', 'December parts', '424,000 × 40%', 169600], ['b1', 'Bought in Dec for Dec', '169,600 × 20%', 33920],
+      ['i3', 'January parts', '510,000 × 80% × 40%', 163200], ['b2', 'Bought in Dec for Jan', '163,200 × 80%', 130560], ['b3', 'Payables on Dec 31', '33,920 + 130,560', 164480, 0, 1]],
+    steps: [{ p: 'Dec', t: 'Parts for December', s: '20% are bought in December', ic: 'cal', lab: 'DECEMBER PARTS', txt: 'December needs 169,600 of parts, and 20% of them are bought in December.', fills: [['i1', ['a', 'c']], ['i2', ['i1', 'd']], ['b1', ['i2', 'f']]] },
+      { p: 'Jan', t: 'Parts for January', s: '80% are bought a month early', ic: 'cal', lab: 'JANUARY PARTS', txt: 'January needs 163,200 of parts, and 80% of them are bought in December.', fills: [['i3', ['b', 'c', 'd']], ['b2', ['i3', 'e']]] },
+      { p: 'Owed', t: 'What is still owed', s: 'December purchases are paid in January', ic: 'arrow', lab: 'THE ANSWER', txt: 'Everything bought in December is unpaid on December 31.', fills: [['b3', ['b1', 'b2']]] }],
+    tip: 'When bills are paid next month, payables equal this month\u2019s purchases.' },
+
+  { short: 'Pro forma income before tax', tag: 'Pro forma income statement', src: '2.4.200',
+    q: `Kimball Sports budgets December sales of ${A('a', '230,000')} with a gross margin of ${A('b', '25%')}. It collects 60% in the month of sale and 38% the next month; the rest is never collected. Cash expenses are ${A('c', '23,000')} a month, and yearly depreciation is ${A('d', '222,000')}. <b>What is December income before tax?</b>`,
+    opts: [['11,400', 'Gross profit 57,500, less cash expenses, depreciation and bad debts.'], ['34,500', 'This leaves out depreciation and bad debts.'], ['29,900', 'This leaves out depreciation.'], ['16,000', 'This leaves out the 2% bad debts.']],
+    lines: [['i1', 'Sales', 'from the question', 230000], ['i2', 'Gross profit', '230,000 × 25%', 57500], ['i3', '− Cash expenses', 'from the question', 23000],
+      ['i4', '− Depreciation', '222,000 ÷ 12', 18500], ['b1', 'Allowance for bad debts', '230,000 × (100% − 60% − 38%)', 4600], ['i5', '− Bad debts', 'same 2%', 4600], ['i6', 'Income before tax', '57,500 − 23,000 − 18,500 − 4,600', 11400, 0, 1]],
+    steps: [{ p: 'Margin', t: 'Gross profit', s: '25% of sales', ic: 'pct', lab: 'GROSS PROFIT', txt: 'A 25% gross margin on 230,000 of sales gives 57,500.', fills: [['i1', ['a']], ['i2', ['i1', 'b']]] },
+      { p: 'Costs', t: 'Every cost of the month', s: 'Cash and non-cash', ic: 'stack', lab: 'EXPENSES', txt: 'Depreciation is one twelfth of the year. The 2% that will never be collected is a bad debt expense now.', fills: [['i3', ['c']], ['i4', ['d']], ['b1', ['i1']], ['i5', ['b1']]] },
+      { p: 'Income', t: 'Income before tax', s: 'Gross profit less all costs', ic: 'arrow', lab: 'THE ANSWER', txt: 'Accrual accounting counts the non-cash costs too.', fills: [['i6', ['i2', 'i3', 'i4', 'i5']]] }],
+    tip: 'Pro forma income includes non-cash costs like depreciation and bad debts.' },
+
+  { short: 'Projected ending inventory', tag: 'Pro forma balance sheet', src: '2.4.202',
+    q: `Kimball Sports budgets December sales of 230,000 and January sales of ${A('a', '210,000')}. Gross margin is ${A('b', '25%')}. It buys ${A('c', '80%')} of each month\u2019s goods in the month before and the rest in the month of sale. <b>What is inventory on December 31?</b>`,
+    opts: [['126,000', '80% of January\u2019s goods, valued at cost.'], ['168,000', 'This values the goods at selling price, not cost.'], ['157,500', 'This assumes all of January\u2019s goods are bought in December.'], ['160,500', 'This adds December\u2019s own purchases, which are already sold.']],
+    lines: [['i1', 'January sales', 'from the question', 210000], ['b1', 'Bought in Dec for Jan (at price)', '210,000 × 80%', 168000], ['b2', 'Inventory at cost', '168,000 × 75%', 126000, 0, 1]],
+    steps: [{ p: 'Stock', t: 'What is on the shelf', s: 'Goods bought early for January', ic: 'cal', lab: 'ON THE SHELF', txt: 'On December 31 the shelf holds the goods bought for January sales.', fills: [['i1', ['a']], ['b1', ['i1', 'c']]] },
+      { p: 'Cost', t: 'Value it at cost', s: 'Cost is 75% of price', ic: 'arrow', lab: 'THE ANSWER', txt: 'Inventory is shown at cost, so take away the 25% margin.', fills: [['b2', ['b1', 'b']]] }],
+    tip: 'Inventory goes on the balance sheet at cost, never at selling price.' },
+
+  { short: 'Projected accounts receivable', tag: 'Pro forma balance sheet', src: '2.4.164',
+    q: `Jasper Corp. starts the year with receivables of ${A('a', '840,000')}. It budgets total sales of ${A('b', '52,000,000')}, of which ${A('c', '5,200,000')} are cash sales, and collections from customers of ${A('d', '46,500,000')}. <b>What are receivables at year-end?</b>`,
+    opts: [['1,140,000', 'Opening balance, plus credit sales, less collections.'], ['300,000', 'This is only the credit sales over collections, without the opening balance.'], ['840,000', 'This is the opening balance.'], ['6,340,000', 'This forgets to take out the cash sales.']],
+    lines: [['i1', 'Total sales', 'from the question', 52000000], ['i2', '− Cash sales', 'never become receivables', 5200000], ['i3', 'Credit sales', '52,000,000 − 5,200,000', 46800000],
+      ['b1', 'Opening receivables', 'from the question', 840000], ['b2', '+ Credit sales', 'from the income statement', 46800000], ['b3', '− Collections', 'from the question', 46500000], ['b4', 'Closing receivables', '840,000 + 46,800,000 − 46,500,000', 1140000, 0, 1]],
+    steps: [{ p: 'Credit', t: 'Credit sales', s: 'Only credit sales create receivables', ic: 'chart', lab: 'THE INCOME STATEMENT', txt: 'Take the cash sales out of total sales.', fills: [['i1', ['b']], ['i2', ['c']], ['i3', ['i1', 'i2']]] },
+      { p: 'Roll', t: 'Roll the balance forward', s: 'Opening + credit sales − collections', ic: 'stack', lab: 'THE BALANCE SHEET', txt: 'Credit sales add to receivables and collections take them away.', fills: [['b1', ['a']], ['b2', ['i3']], ['b3', ['d']], ['b4', ['b1', 'b2', 'b3']]] }],
+    tip: 'Any balance rolls forward: opening + additions − reductions.' },
+
+  { short: 'Pro forma net income', tag: 'Pro forma income statement', src: '2.4.163',
+    q: `Jasper Corp. budgets sales of ${A('a', '52,000,000')} and sells ${A('b', '9,400,000')} units at a cost of ${A('c', '4.75')} each. Selling expense is ${A('d', '1,900,000')}, admin expense is ${A('e', '3,050,000')}, interest is ${A('f', '260,000')}, and the tax rate is ${A('g', '40%')}. <b>What is pro forma net income?</b>`,
+    opts: [['1,284,000', 'Income before tax 2,140,000, less 40% tax.'], ['1,440,000', 'This leaves out the interest expense.'], ['2,140,000', 'This is income before tax.'], ['2,400,000', 'This is operating income.']],
+    lines: [['i1', 'Sales', 'from the question', 52000000], ['i2', '− Cost of goods sold', '9,400,000 × 4.75', 44650000], ['i3', '− Selling and admin', '1,900,000 + 3,050,000', 4950000],
+      ['i4', 'Operating income', '52,000,000 − 44,650,000 − 4,950,000', 2400000], ['i5', '− Interest', 'from the question', 260000], ['i6', 'Income before tax', '2,400,000 − 260,000', 2140000], ['i7', 'Net income', '2,140,000 × (100% − 40%)', 1284000, 0, 1]],
+    steps: [{ p: 'Operate', t: 'Operating income', s: 'Sales less operating costs', ic: 'chart', lab: 'OPERATING INCOME', txt: 'Cost of goods sold is units sold × unit cost.', fills: [['i1', ['a']], ['i2', ['b', 'c']], ['i3', ['d', 'e']], ['i4', ['i1', 'i2', 'i3']]] },
+      { p: 'Interest', t: 'Income before tax', s: 'Take out interest', ic: 'stack', lab: 'FINANCING COST', txt: 'Interest comes after operating income.', fills: [['i5', ['f']], ['i6', ['i4', 'i5']]] },
+      { p: 'Tax', t: 'Net income', s: 'Keep 60% after tax', ic: 'pct', lab: 'THE ANSWER', txt: 'Tax takes 40% of income before tax.', fills: [['i7', ['i6', 'g']]] }],
+    tip: 'Read the income statement top to bottom: operating, then interest, then tax.' },
+
+  { short: 'Pro forma total equity', tag: 'Pro forma balance sheet', src: '2.4.171',
+    q: `Jasper Corp. starts the year with share capital and paid-in capital of ${A('a', '8,400,000')} and retained earnings of ${A('b', '1,200,000')}. It issues new shares for ${A('c', '420,000')}, earns net income of ${A('d', '1,284,000')} and pays dividends of ${A('e', '330,000')}. <b>What is total equity at year-end?</b>`,
+    opts: [['10,974,000', 'Opening equity, plus new shares and net income, less dividends.'], ['11,304,000', 'This leaves out the dividends.'], ['10,554,000', 'This leaves out the new shares.'], ['9,690,000', 'This leaves out the net income.']],
+    lines: [['b1', 'Opening share capital', 'from the question', 8400000], ['b2', '+ New shares', 'from the question', 420000], ['b3', 'Opening retained earnings', 'from the question', 1200000],
+      ['i1', 'Net income', 'from the income statement', 1284000], ['b4', '− Dividends', 'paid to owners', 330000], ['b5', 'Total equity', '8,400,000 + 420,000 + 1,200,000 + 1,284,000 − 330,000', 10974000, 0, 1]],
+    steps: [{ p: 'Capital', t: 'Paid-in capital', s: 'New shares add to it', ic: 'stack', lab: 'SHARE CAPITAL', txt: 'Money from new shares adds straight to equity.', fills: [['b1', ['a']], ['b2', ['c']]] },
+      { p: 'Earnings', t: 'Retained earnings', s: '+ net income − dividends', ic: 'chart', lab: 'RETAINED EARNINGS', txt: 'Net income flows from the income statement into retained earnings. Dividends take some out.', fills: [['b3', ['b']], ['i1', ['d']], ['b4', ['e']]] },
+      { p: 'Total', t: 'Total equity', s: 'Add it all up', ic: 'arrow', lab: 'THE ANSWER', txt: 'Total equity is 10,974,000.', fills: [['b5', ['b1', 'b2', 'b3', 'i1', 'b4']]] }],
+    tip: 'Net income links the income statement to equity on the balance sheet.' },
+
+  { short: 'Residual income of a division', tag: 'Performance measures', src: '8.5.85',
+    q: `Cove Co.\u2019s North division has sales of ${A('a', '620,000')}, variable costs of ${A('b', '370,000')}, traceable fixed costs of ${A('c', '62,000')} and average invested capital of ${A('d', '125,000')}. The required rate is ${A('e', '8%')}. <b>What is residual income?</b>`,
+    opts: [['178,000', 'Divisional income 188,000 less a 10,000 capital charge.'], ['188,000', 'This leaves out the capital charge.'], ['198,000', 'This adds the capital charge instead of taking it away.'], ['240,000', 'This leaves out the traceable fixed costs.']],
+    lines: [['i1', 'Sales', 'from the question', 620000], ['i2', '− Variable costs', 'from the question', 370000], ['i3', '− Traceable fixed costs', 'from the question', 62000],
+      ['i4', 'Divisional income', '620,000 − 370,000 − 62,000', 188000], ['b1', 'Invested capital', 'from the question', 125000], ['b2', 'Capital charge', '125,000 × 8%', 10000], ['i5', 'Residual income', '188,000 − 10,000', 178000, 0, 1]],
+    steps: [{ p: 'Income', t: 'Divisional income', s: 'Sales less the division\u2019s own costs', ic: 'chart', lab: 'THE INCOME STATEMENT', txt: 'Use the costs that belong to the division.', fills: [['i1', ['a']], ['i2', ['b']], ['i3', ['c']], ['i4', ['i1', 'i2', 'i3']]] },
+      { p: 'Charge', t: 'The capital charge', s: 'Capital × required rate', ic: 'pct', lab: 'THE BALANCE SHEET', txt: 'The division must earn at least 8% on the 125,000 it uses.', fills: [['b1', ['d']], ['b2', ['b1', 'e']]] },
+      { p: 'RI', t: 'Residual income', s: 'Income above the charge', ic: 'arrow', lab: 'THE ANSWER', txt: 'Residual income is what is left after the capital charge.', fills: [['i5', ['i4', 'b2']]] }],
+    tip: 'Residual income = income − (invested capital × required rate).' },
+
+  { short: 'Best measure of a segment', tag: 'Segment reporting', src: '8.2.39',
+    q: `A city sales segment reports sales of ${A('a', '960,000')}, variable costs of ${A('b', '430,000')} in total, fixed costs its manager controls of ${A('c', '160,000')}, fixed segment costs controlled by head office of ${A('d', '240,000')}, and fixed factory costs allocated to it of ${A('e', '110,000')}. <b>What is the best measure of the segment\u2019s economic performance?</b>`,
+    opts: [['130,000', 'All costs that belong to the segment, but not the allocated factory costs.'], ['370,000', 'This measures the manager, not the segment.'], ['20,000', 'This also takes away the allocated costs, which would exist without the segment.'], ['530,000', 'This is the contribution margin.']],
+    lines: [['i1', 'Sales', 'from the question', 960000], ['i2', '− Variable costs', 'from the question', 430000], ['i3', 'Contribution margin', '960,000 − 430,000', 530000],
+      ['i4', '− Manager\u2019s fixed costs', 'from the question', 160000], ['i5', 'Manager performance', '530,000 − 160,000', 370000], ['i6', '− Head office segment costs', 'still the segment\u2019s', 240000],
+      ['i7', 'Segment performance', '370,000 − 240,000', 130000, 0, 1], ['b1', 'Allocated factory costs', 'left out', 110000]],
+    steps: [{ p: 'Margin', t: 'Contribution margin', s: 'Sales less variable costs', ic: 'chart', lab: 'CONTRIBUTION', txt: 'Start with what the segment adds before fixed costs.', fills: [['i1', ['a']], ['i2', ['b']], ['i3', ['i1', 'i2']]] },
+      { p: 'Fixed', t: 'The segment\u2019s fixed costs', s: 'Both kinds belong to the segment', ic: 'stack', lab: 'FIXED COSTS', txt: 'Costs the manager controls and costs head office controls both exist because of the segment.', fills: [['i4', ['c']], ['i5', ['i3', 'i4']], ['i6', ['d']], ['i7', ['i5', 'i6']]] },
+      { p: 'Leave', t: 'Leave out allocations', s: 'They would exist anyway', ic: 'arrow', lab: 'THE ANSWER', txt: 'Allocated factory costs would not go away if the segment closed, so they stay out.', fills: [['b1', ['e']]] }],
+    tip: 'Judge a segment on its traceable costs. Judge its manager on the costs they control.' }
+];
+
+const BUD_Q = [
+  { short: 'Flexible budget for a mixed cost', tag: 'Flexible budgets', src: '2.1.25', ws: 'Split the cost, then flex it',
+    q: `Ridge Plant\u2019s power bill is a mixed cost. It was ${A('a', '20,400')} at ${A('b', '9,000')} units and ${A('c', '21,600')} at ${A('d', '10,000')} units. <b>What is the budget for ${A('e', '12,000')} units?</b>`,
+    opts: [['24,000', 'Fixed 9,600 plus 12,000 × 1.20 of variable cost.'], ['25,920', 'This treats the 10,000-unit bill as all variable.'], ['27,200', 'This treats the 9,000-unit bill as all variable.'], ['22,800', 'This adds only one step of 1,200 to the 10,000-unit bill.']],
+    lines: [['l1', 'Change in cost', '21,600 − 20,400', 1200], ['l2', 'Change in units', '10,000 − 9,000', 1000], ['l3', 'Variable rate per unit', '1,200 ÷ 1,000', 1.2, 2],
+      ['l4', 'Fixed part', '21,600 − 10,000 × 1.20', 9600], ['l5', 'Variable part at 12,000', '12,000 × 1.20', 14400], ['l6', 'Budget for 12,000 units', '9,600 + 14,400', 24000, 0, 1]],
+    steps: [{ p: 'Rate', t: 'Find the variable rate', s: 'Cost change ÷ unit change', ic: 'pct', lab: 'THE VARIABLE RATE', txt: 'Only the variable part changes with output.', fills: [['l1', ['c', 'a']], ['l2', ['d', 'b']], ['l3', ['l1', 'l2']]] },
+      { p: 'Fixed', t: 'Find the fixed part', s: 'Take the variable part out of the total', ic: 'stack', lab: 'THE FIXED PART', txt: 'At 10,000 units the variable part is 12,000, so the rest of the bill is fixed.', fills: [['l4', ['c', 'd', 'l3']]] },
+      { p: 'Flex', t: 'Flex to 12,000 units', s: 'The fixed part stays, the variable part grows', ic: 'arrow', lab: 'FLEX THE BUDGET', txt: 'Fixed costs stay at 9,600. The variable part grows to 12,000 × 1.20.', fills: [['l5', ['e', 'l3']], ['l6', ['l4', 'l5']]] }],
+    tip: 'Split a mixed cost into fixed and variable before you flex it.' },
+
+  { short: 'Flexible budget operating income', tag: 'Flexible budgets', src: '2.1.23', ws: 'Contribution per unit, then flex',
+    q: `Bolt Games budgeted ${A('a', '160,000')} games with revenue of ${A('b', '2,560,000')}, direct materials of ${A('c', '720,000')}, direct labor of ${A('d', '320,000')}, variable overhead of ${A('e', '480,000')}, fixed overhead of 260,000 and fixed selling and admin of 500,000, for operating income of ${A('f', '280,000')}. It actually sold ${A('g', '190,000')} games. <b>What is flexible budget operating income?</b>`,
+    opts: [['475,000', 'The extra 30,000 games each add 6.50 of contribution.'], ['280,000', 'This is the original budget, with no flexing.'], ['332,500', 'This spreads income per game over more games. Fixed costs do not grow.'], ['565,000', 'This treats variable overhead as fixed.']],
+    lines: [['l1', 'Price per game', '2,560,000 ÷ 160,000', 16, 2], ['l2', 'Variable cost per game', '(720,000 + 320,000 + 480,000) ÷ 160,000', 9.5, 2], ['l3', 'Contribution per game', '16.00 − 9.50', 6.5, 2],
+      ['l4', 'Extra games', '190,000 − 160,000', 30000], ['l5', 'Extra contribution', '30,000 × 6.50', 195000], ['l6', 'Flexible budget income', '280,000 + 195,000', 475000, 0, 1]],
+    steps: [{ p: 'Unit', t: 'Per-game figures', s: 'Price and variable cost per game', ic: 'pct', lab: 'PER GAME', txt: 'Each game brings 16.00 and costs 9.50 in variable cost, so it adds 6.50.', fills: [['l1', ['b', 'a']], ['l2', ['c', 'd', 'e']], ['l3', ['l1', 'l2']]] },
+      { p: 'Extra', t: 'The extra games', s: 'Only contribution grows', ic: 'stack', lab: 'EXTRA VOLUME', txt: 'Fixed costs stay the same, so each extra game adds its 6.50 to income.', fills: [['l4', ['g', 'a']], ['l5', ['l4', 'l3']]] },
+      { p: 'Flex', t: 'Flexible budget income', s: 'Old income + extra contribution', ic: 'arrow', lab: 'THE ANSWER', txt: 'Add the extra contribution to the original income.', fills: [['l6', ['f', 'l5']]] }],
+    tip: 'Flex variable items with volume. Keep fixed items the same.' },
+
+  { short: 'Parts to buy for production', tag: 'Direct materials budget', src: '2.3.146', ws: 'Units to make, then parts to buy',
+    q: `Toyland expects to sell ${A('a', '210,000')} dolls. It has ${A('b', '11,000')} dolls in stock and wants ${A('c', '14,000')} at year-end. Each doll needs ${A('d', '2')} shoes. It has ${A('e', '22,000')} loose shoes and wants ${A('f', '19,000')} at year-end. <b>How many shoes should it buy?</b>`,
+    opts: [['423,000', 'Shoes for 213,000 dolls, plus 19,000, less 22,000.'], ['417,000', 'This uses dolls sold, not dolls made.'], ['426,000', 'This ignores the stock of loose shoes.'], ['429,000', 'This gets the loose shoe stocks backwards.']],
+    lines: [['l1', 'Dolls to make', '210,000 + 14,000 − 11,000', 213000], ['l2', 'Shoes needed', '213,000 × 2', 426000], ['l3', '+ Ending shoe stock', 'from the question', 19000],
+      ['l4', '− Beginning shoe stock', 'already on hand', 22000], ['l5', 'Shoes to buy', '426,000 + 19,000 − 22,000', 423000, 0, 1]],
+    steps: [{ p: 'Make', t: 'Dolls to make', s: 'Sales + ending stock − beginning stock', ic: 'stack', lab: 'PRODUCTION', txt: 'Make enough dolls to sell and to raise the stock from 11,000 to 14,000.', fills: [['l1', ['a', 'c', 'b']]] },
+      { p: 'Use', t: 'Shoes used', s: 'Dolls made × 2', ic: 'pct', lab: 'SHOES USED', txt: 'Each doll made needs two shoes.', fills: [['l2', ['l1', 'd']]] },
+      { p: 'Buy', t: 'Shoes to buy', s: 'Adjust for the loose shoe stock', ic: 'arrow', lab: 'THE ANSWER', txt: 'Add the stock to keep and take away the stock already there.', fills: [['l3', ['f']], ['l4', ['e']], ['l5', ['l2', 'l3', 'l4']]] }],
+    tip: 'Materials follow production, not sales.' },
+
+  { short: 'Pounds of material to buy', tag: 'Direct materials budget', src: '2.3.118', ws: 'Units to make, then pounds to buy',
+    q: `A company budgets sales of ${A('a', '26,000')} units. Finished units in stock go from ${A('b', '15,000')} to ${A('c', '13,000')}. Each unit needs ${A('d', '4')} pounds of material, and material stock goes from ${A('e', '45,000')} pounds to ${A('f', '50,000')} pounds. <b>How many pounds should it buy?</b>`,
+    opts: [['101,000', 'Usage of 96,000 pounds plus the 5,000-pound build-up in stock.'], ['96,000', 'This is the usage, without the change in material stock.'], ['104,000', 'This uses sales and ignores both stocks.'], ['50,000', 'This is only the target material stock.']],
+    lines: [['l1', 'Units to make', '26,000 + 13,000 − 15,000', 24000], ['l2', 'Pounds used', '24,000 × 4', 96000], ['l3', '+ Ending material stock', 'from the question', 50000],
+      ['l4', '− Beginning material stock', 'already on hand', 45000], ['l5', 'Pounds to buy', '96,000 + 50,000 − 45,000', 101000, 0, 1]],
+    steps: [{ p: 'Make', t: 'Units to make', s: 'Finished stock falls, so make less', ic: 'stack', lab: 'PRODUCTION', txt: '2,000 of the units sold come from stock.', fills: [['l1', ['a', 'c', 'b']]] },
+      { p: 'Use', t: 'Pounds used', s: 'Units × 4 pounds', ic: 'pct', lab: 'MATERIAL USED', txt: 'Each unit made uses 4 pounds.', fills: [['l2', ['l1', 'd']]] },
+      { p: 'Buy', t: 'Pounds to buy', s: 'Add the stock build-up', ic: 'arrow', lab: 'THE ANSWER', txt: 'Material stock rises by 5,000 pounds, so buy that much more.', fills: [['l3', ['f']], ['l4', ['e']], ['l5', ['l2', 'l3', 'l4']]] }],
+    tip: 'Do the finished goods first, then the materials.' },
+
+  { short: 'Collections two months out', tag: 'Cash collections', src: '2.4.157', ws: 'Collections by month of sale',
+    q: `Trent Co. budgets credit sales of ${A('a', '125,000')} for July, ${A('b', '210,000')} for August and 200,000 for September. It collects ${A('c', '60%')} the month after the sale and ${A('d', '36%')} the second month; 4% is never collected. <b>How much will it collect in September?</b>`,
+    opts: [['171,000', '36% of July plus 60% of August.'], ['150,600', 'This swaps the two percentages.'], ['198,000', 'This uses August and September sales.'], ['195,600', 'This uses August and September sales and swaps the percentages.']],
+    lines: [['l1', 'From July sales', '125,000 × 36%', 45000], ['l2', 'From August sales', '210,000 × 60%', 126000], ['l3', 'September collections', '45,000 + 126,000', 171000, 0, 1]],
+    steps: [{ p: 'July', t: 'Two months back', s: 'July sales pay 36% in September', ic: 'cal', lab: 'JULY SALES', txt: 'Nothing is collected in the month of sale. July\u2019s second payment comes in September.', fills: [['l1', ['a', 'd']]] },
+      { p: 'Aug', t: 'One month back', s: 'August sales pay 60% in September', ic: 'cal', lab: 'AUGUST SALES', txt: 'August\u2019s first payment comes in September.', fills: [['l2', ['b', 'c']]] },
+      { p: 'Total', t: 'Add them up', s: 'September sales pay nothing yet', ic: 'arrow', lab: 'THE ANSWER', txt: 'September\u2019s own sales are collected later.', fills: [['l3', ['l1', 'l2']]] }],
+    tip: 'Line up each month of sales with the month its cash arrives.' },
+
+  { short: 'Collections from four months of sales', tag: 'Cash collections', src: '2.4.174', ws: 'Collections by month of sale',
+    q: `Birchwood collects ${A('e', '70%')} of credit sales in the month of sale, ${A('f', '15%')} the next month, ${A('g', '10%')} the month after and ${A('h', '4%')} the third month after; 1% is never collected. Credit sales are ${A('a', '80,000')} in January, ${A('b', '90,000')} in February, ${A('c', '110,000')} in March and ${A('d', '120,000')} in April. <b>How much will it collect in April?</b>`,
+    opts: [['112,700', 'Four months of sales each pay their share in April.'], ['84,000', 'This counts only April sales.'], ['118,800', 'This is 99% of April sales.'], ['109,500', 'This leaves out January sales.']],
+    lines: [['l1', 'April sales × 70%', '120,000 × 70%', 84000], ['l2', 'March sales × 15%', '110,000 × 15%', 16500], ['l3', 'February sales × 10%', '90,000 × 10%', 9000],
+      ['l4', 'January sales × 4%', '80,000 × 4%', 3200], ['l5', 'April collections', '84,000 + 16,500 + 9,000 + 3,200', 112700, 0, 1]],
+    steps: [{ p: 'Apr', t: 'This month', s: '70% of April sales', ic: 'cal', lab: 'APRIL SALES', txt: 'Most of April\u2019s sales are collected in April.', fills: [['l1', ['d', 'e']]] },
+      { p: 'Older', t: 'Older months', s: 'Each pays a smaller share', ic: 'cal', lab: 'EARLIER SALES', txt: 'March, February and January each still pay something in April.', fills: [['l2', ['c', 'f']], ['l3', ['b', 'g']], ['l4', ['a', 'h']]] },
+      { p: 'Total', t: 'Add them up', s: 'Four months feed April', ic: 'arrow', lab: 'THE ANSWER', txt: 'April cash comes from four months of sales.', fills: [['l5', ['l1', 'l2', 'l3', 'l4']]] }],
+    tip: 'Count back as many months as the collection pattern runs.' },
+
+  { short: 'Purchases with inventory at cost', tag: 'Merchandise purchases budget', src: '2.3.147', ws: 'Work at cost, not at selling price',
+    q: `Marlow Distributors keeps inventory equal to ${A('a', '15%')} of next month\u2019s sales at cost. Cost is ${A('b', '60%')} of selling price. Sales are forecast at ${A('c', '620,000')} for July and ${A('d', '680,000')} for August. Inventory on June 30 is 55,800. <b>What are budgeted purchases for July?</b>`,
+    opts: [['377,400', 'July cost of sales 372,000, plus 61,200 ending stock, less 55,800 opening stock.'], ['372,000', 'This is July sales at cost, with no stock change.'], ['366,600', 'This gets the opening and ending stock backwards.'], ['629,000', 'This works at selling prices, not at cost.']],
+    lines: [['l1', 'July sales at cost', '620,000 × 60%', 372000], ['l2', '+ Ending stock (August)', '680,000 × 60% × 15%', 61200], ['l3', '− Opening stock (July)', '372,000 × 15%', 55800],
+      ['l4', 'July purchases', '372,000 + 61,200 − 55,800', 377400, 0, 1]],
+    steps: [{ p: 'Cost', t: 'Sales at cost', s: 'Price × 60%', ic: 'pct', lab: 'COST OF SALES', txt: 'Purchases are at cost, so turn July sales into cost first.', fills: [['l1', ['c', 'b']]] },
+      { p: 'Stock', t: 'Opening and ending stock', s: '15% of the next month at cost', ic: 'stack', lab: 'INVENTORY', txt: 'End July with 15% of August\u2019s cost. July started with 15% of July\u2019s cost.', fills: [['l2', ['d', 'b', 'a']], ['l3', ['l1', 'a']]] },
+      { p: 'Buy', t: 'Purchases', s: 'Needed + ending − opening', ic: 'arrow', lab: 'THE ANSWER', txt: 'Buy what is sold plus the stock build-up.', fills: [['l4', ['l1', 'l2', 'l3']]] }],
+    tip: 'Keep everything at cost when you budget purchases.' },
+
+  { short: 'Variable overhead rate', tag: 'Overhead budget', src: '2.3.150', ws: 'Keep only costs that vary with production',
+    q: `Vale Corp. plans to make ${A('a', '12,000')} units and sell 11,000. Its costs: indirect materials ${A('b', '1,200')} and indirect labor ${A('c', '10,800')} (both vary with production), supervisor salary 20,000, factory depreciation 30,000, machine power ${A('d', '12,000')}, security lighting 2,000, and selling and admin 5,000. <b>What is the variable overhead rate per unit?</b>`,
+    opts: [['2.00', '24,000 of variable overhead over 12,000 units made.'], ['2.18', 'This divides by units sold, not units made.'], ['3.57', 'This leaves out indirect materials and adds the supervisor\u2019s salary.'], ['6.33', 'This includes every factory cost, fixed ones too.']],
+    lines: [['l1', 'Indirect materials', 'varies', 1200], ['l2', 'Indirect labor', 'varies', 10800], ['l3', 'Machine power', 'varies', 12000],
+      ['l4', 'Variable overhead', '1,200 + 10,800 + 12,000', 24000], ['l5', 'Rate per unit made', '24,000 ÷ 12,000', 2, 2, 1]],
+    steps: [{ p: 'Pick', t: 'Pick the variable costs', s: 'Factory costs that move with output', ic: 'doc', lab: 'VARIABLE OVERHEAD', txt: 'Salary, depreciation and lighting are fixed. Selling and admin is not overhead.', fills: [['l1', ['b']], ['l2', ['c']], ['l3', ['d']], ['l4', ['l1', 'l2', 'l3']]] },
+      { p: 'Rate', t: 'The rate', s: 'Divide by units made', ic: 'arrow', lab: 'THE ANSWER', txt: 'Overhead is applied to units produced, not units sold.', fills: [['l5', ['l4', 'a']]] }],
+    tip: 'Overhead rates use production volume.' },
+
+  { short: 'Commissions with sales quotas', tag: 'Selling expense budget', src: '2.3.62', ws: 'Check each quota first',
+    q: `For June, Wilton Fruit expects to sell ${A('a', '12,000')} cases of small fruit at ${A('b', '26')} and ${A('c', '34,000')} cases of large fruit at ${A('d', '31')}. Commission is 6% on small and ${A('f', '8%')} on large, paid on all sales of a product only if its quota is met. Quotas are ${A('e', '500,000')} for small and ${A('g', '1,000,000')} for large. <b>What commission is budgeted?</b>`,
+    opts: [['84,320', 'Only large fruit meets its quota, so 8% of 1,054,000.'], ['109,280', 'This pays 8% on all sales.'], ['81,960', 'This pays 6% on all sales.'], ['4,320', 'This pays only on sales above the quota.']],
+    lines: [['l1', 'Small fruit sales', '12,000 × 26', 312000], ['l2', 'Small fruit commission', 'below the 500,000 quota', 0], ['l3', 'Large fruit sales', '34,000 × 31', 1054000],
+      ['l4', 'Large fruit commission', '1,054,000 × 8%', 84320], ['l5', 'Total commission', '0 + 84,320', 84320, 0, 1]],
+    steps: [{ p: 'Small', t: 'Small fruit', s: 'Is the quota met?', ic: 'doc', lab: 'SMALL FRUIT', txt: '312,000 is below the 500,000 quota, so no commission.', fills: [['l1', ['a', 'b']], ['l2', ['l1', 'e']]] },
+      { p: 'Large', t: 'Large fruit', s: 'Is the quota met?', ic: 'doc', lab: 'LARGE FRUIT', txt: '1,054,000 is above the 1,000,000 quota, so all of it earns 8%.', fills: [['l3', ['c', 'd']], ['l4', ['l3', 'f']]] },
+      { p: 'Total', t: 'Total commission', s: 'Add the two', ic: 'arrow', lab: 'THE ANSWER', txt: 'Only large fruit earns commission.', fills: [['l5', ['l2', 'l4']]] }],
+    tip: 'Check every condition before you apply a rate.' },
+
+  { short: 'Commissions on cash received', tag: 'Cash budget', src: '2.3.59', ws: 'October cash in, then 5%',
+    q: `Hale Inc. pays sales commission of ${A('f', '5%')} of the cash it receives from sales each month. Sales are ${A('a', '320,000')} in August, ${A('b', '400,000')} in September and ${A('c', '220,000')} in October; half are cash sales. Credit sales are collected ${A('d', '70%')} the next month and ${A('e', '20%')} the month after; 10% is never collected. <b>What commission is paid in October?</b>`,
+    opts: [['14,100', '5% of October cash inflows of 282,000.'], ['8,600', 'This leaves out October\u2019s cash sales.'], ['17,200', 'This uses total sales, not credit sales, for collections, and leaves out cash sales.'], ['22,700', 'This uses total sales, not credit sales, for collections.']],
+    lines: [['l1', 'October cash sales', '220,000 × 50%', 110000], ['l2', 'From September credit sales', '400,000 × 50% × 70%', 140000], ['l3', 'From August credit sales', '320,000 × 50% × 20%', 32000],
+      ['l4', 'October cash in', '110,000 + 140,000 + 32,000', 282000], ['l5', 'Commission', '282,000 × 5%', 14100, 0, 1]],
+    steps: [{ p: 'Cash', t: 'Cash sales', s: 'Half of October sales', ic: 'cal', lab: 'CASH SALES', txt: 'Cash sales bring money in at once.', fills: [['l1', ['c']]] },
+      { p: 'Credit', t: 'Credit collections', s: 'Only the credit half is collected later', ic: 'cal', lab: 'COLLECTIONS', txt: 'September\u2019s credit sales pay 70% in October and August\u2019s pay 20%.', fills: [['l2', ['b', 'd']], ['l3', ['a', 'e']], ['l4', ['l1', 'l2', 'l3']]] },
+      { p: 'Pay', t: 'The commission', s: '5% of cash in', ic: 'arrow', lab: 'THE ANSWER', txt: 'Commission follows cash, not sales.', fills: [['l5', ['l4', 'f']]] }],
+    tip: 'When pay depends on cash, build the cash receipts first.' },
+
+  { short: 'Flexible budget variance for indirect labor', tag: 'Flexible budgets', src: '2.3.88', ws: 'Budget for the actual output',
+    q: `Baxter Co. plans ${A('a', '6,000')} units a month and budgets indirect labor of ${A('b', '172,800')} a year, all variable. In April it made ${A('c', '5,500')} units and spent ${A('d', '12,600')} on indirect labor. <b>What is the flexible budget variance?</b>`,
+    opts: [['600 favorable', 'The budget for 5,500 units is 13,200, and only 12,600 was spent.'], ['600 unfavorable', 'Spending less than the budget is favorable.'], ['1,800 favorable', 'This compares with the budget for 6,000 units, not the 5,500 made.'], ['1,800 unfavorable', 'This uses the 6,000-unit budget and the wrong sign.']],
+    lines: [['l1', 'Monthly budget', '172,800 ÷ 12', 14400], ['l2', 'Rate per unit', '14,400 ÷ 6,000', 2.4, 2], ['l3', 'Budget for 5,500 units', '5,500 × 2.40', 13200],
+      ['l4', 'Actual cost', 'from the question', 12600], ['l5', 'Favorable variance', '13,200 − 12,600', 600, 0, 1]],
+    steps: [{ p: 'Rate', t: 'Rate per unit', s: 'Monthly budget ÷ planned units', ic: 'pct', lab: 'THE RATE', txt: 'The yearly budget is 14,400 a month, or 2.40 per unit.', fills: [['l1', ['b']], ['l2', ['l1', 'a']]] },
+      { p: 'Flex', t: 'Flex to actual output', s: 'Units made × rate', ic: 'stack', lab: 'FLEXIBLE BUDGET', txt: 'Compare actual spending with what 5,500 units should cost.', fills: [['l3', ['c', 'l2']]] },
+      { p: 'Var', t: 'The variance', s: 'Budget − actual', ic: 'arrow', lab: 'THE ANSWER', txt: 'Actual cost is 600 below the flexible budget, so it is favorable.', fills: [['l4', ['d']], ['l5', ['l3', 'l4']]] }],
+    tip: 'Judge spending against the budget for the output actually made.' },
+
+  { short: 'Production with stock tied to next quarter', tag: 'Production budget', src: '2.3.101', ws: 'Stock is 20% of next quarter',
+    q: `Summit Co. expects to sell 11,000 units in quarter 1, ${A('a', '9,000')} in quarter 2, ${A('b', '13,000')} in quarter 3 and 15,000 in quarter 4. It keeps ending stock equal to ${A('c', '20%')} of next quarter\u2019s sales. <b>How many units should it make in quarter 2?</b>`,
+    opts: [['9,800', '9,000 + 2,600 − 1,800.'], ['9,000', 'This ignores the change in stock.'], ['8,000', 'This takes away the opening stock twice.'], ['9,400', 'This uses quarter 1\u2019s opening stock, not quarter 2\u2019s.']],
+    lines: [['l1', 'Quarter 2 sales', 'from the question', 9000], ['l2', '+ Ending stock', '13,000 × 20%', 2600], ['l3', '− Opening stock', '9,000 × 20%', 1800],
+      ['l4', 'Units to make', '9,000 + 2,600 − 1,800', 9800, 0, 1]],
+    steps: [{ p: 'Sales', t: 'Quarter 2 sales', s: 'What must leave the shelf', ic: 'doc', lab: 'SALES', txt: 'Quarter 2 sells 9,000 units.', fills: [['l1', ['a']]] },
+      { p: 'Stock', t: 'Ending and opening stock', s: 'Both are 20% of the next quarter', ic: 'stack', lab: 'STOCK', txt: 'Ending stock is 20% of quarter 3. Opening stock was set as 20% of quarter 2.', fills: [['l2', ['b', 'c']], ['l3', ['a', 'c']]] },
+      { p: 'Make', t: 'Units to make', s: 'Sales + ending − opening', ic: 'arrow', lab: 'THE ANSWER', txt: 'Make 9,800 units.', fills: [['l4', ['l1', 'l2', 'l3']]] }],
+    tip: 'This quarter\u2019s opening stock is last quarter\u2019s ending stock.' },
+
+  { short: 'Cash paid for materials next month', tag: 'Cash disbursements', src: '2.4.209', ws: 'Production, then pounds, then cash',
+    q: `A firm keeps finished goods equal to ${A('a', '25%')} of next month\u2019s sales. Sales are ${A('b', '11,000')} units in January and ${A('c', '12,000')} in February, and January opens with ${A('d', '2,750')} units. Each unit needs ${A('e', '2')} pounds of material at ${A('f', '4')} a pound. Materials arrive just in time and are paid the month after. <b>What is paid for materials in February?</b>`,
+    opts: [['90,000', 'January makes 11,250 units, using 22,500 pounds at 4.'], ['22,500', 'This is pounds, not money.'], ['44,000', 'This uses January sales and ignores stock and the 2 pounds per unit.'], ['45,000', 'This forgets the 2 pounds per unit.']],
+    lines: [['l1', 'January sales', 'from the question', 11000], ['l2', '+ Ending stock', '12,000 × 25%', 3000], ['l3', '− Opening stock', 'from the question', 2750],
+      ['l4', 'Units made in January', '11,000 + 3,000 − 2,750', 11250], ['l5', 'Pounds used', '11,250 × 2', 22500], ['l6', 'Paid in February', '22,500 × 4', 90000, 0, 1]],
+    steps: [{ p: 'Make', t: 'January production', s: 'Sales + ending − opening', ic: 'stack', lab: 'PRODUCTION', txt: 'Ending stock is 25% of February sales.', fills: [['l1', ['b']], ['l2', ['c', 'a']], ['l3', ['d']], ['l4', ['l1', 'l2', 'l3']]] },
+      { p: 'Pounds', t: 'Material used', s: 'Units × 2 pounds', ic: 'pct', lab: 'MATERIAL', txt: 'No material stock is kept, so purchases equal usage.', fills: [['l5', ['l4', 'e']]] },
+      { p: 'Pay', t: 'Cash paid', s: 'January purchases are paid in February', ic: 'arrow', lab: 'THE ANSWER', txt: 'Pounds × price, paid one month later.', fills: [['l6', ['l5', 'f']]] }],
+    tip: 'Cash paid lags purchases by the payment terms.' },
+
+  { short: 'Purchases when price is cost plus 30%', tag: 'Merchandise purchases budget', src: '2.3.130', ws: 'Turn sales into cost first',
+    q: `Hollis Retail prices goods at cost plus ${A('a', '30%')}. Sales are forecast at 741,000 for July, ${A('b', '754,000')} for August and ${A('c', '650,000')} for September. It keeps ending stock equal to ${A('d', '25%')} of next month\u2019s sales, at cost. <b>What are budgeted purchases for August?</b>`,
+    opts: [['560,000', 'August cost 580,000, plus 125,000 ending stock, less 145,000 opening stock.'], ['509,600', 'This treats 30% as a margin on sales, not a markup on cost.'], ['580,000', 'This ignores the change in stock.'], ['705,000', 'This forgets to take away the opening stock.']],
+    lines: [['l1', 'August sales at cost', '754,000 ÷ 130%', 580000], ['l2', 'September sales at cost', '650,000 ÷ 130%', 500000], ['l3', '+ Ending stock', '500,000 × 25%', 125000],
+      ['l4', '− Opening stock', '580,000 × 25%', 145000], ['l5', 'August purchases', '580,000 + 125,000 − 145,000', 560000, 0, 1]],
+    steps: [{ p: 'Cost', t: 'Sales at cost', s: 'Divide by 130%', ic: 'pct', lab: 'COST OF SALES', txt: 'A 30% markup on cost means price is 130% of cost.', fills: [['l1', ['b', 'a']], ['l2', ['c', 'a']]] },
+      { p: 'Stock', t: 'Ending and opening stock', s: '25% of the next month at cost', ic: 'stack', lab: 'INVENTORY', txt: 'August ends with 25% of September\u2019s cost and started with 25% of August\u2019s.', fills: [['l3', ['l2', 'd']], ['l4', ['l1', 'd']]] },
+      { p: 'Buy', t: 'Purchases', s: 'Cost + ending − opening', ic: 'arrow', lab: 'THE ANSWER', txt: 'Stock falls, so purchases are below August\u2019s cost of sales.', fills: [['l5', ['l1', 'l3', 'l4']]] }],
+    tip: 'Markup is on cost. Margin is on sales. Read which one you have.' },
+
+  { short: 'Financing needed for the quarter', tag: 'Cash budget', src: '2.4.208', ws: 'Cash needed versus cash available',
+    q: `A shop starts the quarter with cash of ${A('a', '12,000')} and inventory of ${A('b', '160,000')}. It wants to end with cash of ${A('c', '20,000')} and inventory of ${A('d', '240,000')}. Sales will be ${A('e', '320,000')}, all in cash, with a gross margin of ${A('f', '40%')}. Cash operating costs are ${A('g', '70,000')}, and all purchases are paid in cash. <b>How much financing does it need?</b>`,
+    opts: [['30,000', 'Cash needed 362,000 less cash available 332,000.'], ['42,000', 'This forgets the opening cash.'], ['10,000', 'This leaves out the cash it wants at the end.'], ['22,000', 'This leaves out both the opening and the ending cash.']],
+    lines: [['l1', 'Cost of goods sold', '320,000 × 60%', 192000], ['l2', 'Purchases', '240,000 + 192,000 − 160,000', 272000], ['l3', 'Cash needed', '20,000 + 272,000 + 70,000', 362000],
+      ['l4', 'Cash available', '12,000 + 320,000', 332000], ['l5', 'Financing needed', '362,000 − 332,000', 30000, 0, 1]],
+    steps: [{ p: 'Buy', t: 'Purchases', s: 'Cost of sales + stock build-up', ic: 'stack', lab: 'PURCHASES', txt: 'Inventory rises 80,000, so purchases are above cost of sales.', fills: [['l1', ['e', 'f']], ['l2', ['d', 'l1', 'b']]] },
+      { p: 'Need', t: 'Cash needed', s: 'Purchases + costs + ending cash', ic: 'doc', lab: 'CASH NEEDED', txt: 'The ending cash target is a need, just like a bill.', fills: [['l3', ['c', 'l2', 'g']]] },
+      { p: 'Gap', t: 'Fill the gap', s: 'Needed − available', ic: 'arrow', lab: 'THE ANSWER', txt: 'Opening cash and sales cover 332,000, so 30,000 must be borrowed.', fills: [['l4', ['a', 'e']], ['l5', ['l3', 'l4']]] }],
+    tip: 'Treat the target ending cash as one more payment.' }
+];
+
+const TOPICS = [
+  { id: 'fs', name: 'Financial statements', ic: 'scale', desc: 'Pro forma income statements, balance sheets and cash flow, built line by line on both statements.', qs: FS_Q, kind: 'two' },
+  { id: 'bud', name: 'Budgeting', ic: 'cal', desc: 'Flexible, production, purchases, collections and cash budgets, worked line by line.', qs: BUD_Q, kind: 'ws' },
+  { id: 'var', name: 'Variance analysis', ic: 'chart', desc: 'Price, quantity and overhead variances.', soon: true },
+  { id: 'cost', name: 'Costing methods', ic: 'stack', desc: 'Absorption and variable costing, joint costs and more.', soon: true }
+];
+
+/* ---------- sound: small synth sounds in the spirit of the videos ---------- */
+let ac = null, muted = false;
+function snd(kind) {
+  if (muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime, g = ac.createGain(); g.connect(ac.destination);
+    const tone = (f, f2, dur, vol, type = 'sine', at = t) => {
+      const o = ac.createOscillator(), gg = ac.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, at); if (f2) o.frequency.exponentialRampToValueAtTime(f2, at + dur);
+      gg.gain.setValueAtTime(0.0001, at); gg.gain.exponentialRampToValueAtTime(vol, at + 0.008); gg.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      o.connect(gg); gg.connect(g); o.start(at); o.stop(at + dur + 0.02);
+    };
+    if (kind === 'tick') tone(2100, 1500, 0.05, 0.18, 'triangle');
+    if (kind === 'tap') tone(1100, 800, 0.06, 0.12, 'triangle');
+    if (kind === 'chime') { tone(880, 0, 0.7, 0.16); tone(1320, 0, 0.9, 0.12, 'sine', t + 0.11); }
+    if (kind === 'soft') tone(392, 300, 0.32, 0.14);
+    if (kind === 'whoosh') {
+      const n = ac.sampleRate * 0.55, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter();
+      s.buffer = b; f.type = 'bandpass'; f.Q.value = 1.2;
+      f.frequency.setValueAtTime(350, t); f.frequency.exponentialRampToValueAtTime(2600, t + 0.5);
+      g.gain.value = 0.22; s.connect(f); f.connect(g); s.start(t);
+    }
+  } catch (e) {}
+}
+
+/* ---------- timing helpers (a new run cancels the old one) ---------- */
+let K = 1, run = 0;
+const STOP = {};
+const sleep = (ms, id) => new Promise((ok, no) => setTimeout(() => id === run ? ok() : no(STOP), reduced ? 0 : ms * K));
+const ease = x => 1 - (1 - x) ** 3;
+
+function count(el, to, ms, id, dp = 0) {
+  const from = +el.dataset.v || 0; el.dataset.v = to;
+  if (reduced) { el.textContent = fmt(to, dp); return Promise.resolve(); }
+  const d = ms * K, t0 = performance.now();
+  return new Promise(ok => {
+    const f = now => {
+      if (id !== run) return ok();
+      const p = Math.min(1, (now - t0) / d);
+      el.textContent = fmt(dp ? from + (to - from) * ease(p) : Math.round(from + (to - from) * ease(p)), dp);
+      p < 1 ? requestAnimationFrame(f) : ok();
+    };
+    requestAnimationFrame(f);
+  });
+}
+
+async function show(el, id) {
+  const r = el.getBoundingClientRect();
+  if (r.top < 70 || r.bottom > innerHeight - 20) {
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    await sleep(520, id);
+  }
+}
+
+function fly(from, to, label, cls, id, quiet) {
+  if (reduced || !from || !to) return Promise.resolve();
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  const c = document.createElement('div'); c.className = 'fly ' + (cls || ''); c.textContent = label;
+  document.body.append(c);
+  const w = c.offsetWidth, h = c.offsetHeight;
+  const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - h / 2;
+  const x1 = b.right - w - 4, y1 = b.top + b.height / 2 - h / 2;
+  const cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - Math.max(60, Math.abs(x1 - x0) * 0.18);
+  const kf = [];
+  for (let i = 0; i <= 16; i++) {
+    const t = i / 16, u = 1 - t;
+    const x = u * u * x0 + 2 * u * t * cx + t * t * x1, y = u * u * y0 + 2 * u * t * cy + t * t * y1;
+    kf.push({ transform: `translate(${x}px,${y}px) scale(${t < 1 ? 0.7 + 0.45 * Math.sin(Math.PI * t) : 1})`, opacity: t < 0.08 ? t / 0.08 : 1 });
+  }
+  if (!quiet) snd('whoosh');
+  const an = c.animate(kf, { duration: 950 * K, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+  return an.finished.then(() => { c.remove(); if (id !== run) throw STOP; });
+}
+
+/* ---------- header, pills and bottom box ---------- */
+function head(title, sub, icon) {
+  $('htitle').textContent = title; $('hsub').textContent = sub; $('hic').innerHTML = svgIcon(icon);
+  const h = $('head'); h.classList.remove('swap'); void h.offsetWidth; h.classList.add('swap');
+}
+let PILLS = [];
+function setPills(names) {
+  PILLS = names; $('pills').style.setProperty('--n', names.length);
+  $('pills').innerHTML = names.map((p, i) => `<div class="pill" id="p${i}"><i></i><em>${i + 1}<span class="w"> ${p}</span></em></div>`).join('');
+}
+function pill(i, ms) {
+  PILLS.forEach((_, j) => {
+    const p = $('p' + j), bar = p.querySelector('i');
+    p.classList.toggle('done', j < i); p.classList.toggle('cur', j === i);
+    bar.style.transition = 'none'; bar.style.width = '0';
+    if (j === i) { void bar.offsetWidth; bar.style.transition = `width ${reduced ? 0 : ms * K}ms linear`; bar.style.width = 'calc(100% - 4px)'; }
+  });
+}
+function box(lab, html) {
+  $('blab').textContent = lab; const b = $('bbody'); b.innerHTML = html;
+  b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap');
+}
+
+/* ---------- session state ---------- */
+let S = { view: 'home', topic: null, n: 5, order: [], idx: 0, res: [] };
+let Q = null, opts = [], rightL = 'A', pick = null, timer = null, V = {};
+const topic = () => TOPICS.find(t => t.id === S.topic);
+
+function view(v) {
+  S.view = v; save();
+  ['home', 'sess', 'end'].forEach(k => $(k).classList.toggle('on', k === v));
+  $('lead').textContent = v === 'home' ? 'Pick a topic and how many questions. Every answer comes with an animated walk-through.' : v === 'sess' ? 'Pick an answer, then watch the numbers move.' : 'Here is how the session went.';
+  scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* ---------- topics page ---------- */
+function renderHome() {
+  $('topics').innerHTML = TOPICS.map(t => `<div class="topic${t.soon ? ' off' : ''}">
+    <div class="th"><div class="ic">${svgIcon(t.ic)}</div><h2>${t.name}</h2></div>
+    <p>${t.desc}</p>
+    ${t.soon ? '<span class="soon">Coming soon</span>' : `<div class="meta">${t.qs.length} sample questions ready</div>
+    <div class="counts"><span>Questions:</span>${[5, 10, 15].map(n => `<button class="cnt" data-t="${t.id}" data-n="${n}" ${n > t.qs.length ? 'disabled title="Needs more questions"' : ''}>${n}</button>`).join('')}</div>`}
+  </div>`).join('');
+}
+$('topics').addEventListener('click', e => {
+  const b = e.target.closest('.cnt'); if (!b || b.disabled) return;
+  snd('tap'); startSession(b.dataset.t, +b.dataset.n);
+});
+
+function startSession(tid, n) {
+  const t = TOPICS.find(x => x.id === tid);
+  S.topic = tid; S.n = Math.min(n, t.qs.length);
+  S.order = shuffle(t.qs.map((_, i) => i)).slice(0, S.n); S.idx = 0; S.res = Array(S.n).fill(null);
+  view('sess'); loadQuestion();
+}
+
+/* ---------- worksheet panel ---------- */
+const box_of = k => /^b\d/.test(k) ? 'wb' : /^i\d/.test(k) ? 'wi' : 'wlines';
+function setWS() {
+  ['wb', 'wi', 'wlines'].forEach(c => { if ($(c)) $(c).innerHTML = ''; });
+  Q.lines.forEach(([k, lab, work, , , ans]) => {
+    $(box_of(k)).insertAdjacentHTML('beforeend', `<div class="wrow${ans ? ' ans' : ''}" id="w-${k}"><span class="wl">${lab}</span><span class="ww">${work}</span><b data-v="0">?</b></div>`);
+  });
+  ['wb', 'wi'].forEach(c => { if ($(c) && !$(c).children.length) $(c).innerHTML = '<p class="none">Not needed for this question.</p>'; });
+}
+function clearMarks() {
+  document.querySelectorAll('.row .chip').forEach(c => c.remove());
+  document.querySelectorAll('.row,.wrow').forEach(r => r.classList.remove('hl', 'pop'));
+  document.querySelectorAll('.fly').forEach(c => c.remove());
+  const eq = $('eq'); if (eq) eq.classList.remove('show');
+}
+
+/* ---------- one question ---------- */
+function loadQuestion() {
+  run++; clearInterval(timer);
+  const t = topic(); Q = t.qs[S.order[S.idx]]; pick = null;
+  $('tname').textContent = t.name;
+  $('qnum').textContent = `Question ${S.idx + 1} of ${S.n}`;
+  const got = S.res.filter(Boolean).length, done = S.res.filter(r => r !== null).length;
+  $('score').textContent = `Score ${got}/${done}`;
+  $('segs').innerHTML = S.res.map((r, i) => `<div class="seg${r === true ? ' ok' : r === false ? ' no' : i === S.idx ? ' cur' : ''}"></div>`).join('');
+  $('qtag').textContent = 'Practice question · ' + Q.tag;
+  $('qtext').innerHTML = Q.q;
+  // options, shuffled, lettered A-D
+  opts = shuffle(Q.opts.map((o, i) => ({ t: o[0], why: o[1], ok: i === 0 }))).map((o, i) => Object.assign(o, { L: 'ABCD'[i] }));
+  rightL = opts.find(o => o.ok).L;
+  $('opts').innerHTML = opts.map(o => `<button class="opt" data-l="${o.L}"><span class="L">${o.L}</span><span>${o.t}</span><span class="mk"></span></button>`).join('');
+  // panel
+  const wsHead = '<div class="whead"><span>LINE</span><span>WORKING</span><span>AMOUNT</span></div>';
+  if (t.kind === 'two') {
+    $('panel').innerHTML = `<div class="sts"><div class="st ws"><h3>Balance sheet</h3><div class="per">Balances and cash</div>${wsHead}<div id="wb"></div></div><div class="st ws"><h3>Income statement</h3><div class="per">Revenue, costs and profit</div>${wsHead}<div id="wi"></div></div></div>`;
+  } else {
+    $('panel').innerHTML = `<div class="st ws"><h3>Budget worksheet</h3><div class="per">${Q.ws}</div>${wsHead}<div id="wlines"></div></div>`;
+  }
+  setWS();
+  setPills(['Question', ...Q.steps.map(s => s.p), 'Why']);
+  $('verdict').style.display = 'none'; $('turn').style.display = 'flex'; $('after').classList.remove('show');
+  head('The question', 'Read it, then pick an answer', 'doc'); pill(0, 30000);
+  box('THE OPTIONS', 'Pick the answer you think is right. Then watch the walk-through.');
+  startTimer(); save();
+}
+
+function startTimer() {
+  clearInterval(timer);
+  let s = 30; $('sec').textContent = s; $('arc').style.strokeDashoffset = 0; $('turnt').textContent = 'Your turn: pick an answer';
+  timer = setInterval(() => {
+    s--; $('sec').textContent = Math.max(s, 0);
+    $('arc').style.strokeDashoffset = 119.4 * (1 - Math.max(s, 0) / 30);
+    if (s <= 0) { clearInterval(timer); $('turnt').textContent = 'Take your time, then pick'; }
+  }, 1000);
+}
+
+function lockOptions() {
+  clearInterval(timer); $('turn').style.display = 'none';
+  document.querySelectorAll('.opt').forEach(b => {
+    const l = b.dataset.l; b.disabled = true; b.className = 'opt';
+    if (l === rightL) { b.classList.add('right'); b.querySelector('.mk').innerHTML = OKMARK; }
+    else if (l === pick) { b.classList.add('wrong'); b.querySelector('.mk').innerHTML = XMARK; }
+    else b.classList.add('dim');
+  });
+  const v = $('verdict'); v.style.display = 'flex';
+  v.className = 'verdict ' + (pick === rightL ? 'ok' : 'no');
+  v.textContent = pick === rightL ? 'Correct! Now watch why it works.' : `Not quite. The answer is ${rightL}. Watch why.`;
+}
+
+const WHY = () => `<ul>${opts.map(o => `<li>${o.ok ? OKMARK : XMARK}<span><b>${o.L}.</b> ${o.why}</span></li>`).join('')}</ul>`
+  + `<ul class="tips" style="margin-top:14px"><li><b>1</b><span>${Q.tip}</span></li></ul>`;
+
+const amtEl = k => document.querySelector(`#qtext [data-k="${k}"]`);
+
+/* Worksheet: fly the inputs into a line, show the working, count the amount */
+async function wsFill([k, from], id) {
+  const line = Q.lines.find(l => l[0] === k), row = $('w-' + k), val = row.querySelector('b');
+  await show(row, id); await sleep(150, id);
+  snd('whoosh');
+  await Promise.all(from.map((f, i) => {
+    const src = /^[lbi]\d/.test(f) ? $('w-' + f).querySelector('b') : amtEl(f);
+    return fly(src, val, src.textContent, i % 2 ? 'n' : '', id, true);
+  }));
+  row.classList.add('hl', 'done'); snd('tick');
+  await count(val, line[3], 850, id, line[4] || 0);
+  if (line[5]) snd('chime');
+  await sleep(450, id); row.classList.remove('hl');
+}
+
+async function play() {
+  const id = ++run, t = topic();
+  clearMarks(); setWS();
+  $('after').classList.remove('show');
+  lockOptions();
+  head(pick === rightL ? 'Correct!' : `The right answer is ${rightL}`, 'Now watch the numbers move', 'check');
+  snd(pick === rightL ? 'chime' : 'soft');
+  pill(0, 1); await sleep(1500, id);
+
+  for (let i = 0; i < Q.steps.length; i++) {
+    const st = Q.steps[i];
+    document.querySelectorAll('.row.hl,.wrow.hl').forEach(r => r.classList.remove('hl'));
+    head(`Step ${i + 1}: ${st.t}`, st.s, st.ic); pill(i + 1, 4500);
+    box(st.lab, st.txt);
+    for (const f of st.fills) await wsFill(f, id);
+    await sleep(900, id);
+  }
+
+  head('Why each answer', 'Remember the rule, not just the number', 'bulb');
+  pill(PILLS.length - 1, 1);
+  box('WHY EACH ONE', WHY());
+  $('next').textContent = S.idx + 1 < S.n ? 'Next question' : 'See your score';
+  $('after').classList.add('show');
+  await show($('after'), id);
+}
+const go = () => play().catch(e => { if (e !== STOP) throw e; });
+
+/* show the end state at once (after a page update reloads the page) */
+function finishNow() {
+  run++; lockOptions();
+  Q.lines.forEach(([k, , , v, dp]) => { const r = $('w-' + k); r.classList.add('done'); r.querySelector('b').textContent = fmt(v, dp || 0); });
+  head('Why each answer', 'Remember the rule, not just the number', 'bulb');
+  PILLS.forEach((_, j) => $('p' + j).classList.toggle('done', j < PILLS.length - 1)); $('p' + (PILLS.length - 1)).classList.add('cur');
+  box('WHY EACH ONE', WHY());
+  $('next').textContent = S.idx + 1 < S.n ? 'Next question' : 'See your score';
+  $('after').classList.add('show');
+}
+
+/* ---------- end of session ---------- */
+function showEnd() {
+  const t = topic(), got = S.res.filter(Boolean).length, pct = got / S.n;
+  view('end');
+  $('enum').textContent = `${got}/${S.n}`;
+  $('etitle').textContent = pct >= 0.8 ? 'Great work!' : pct >= 0.5 ? 'Good progress' : 'Keep practicing';
+  $('esub').textContent = `${t.name}: ${got} of ${S.n} right on the first try.`;
+  $('rlist').innerHTML = S.order.map((qi, i) => `<li>${S.res[i] ? OKMARK : XMARK}<span>${t.qs[qi].short}</span></li>`).join('');
+  const arc = $('earc'); arc.style.strokeDashoffset = 389.6;
+  requestAnimationFrame(() => requestAnimationFrame(() => { arc.style.strokeDashoffset = 389.6 * (1 - pct); }));
+  snd('chime');
+}
+
+/* ---------- controls ---------- */
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+  pick = b.dataset.l;
+  if (S.res[S.idx] === null) S.res[S.idx] = pick === rightL;
+  const got = S.res.filter(Boolean).length, done = S.res.filter(r => r !== null).length;
+  $('score').textContent = `Score ${got}/${done}`;
+  const seg = $('segs').children[S.idx]; seg.className = 'seg ' + (S.res[S.idx] ? 'ok' : 'no');
+  S.pick = pick === rightL ? 'ok' : 'no'; save(); go();
+});
+$('replay').addEventListener('click', () => { snd('tap'); go(); });
+$('next').addEventListener('click', () => {
+  snd('tap'); S.pick = null;
+  if (S.idx + 1 < S.n) { S.idx++; loadQuestion(); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); }
+  else { run++; showEnd(); }
+});
+$('back').addEventListener('click', () => { run++; clearInterval(timer); document.querySelectorAll('.fly').forEach(c => c.remove()); view('home'); });
+$('home2').addEventListener('click', () => view('home'));
+$('again').addEventListener('click', () => { snd('tap'); startSession(S.topic, S.n); });
+$('snd').addEventListener('click', () => {
+  muted = !muted; $('snd').setAttribute('aria-pressed', String(!muted)); $('snd').textContent = muted ? 'Sound off' : 'Sound on'; save();
+  if (!muted) snd('tap');
+});
+$('spd').addEventListener('click', () => { K = K === 1 ? 1.6 : 1; $('spd').setAttribute('aria-pressed', String(K !== 1)); save(); });
+
+$('menu').addEventListener('click', () => { const o = $('nav').classList.toggle('open'); $('menu').setAttribute('aria-expanded', String(o)); });
+
+/* ---------- keep the viewer's place across page updates ---------- */
+function save() { window.claude?.hot?.snapshot?.(() => ({ S, muted, K })); }
+function start(d) {
+  d = d || {};
+  muted = !!d.muted; K = d.K || 1;
+  $('snd').setAttribute('aria-pressed', String(!muted)); $('snd').textContent = muted ? 'Sound off' : 'Sound on';
+  $('spd').setAttribute('aria-pressed', String(K !== 1));
+  renderHome();
+  const s = d.S;
+  if (s && s.topic && TOPICS.some(t => t.id === s.topic && !t.soon) && Array.isArray(s.order) && s.order.length) {
+    S = s;
+    if (s.view === 'end') { showEnd(); return; }
+    if (s.view === 'sess') {
+      view('sess'); loadQuestion();
+      if (s.pick) { S.pick = s.pick; pick = s.pick === 'ok' ? rightL : opts.find(o => !o.ok).L; finishNow(); }
+      return;
+    }
+  }
+  view('home');
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+
+</script>
+</body>
+</html>

@@ -107862,7 +107862,8 @@ if(s!=null)if($.ci().to.a!==s)A.m5(r,s,null,null,t.z)},
 $S:0}
 A.Ac.prototype={
 I(a){var s=null
-return A.kc(A.aOd(s,s,s,s,A.aK("Finance Lab",s,s,s,s,s,s),s),s,A.cj(A.aK("Finance Lab is under construction. Coming soon!",s,s,s,s,s,s),s,s),s)}}
+try{window.location.replace("/finance-lab/")}catch(e){}
+return A.kc(A.aOd(s,s,s,s,A.aK("Finance Lab",s,s,s,s,s,s),s),s,A.cj(A.aK("Opening Finance Lab...",s,s,s,s,s,s),s,s),s)}}
 A.aAn.prototype={
 $1(a){A.BN(A.dR(this.a.c,0,null),B.oY)
 A.aVd($.ai())},
