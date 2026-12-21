@@ -107743,7 +107743,7 @@ k=A.rX(A.aI("Models"),"/blender_models")
 j=A.b([A.bw(4294208325),A.bw(4293830729)],t.t_)
 i=A.bv(20)
 h=t.p
-j=A.xD(A.ok(A.fA(A.b([r,n,m,l,k,A.ck(g,A.rX(A.aI("Blender AI"),"/CMA_AI"),B.n,g,g,new A.cm(g,g,g,i,g,new A.u8(B.cN,B.Cp,B.bw,j,g,g),B.a4),g,g,g,g,g,g,g,g),A.rX(A.aI("AboutUs"),"/about_us"),A.rX(A.aI("ContactUs"),"/contact_us")],h),B.I,B.z,B.x),g,B.aU),1)
+j=A.xD(A.ok(A.fA(A.b([r,n,m,l,k,A.ck(g,A.rX(A.aI("Finance Lab"),"/CMA_AI"),B.n,g,g,new A.cm(g,g,g,i,g,new A.u8(B.cN,B.Cp,B.bw,j,g,g),B.a4),g,g,g,g,g,g,g,g),A.rX(A.aI("AboutUs"),"/about_us"),A.rX(A.aI("ContactUs"),"/contact_us")],h),B.I,B.z,B.x),g,B.aU),1)
 i=A.bk(a,g,t.w).w
 k=A.PL(a)
 return A.fA(A.b([o,j,A.ck(g,A.fA(A.b([B.Ji,A.aH(g,g,A.J(a)),A.aVc(new A.ae4(),g,q,g,s),new A.eh(new A.ae5(p,a),g)],h),B.I,B.hI,B.x),B.n,g,new A.ao(0,i.a.a*0.2,0,k/1.06),g,g,g,g,g,g,g,g,g)],h),B.I,B.hJ,B.x)}}
@@ -107862,8 +107862,7 @@ if(s!=null)if($.ci().to.a!==s)A.m5(r,s,null,null,t.z)},
 $S:0}
 A.Ac.prototype={
 I(a){var s=null
-$.ad.R8$.push(new A.aAn(this))
-return A.kc(A.aOd(s,s,s,s,A.aK("Redirecting...",s,s,s,s,s,s),s),s,A.cj(A.CM(s,s,s,s,s,s,s,s,s,s),s,s),s)}}
+return A.kc(A.aOd(s,s,s,s,A.aK("Finance Lab",s,s,s,s,s,s),s),s,A.cj(A.aK("Finance Lab is under construction. Coming soon!",s,s,s,s,s,s),s,s),s)}}
 A.aAn.prototype={
 $1(a){A.BN(A.dR(this.a.c,0,null),B.oY)
 A.aVd($.ai())},
