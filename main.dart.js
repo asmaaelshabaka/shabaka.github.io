@@ -107827,7 +107827,7 @@ I(a){return A.aOd(B.k,null,2,null,new A.md(new A.adz(),null),150)},
 gFx(){return B.TC}}
 A.adz.prototype={
 $2(a,b){var s=null
-return A.c4(A.b([B.AO,new A.bK(B.h9,b.b<1000?new A.UN(s):new A.RJ(s),s)],t.p),B.I,s,B.z,B.x)},
+return A.c4(A.b([B.AO,new A.bK(B.h9,b.b<1280?new A.UN(s):new A.RJ(s),s)],t.p),B.I,s,B.z,B.x)},
 $S:705}
 A.Rt.prototype={
 I(a){var s=null,r=A.J(a),q=A.J(a)*2
@@ -107873,7 +107873,7 @@ I(a){return new A.md(new A.ab0(this),null)}}
 A.ab0.prototype={
 $2(a,b){var s,r,q,p=null,o=t.w,n=A.bk(a,p,o).w.a.a<768,m=A.bk(a,p,o).w.a.a>=768&&A.bk(a,p,o).w.a.a<1024
 o=this.a
-s=n?A.J(a):A.J(a)*2
+s=n?A.J(a):A.J(a)*1.5
 r=A.J(a)/2
 if(n)q=A.J(a)*0.875
 else q=m?A.J(a)*0.9:A.J(a)
