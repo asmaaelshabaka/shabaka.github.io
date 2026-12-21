@@ -107071,7 +107071,7 @@ m=A.lY(j,j,B.B,j,j,j,5,j,j,B.k,j,j,new A.ag(o,m,o,m),j,new A.ce(A.bv(A.J(r)),B.p
 o=A.aI("EnrollNow")
 l=h.e
 l.toString
-n.push(A.cj(A.pu(!1,A.aK(o+B.c.al(l,2)+A.aI("currency"),j,j,j,A.aT(j,j,j,j,j,j,j,j,j,j,j,A.J(r)*1.25,j,j,B.a5,j,j,!0,j,j,j,j,j,j,j,j),j,j),j,j,j,j,j,j,new A.ad9(i,h),j,m),j,j))
+n.push(A.cj(A.pu(!1,A.aK(l===0?"Contact us for the price":o+B.c.al(l,2)+A.aI("currency"),j,j,j,A.aT(j,j,j,j,j,j,j,j,j,j,j,A.J(r)*1.25,j,j,B.a5,j,j,!0,j,j,j,j,j,j,j,j),j,j),j,j,j,j,j,j,new A.ad9(i,h),j,m),j,j))
 n.push(A.aH(j,A.J(r)*3,j))
 n.push(A.aK(A.aI("Course_Curriculum"),j,j,j,A.aT(j,j,B.i,j,j,j,j,j,j,j,j,A.J(r)*1.25,j,j,B.a5,j,j,!0,j,j,j,j,j,j,j,j),j,j))
 n.push(A.aH(j,A.J(r)*2,j))
@@ -108023,7 +108023,7 @@ o=A.J(a)*2
 n=A.aI("currency")
 s=s.e
 s.toString
-return A.pR(!1,l,!0,A.ck(m,A.c4(A.b([new A.lJ(1.3333333333333333,r,m),new A.bK(new A.ag(h,h,h,h),p,m),new A.bK(new A.ag(o,0,o,0),A.aK(n+" "+B.c.al(s,2),m,m,m,A.aT(m,m,B.B,m,m,m,m,m,m,m,m,A.J(a)*1.5,m,m,B.a5,m,m,!0,m,m,m,m,m,m,m,m),m,m),m)],q),B.aj,m,B.z,B.c_),B.n,m,m,new A.cm(k.ax.k2,m,m,j,i,m,B.a4),m,m,m,new A.ag(0,10,0,0),m,m,m,1/0),m,!0,m,m,m,m,m,m,m,m,m,new A.ad4(this),m,m,m,m)}}
+return A.pR(!1,l,!0,A.ck(m,A.c4(A.b([new A.lJ(1.3333333333333333,r,m),new A.bK(new A.ag(h,h,h,h),p,m),new A.bK(new A.ag(o,0,o,0),A.aK(s===0?"Contact us for the price":n+" "+B.c.al(s,2),m,m,m,A.aT(m,m,B.B,m,m,m,m,m,m,m,m,A.J(a)*1.5,m,m,B.a5,m,m,!0,m,m,m,m,m,m,m,m),m,m),m)],q),B.aj,m,B.z,B.c_),B.n,m,m,new A.cm(k.ax.k2,m,m,j,i,m,B.a4),m,m,m,new A.ag(0,10,0,0),m,m,m,1/0),m,!0,m,m,m,m,m,m,m,m,m,new A.ad4(this),m,m,m,m)}}
 A.ad4.prototype={
 $0(){A.m5($.ai(),"/course_details/:courseId",this.a.c.a,null,t.z)},
 $S:0}
