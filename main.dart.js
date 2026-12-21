@@ -107734,7 +107734,7 @@ if(r==null)r=$.Z=B.m
 p=r.aU(0,g,t.nT)
 r=A.PL(a)
 o=A.PL(a)
-o=A.aH(A.EX("assets/images/lii-01-01.png",g,B.cb,g,g),r/1.06,o)
+o=A.aH(A.EX("assets/images/lii-01-01.png",g,B.cb,g,g),64,60)
 r=A.rX(A.aI("Home"),"/home")
 n=A.rX(A.aI("Courses"),"/category")
 m=A.rX(A.aI("Instructors"),"/all_instructors")
@@ -107796,7 +107796,7 @@ r=s.aU(0,o,t.nT)
 s=A.PL(a)
 q=A.PL(a)
 p=t.p
-return A.c4(A.b([A.fA(A.b([A.aH(A.EX("assets/images/lii-01-01.png",o,B.cb,o,o),s/1.06*0.8,q*0.8),new A.eh(new A.ar2(r,a),o)],p),B.I,B.hJ,B.x)],p),B.I,o,B.z,B.x)}}
+return A.c4(A.b([A.fA(A.b([A.aH(A.EX("assets/images/lii-01-01.png",o,B.cb,o,o),56,52),new A.eh(new A.ar2(r,a),o)],p),B.I,B.hJ,B.x)],p),B.I,o,B.z,B.x)}}
 A.ar2.prototype={
 $0(){var s,r,q,p,o,n=null,m=this.a,l=m.ch
 if(l.gn(0)!=null){l=l.gn(0)
@@ -107823,7 +107823,7 @@ A.ar1.prototype={
 $0(){return A.m5($.ai(),"/login",null,null,t.z)},
 $S:0}
 A.iZ.prototype={
-I(a){return A.aOd(B.k,null,2,null,new A.md(new A.adz(),null),150)},
+I(a){return A.aOd(B.k,null,2,null,new A.md(new A.adz(),null),96)},
 gFx(){return B.TC}}
 A.adz.prototype={
 $2(a,b){var s=null
@@ -115676,7 +115676,7 @@ B.Tw=new A.N(22,22)
 B.Ty=new A.N(41,41)
 B.Tz=new A.N(48,36)
 B.TA=new A.N(48,48)
-B.TC=new A.N(1/0,150)
+B.TC=new A.N(1/0,96)
 B.TD=new A.N(80,47.5)
 B.TE=new A.N(77.37,37.9)
 B.af=new A.eD(0,0,null,null)
