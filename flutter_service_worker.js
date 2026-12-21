@@ -7,7 +7,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "49045b9b033a8f06d2efb6a630c4b233
 "assets/AssetManifest.bin.json": "271a7c09be7ba88f91cbdb134c199398",
 "assets/AssetManifest.json": "a8f63f3314940437684b2da8aea3a068",
 "assets/assets/images/Certificate.json": "a26e8375187f577a3145e3d4baac9b45",
-"assets/assets/images/lii-01-01.png": "0fee7c5c1c50d33249c163af89761786",
+"assets/assets/images/lii-01-01.png": "e9b22423b8c56b8f0b95a8220aadc323",
 "assets/assets/images/login.json": "7f26f002cae219de4d1d1a78642371e8",
 "assets/assets/images/man.png": "306fd0fb64f67ff40f81d8e37f8bf674",
 "assets/assets/images/online.png": "1be8496d85c8a8bd602e556d2f43960f",
