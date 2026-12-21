@@ -107827,7 +107827,7 @@ I(a){return A.aOd(B.k,null,2,null,new A.md(new A.adz(),null),150)},
 gFx(){return B.TC}}
 A.adz.prototype={
 $2(a,b){var s=null
-return A.c4(A.b([B.AO,new A.bK(B.h9,b.b<1280?new A.UN(s):new A.RJ(s),s)],t.p),B.I,s,B.z,B.x)},
+return A.c4(A.b([B.AO,new A.bK(B.h9,b.b<1100?new A.UN(s):new A.RJ(s),s)],t.p),B.I,s,B.z,B.x)},
 $S:705}
 A.Rt.prototype={
 I(a){var s=null,r=A.J(a),q=A.J(a)*2
