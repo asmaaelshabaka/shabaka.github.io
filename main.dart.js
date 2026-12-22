@@ -106549,7 +106549,7 @@ $S:0}
 A.ze.prototype={
 I(a2){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=null,d=$.aO(),c=new A.jv(B.bN,d),b=new A.jv(B.bN,d),a=new A.jv(B.bN,d),a0=new A.jv(B.bN,d),a1=new A.bF(e,t.am),a3=A.bk(a2,e,t.w).w
 d=A.aOd(B.k,!0,0.5,new A.dy(e,e,e,e,e,B.i,e,e,e),A.aK(A.aI("register_appBarTitle"),e,e,e,A.aT(e,e,B.i,e,e,e,e,e,e,e,e,e,e,e,e,e,e,!0,e,e,e,e,e,e,e,e),e,e),e)
-s=A.J(a2)
+s=A.J(a2)*2
 r=A.J(a2)*4
 q=A.J(a2)
 q=A.aH(A.aPB("assets/images/register.json",e,e,e,e),q*5*2,q*5*2)
