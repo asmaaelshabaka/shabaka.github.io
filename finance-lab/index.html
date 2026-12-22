@@ -213,6 +213,9 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 @media(max-width:1080px){.bar .menu{display:grid}.bar nav.open{display:flex;position:absolute;top:84px;left:12px;right:12px;z-index:40;flex-direction:column;gap:2px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.12)}.bar nav.open a{padding:12px 14px;border-radius:8px}.bar nav.open a.on{box-shadow:none;background:var(--paleor)}}
 .bar{position:relative}
 </style>
+<!-- Google Analytics (same property as the main site) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M6CVTJTX9D"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-M6CVTJTX9D');</script>
 </head>
 <body>
 <header class="bar">
@@ -811,6 +814,7 @@ $('topics').addEventListener('click', e => {
 function startSession(tid, n) {
   const t = TOPICS.find(x => x.id === tid);
   S.topic = tid; S.n = Math.min(n, t.qs.length);
+  try { if (window.gtag) gtag('event', 'finance_lab_start', { topic: tid, questions: S.n }); } catch (e) {}
   S.order = shuffle(t.qs.map((_, i) => i)).slice(0, S.n); S.idx = 0; S.res = Array(S.n).fill(null);
   view('sess'); loadQuestion();
 }
