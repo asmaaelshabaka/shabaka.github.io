@@ -186,6 +186,27 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 .sbar .skip{background:var(--card);border:2px solid var(--border);color:var(--navy)}
 .seg.sk{background:#9aa0a3}
 
+.cnt.locked{border-color:var(--border);color:var(--grey);display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 12px}
+.cnt.locked:hover{background:var(--paleor);color:var(--ortxt);border-color:var(--or)}
+.lockbg{position:fixed;inset:0;z-index:60;background:rgba(15,20,32,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.lockbg.on{display:flex;animation:swap .3s}
+.lockbox{position:relative;background:var(--card);border-radius:16px;max-width:440px;width:100%;padding:26px 24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.lockbox h2{margin:8px 0 6px;font:700 24px/1.2 Roboto,Arial,sans-serif;color:var(--ink)}
+.lockbox p{margin:0 0 10px}
+.lockbox .how{color:var(--grey);font-size:15px}
+.lockbox .cta{display:flex;align-items:center;justify-content:center;width:100%;margin-top:10px;text-decoration:none}
+.lockic{width:72px;height:72px;margin:0 auto;border-radius:50%;background:var(--pale);display:grid;place-items:center}
+.lockx{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;font-size:26px;color:var(--grey)}
+
+#signform{display:grid;gap:4px;text-align:start;margin:8px 0 4px}
+#signform label{font-weight:700;font-size:14px;color:var(--ink);margin-top:6px}
+#signform input{font:16px Lato,Arial,sans-serif;min-height:46px;padding:0 12px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--txt)}
+#signform input:focus{outline:3px solid var(--or);outline-offset:1px}
+#signform .err{color:var(--ortxt);font-weight:700;font-size:14px;min-height:1.2em}
+.lockbox .how a{color:var(--blue)}
+.acct{display:inline-flex;align-items:center;gap:8px;color:var(--grey);font-size:14px;flex-wrap:wrap}
+.acct[hidden]{display:none}
+
 .bar .logo img{display:block;width:54px;height:54px;object-fit:contain}
 .bar a.login{text-decoration:none;display:inline-block}
 .bar .menu{display:none;cursor:pointer}
@@ -215,6 +236,7 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
     <div class="tools">
       <button class="tbtn" id="snd" aria-pressed="true">Sound on</button>
       <button class="tbtn" id="spd" aria-pressed="false">Slower</button>
+      <span class="acct" id="acct" hidden><span id="acctmail"></span><button class="tbtn" id="signout">Sign out</button></span>
     </div>
   </div>
 
@@ -259,6 +281,32 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
     </div>
   </section>
 </main>
+
+<div class="lockbg" id="lockbg" role="dialog" aria-modal="true" aria-labelledby="locktitle">
+  <div class="lockbox">
+    <button class="lockx" id="lockx" aria-label="Close">×</button>
+    <div class="lockic"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><rect x="9" y="19" width="26" height="19" rx="4" fill="#f68027"/><path d="M15 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#1e3665" stroke-width="3.4"/></svg></div>
+    <div id="signp">
+      <h2 id="locktitle">Sign in for longer sessions</h2>
+      <p>5-question sessions are free for everyone. Sign in with your Shabaka Hub account to open 10 and 15.</p>
+      <form id="signform" novalidate>
+        <label for="sie">Email</label><input id="sie" type="email" autocomplete="username" required>
+        <label for="sip">Password</label><input id="sip" type="password" autocomplete="current-password" required>
+        <div class="err" id="sierr" role="alert"></div>
+        <button class="cta" id="sibtn" type="submit">Sign in</button>
+      </form>
+      <p class="how">No account yet? <a href="/#/register">Create one</a> · <a href="/#/login">Forgot password?</a></p>
+      <button class="cta alt lockfree">Keep practicing for free</button>
+    </div>
+    <div id="payp" hidden>
+      <h2>Unlock <span id="lockn">15</span>-question sessions</h2>
+      <p>One subscription unlocks the longer sessions in every topic, now and as new questions are added.</p>
+      <p class="how">To subscribe, message us. Once you have paid, we add your email and the longer sessions open for you.</p>
+      <a class="cta" id="lockgo" href="#">Subscribe on WhatsApp (number to be added)</a>
+      <button class="cta alt lockfree">Keep practicing for free</button>
+    </div>
+  </div>
+</div>
 
 <script>
 {
@@ -614,6 +662,20 @@ const TOPICS = [
   { id: 'cost', name: 'Costing methods', ic: 'stack', desc: 'Absorption and variable costing, joint costs and more.', soon: true }
 ];
 
+/* ---------- locks ----------
+   5-question sessions are open to everyone.
+   10 and 15 need a Shabaka Hub sign-in (same accounts as the main site).
+   A paid lock on 15 is planned; switch it on by setting PAID_FROM = 15
+   once the WhatsApp number is chosen and paid accounts can be checked. */
+const SIGNIN_FROM = 10;
+const PAID_FROM = Infinity;
+const WHATSAPP = '';            // owner's WhatsApp number, digits only (not chosen yet)
+let user = null;                // signed-in account, set by the Firebase script on shabakahub.com
+let paid = false;
+const needs = n => (n >= PAID_FROM && !paid) ? 'pay' : (n >= SIGNIN_FROM && !user) ? 'signin' : '';
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LOCK = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+
 /* ---------- sound: small synth sounds in the spirit of the videos ---------- */
 let ac = null, muted = false;
 function snd(kind) {
@@ -733,12 +795,17 @@ function renderHome() {
     <div class="th"><div class="ic">${svgIcon(t.ic)}</div><h2>${t.name}</h2></div>
     <p>${t.desc}</p>
     ${t.soon ? '<span class="soon">Coming soon</span>' : `<div class="meta">${t.qs.length} sample questions ready</div>
-    <div class="counts"><span>Questions:</span>${[5, 10, 15].map(n => `<button class="cnt" data-t="${t.id}" data-n="${n}" ${n > t.qs.length ? 'disabled title="Needs more questions"' : ''}>${n}</button>`).join('')}</div>`}
+    <div class="counts"><span>Questions:</span>${[5, 10, 15].map(n => n > t.qs.length ? `<button class="cnt" disabled title="Needs more questions">${n}</button>`
+      : needs(n) ? `<button class="cnt locked" data-t="${t.id}" data-n="${n}" data-lock="1" aria-label="${n} questions, ${needs(n) === 'pay' ? 'subscribers only' : 'sign in to open'}">${LOCK}${n}</button>`
+      : `<button class="cnt" data-t="${t.id}" data-n="${n}">${n}</button>`).join('')}</div>
+    <div class="meta">${user ? 'Signed in: every session is open.' : '5 questions are free. Sign in for 10 and 15.'}</div>`}
   </div>`).join('');
 }
 $('topics').addEventListener('click', e => {
   const b = e.target.closest('.cnt'); if (!b || b.disabled) return;
-  snd('tap'); startSession(b.dataset.t, +b.dataset.n);
+  snd('tap');
+  if (b.dataset.lock) { pending = { t: b.dataset.t, n: +b.dataset.n }; openLock(+b.dataset.n); return; }
+  startSession(b.dataset.t, +b.dataset.n);
 });
 
 function startSession(tid, n) {
@@ -890,6 +957,54 @@ function showEnd() {
   snd('chime');
 }
 
+/* ---------- sign-in and subscribe dialog ---------- */
+let pending = null;
+function openLock(n) {
+  const kind = needs(n);
+  $('signp').hidden = kind !== 'signin'; $('payp').hidden = kind !== 'pay';
+  $('sierr').textContent = '';
+  if (kind === 'pay') {
+    $('lockn').textContent = n;
+    const a = $('lockgo');
+    if (WHATSAPP) { a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hi, I would like to subscribe to Finance Lab.')}`; a.textContent = 'Subscribe on WhatsApp'; }
+    else { a.href = '#'; a.textContent = 'Subscribe on WhatsApp (number to be added)'; }
+  }
+  $('lockbg').classList.add('on');
+  (kind === 'signin' ? $('sie') : $('lockgo')).focus();
+}
+const closeLock = () => $('lockbg').classList.remove('on');
+$('lockx').addEventListener('click', closeLock);
+document.querySelectorAll('.lockfree').forEach(b => b.addEventListener('click', closeLock));
+$('lockbg').addEventListener('click', e => { if (e.target === $('lockbg')) closeLock(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLock(); });
+$('signform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('sierr'), btn = $('sibtn');
+  if (!window.flSignIn) { err.textContent = 'Sign-in works on shabakahub.com.'; return; }
+  btn.disabled = true; err.textContent = '';
+  try {
+    await window.flSignIn($('sie').value.trim(), $('sip').value);
+    $('sip').value = ''; closeLock(); snd('chime');
+    if (pending && !needs(pending.n)) startSession(pending.t, pending.n);
+  } catch (x) {
+    const c = (x && x.code) || '';
+    err.textContent = /invalid-credential|wrong-password|user-not-found|invalid-email/.test(c) ? 'The email or password is not right. Try again.'
+      : /too-many-requests/.test(c) ? 'Too many tries. Wait a few minutes, then try again.'
+      : 'Sign-in did not work just now. Try again.';
+  }
+  btn.disabled = false;
+});
+function updateAcct() {
+  $('acct').hidden = !user;
+  if (user) $('acctmail').textContent = user.email || 'Signed in';
+}
+$('signout').addEventListener('click', () => { if (window.flSignOut) window.flSignOut(); });
+window.onFLAuth = u => {
+  user = u ? { email: u.email } : null;
+  renderHome(); updateAcct();
+  if (S.view === 'sess' && needs(S.n)) { run++; clearInterval(timer); view('home'); }
+};
+
 /* ---------- controls ---------- */
 $('opts').addEventListener('click', e => {
   const b = e.target.closest('.opt'); if (!b || b.disabled) return;
@@ -915,7 +1030,7 @@ $('next').addEventListener('click', () => {
 });
 $('back').addEventListener('click', () => { run++; clearInterval(timer); document.querySelectorAll('.fly').forEach(c => c.remove()); view('home'); });
 $('home2').addEventListener('click', () => view('home'));
-$('again').addEventListener('click', () => { snd('tap'); startSession(S.topic, S.n); });
+$('again').addEventListener('click', () => { snd('tap'); if (needs(S.n)) { view('home'); pending = { t: S.topic, n: S.n }; openLock(S.n); return; } startSession(S.topic, S.n); });
 $('snd').addEventListener('click', () => {
   muted = !muted; $('snd').setAttribute('aria-pressed', String(!muted)); $('snd').textContent = muted ? 'Sound off' : 'Sound on'; save();
   if (!muted) snd('tap');
@@ -933,7 +1048,7 @@ function start(d) {
   $('spd').setAttribute('aria-pressed', String(K !== 1));
   renderHome();
   const s = d.S;
-  if (s && s.topic && TOPICS.some(t => t.id === s.topic && !t.soon) && Array.isArray(s.order) && s.order.length) {
+  if (s && s.topic && TOPICS.some(t => t.id === s.topic && !t.soon) && Array.isArray(s.order) && s.order.length && !needs(s.n)) {
     S = s;
     if (s.view === 'end') { showEnd(); return; }
     if (s.view === 'sess') {
@@ -947,6 +1062,15 @@ function start(d) {
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 
+</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js';
+const app = initializeApp({ apiKey: 'AIzaSyAX48zIAN2LDFlp5fcXFp3NkIqqt-rbZgY', authDomain: 'shabakacourse.firebaseapp.com', projectId: 'shabakacourse', storageBucket: 'shabakacourse.firebasestorage.app', messagingSenderId: '562429955432', appId: '1:562429955432:web:0c19ca940af07370939add' });
+const auth = getAuth(app);
+window.flSignIn = (e, p) => signInWithEmailAndPassword(auth, e, p);
+window.flSignOut = () => signOut(auth);
+onAuthStateChanged(auth, u => { if (window.onFLAuth) window.onFLAuth(u); });
 </script>
 </body>
 </html>
