@@ -107914,7 +107914,7 @@ s=A.bk(a,n,t.w).w
 q=A.J(a)
 p=A.bv(12)
 o=A.b([new A.dp(1,B.b3,A.ak(38,B.i.q()>>>16&255,B.i.q()>>>8&255,B.i.q()&255),B.kW,8)],t.g)
-return A.ck(n,A.t5(A.bv(12),new A.eh(new A.akj(r),n)),B.n,n,n,new A.cm(A.bw(4294111468),n,n,p,o,n,B.a4),n,Math.min(s.a.a*0.3,320),n,new A.ag(0,0,0,q*2),n,n,n,1/0)}}
+return A.ck(n,A.t5(A.bv(12),new A.eh(new A.akj(r),n)),B.n,n,n,new A.cm(A.bw(4294111468),n,n,p,o,n,B.a4),n,Math.max(80,(s.a.a-2*q)/4.4),n,new A.ag(0,0,0,q*2),n,n,n,1/0)}}
 A.akj.prototype={
 $0(){var s,r,q,p,o,n,m=null,l=this.a,k=l.ch,j=k.$ti.i("a1<ab.E,is>")
 j=A.a_(new A.a1(k,new A.akh(),j),!0,j.i("am.E"))
