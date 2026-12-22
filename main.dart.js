@@ -107796,7 +107796,7 @@ r=s.aU(0,o,t.nT)
 s=A.PL(a)
 q=A.PL(a)
 p=t.p
-return A.c4(A.b([A.fA(A.b([A.aH(A.EX("assets/images/lii-01-01.png",o,B.cb,o,o),44,40),new A.eh(new A.ar2(r,a),o)],p),B.I,B.hJ,B.x),A.ok(A.fA(A.b([A.rX(A.aI("Home"),"/home"),A.rX(A.aI("Courses"),"/category"),A.rX(A.aI("Instructors"),"/all_instructors"),A.rX(A.aI("Videos"),"/free_videos_categories"),A.rX(A.aI("Models"),"/blender_models"),A.rX(A.aI("Finance Lab"),"/CMA_AI"),A.rX(A.aI("AboutUs"),"/about_us"),A.rX(A.aI("ContactUs"),"/contact_us")],p),B.I,B.z,B.x),o,B.aU)],p),B.I,o,B.z,B.x)}}
+return A.c4(A.b([A.fA(A.b([A.aH(A.EX("assets/images/lii-01-01.png",o,B.cb,o,o),44,40),new A.eh(new A.ar2(r,a),o)],p),B.I,B.hJ,B.x),A.fA(A.b([A.xD(A.ok(A.fA(A.b([A.rX(A.aI("Home"),"/home"),A.rX(A.aI("Courses"),"/category"),A.rX(A.aI("Instructors"),"/all_instructors"),A.rX(A.aI("Videos"),"/free_videos_categories"),A.rX(A.aI("Models"),"/blender_models"),A.ck(o,A.rX(A.aI("Finance Lab"),"/CMA_AI"),B.n,o,o,new A.cm(o,o,o,A.bv(20),o,new A.u8(B.cN,B.Cp,B.bw,A.b([A.bw(4294208325),A.bw(4293830729)],t.t_),o,o),B.a4),o,o,o,o,o,o,o,o),A.rX(A.aI("AboutUs"),"/about_us"),A.rX(A.aI("ContactUs"),"/contact_us")],p),B.I,B.z,B.x),o,B.aU),1),A.aK("\u203a",o,o,o,A.aT(o,o,B.B,o,o,o,o,o,o,o,o,A.J(a)*1.6,o,o,B.a5,o,o,!0,o,o,o,o,o,o,o,o),o,o)],p),B.I,B.z,B.x)],p),B.I,o,B.z,B.x)}}
 A.ar2.prototype={
 $0(){var s,r,q,p,o,n=null,m=this.a,l=m.ch
 if(l.gn(0)!=null){l=l.gn(0)
@@ -107873,7 +107873,7 @@ I(a){return new A.md(new A.ab0(this),null)}}
 A.ab0.prototype={
 $2(a,b){var s,r,q,p=null,o=t.w,n=A.bk(a,p,o).w.a.a<768,m=A.bk(a,p,o).w.a.a>=768&&A.bk(a,p,o).w.a.a<1024
 o=this.a
-s=n?A.J(a):A.J(a)*1.5
+s=n?A.J(a)*0.6:A.J(a)*1.5
 r=A.J(a)/2
 if(n)q=A.J(a)*0.875
 else q=m?A.J(a)*0.9:A.J(a)
