@@ -107796,7 +107796,7 @@ r=s.aU(0,o,t.nT)
 s=A.PL(a)
 q=A.PL(a)
 p=t.p
-return A.c4(A.b([A.fA(A.b([A.aH(A.EX("assets/images/lii-01-01.png",o,B.cb,o,o),56,52),new A.eh(new A.ar2(r,a),o)],p),B.I,B.hJ,B.x)],p),B.I,o,B.z,B.x)}}
+return A.c4(A.b([A.fA(A.b([A.aH(A.EX("assets/images/lii-01-01.png",o,B.cb,o,o),44,40),new A.eh(new A.ar2(r,a),o)],p),B.I,B.hJ,B.x),A.ok(A.fA(A.b([A.rX(A.aI("Home"),"/home"),A.rX(A.aI("Courses"),"/category"),A.rX(A.aI("Instructors"),"/all_instructors"),A.rX(A.aI("Videos"),"/free_videos_categories"),A.rX(A.aI("Models"),"/blender_models"),A.rX(A.aI("Finance Lab"),"/CMA_AI"),A.rX(A.aI("AboutUs"),"/about_us"),A.rX(A.aI("ContactUs"),"/contact_us")],p),B.I,B.z,B.x),o,B.aU)],p),B.I,o,B.z,B.x)}}
 A.ar2.prototype={
 $0(){var s,r,q,p,o,n=null,m=this.a,l=m.ch
 if(l.gn(0)!=null){l=l.gn(0)
@@ -107850,7 +107850,7 @@ q=A.ck(p,A.cj(A.EX(s,B.k,B.cb,n,n),p,p),B.n,p,p,new A.cm(r,p,p,p,p,p,B.cS),p,q,p
 return q}}
 A.PJ.prototype={
 I(a){var s=null,r="/contact_us",q=A.J(a),p=A.J(a),o=A.J(a),n=t.p
-return new A.S5(A.aW9(A.b([A.aH(new A.S9(new A.cm(B.i,s,s,s,s,s,B.a4),new A.ag(p,o,p,o),B.be,A.c4(A.b([A.aH(s,A.J(a),s),A.aK("Welcome to Shabaka Hub",1,B.a6,s,A.aT(s,s,B.k,s,s,s,s,s,s,s,s,A.J(a)*0.875,s,s,B.a5,s,s,!0,s,s,s,s,s,s,s,s),s,s),A.aK("Learn, Grow, share your work",s,s,s,A.aT(s,s,A.ak(204,B.k.q()>>>16&255,B.k.q()>>>8&255,B.k.q()&255),s,s,s,s,s,s,s,s,A.J(a)*0.875,s,s,s,s,s,!0,s,s,s,s,s,s,s,s),s,s)],n),B.aj,s,B.hI,B.x),s),q*12,s),A.nV(B.oH,"/home","Home"),A.nV(B.J1,"/category","Categories-Courses"),A.nV(B.Jd,"/all_instructors","instructors"),A.nV(B.J4,s,"Share Your Work"),A.nV(B.Jb,"/free_videos_categories"," Free videos"),A.nV(B.IP,"/about_us"," About Us"),A.nV(B.IX,r," Contact Us"),A.nV(B.IN,r," Free Models"),A.nV(B.oH,"/home","Profile"),A.aUd(A.ak(B.c.V(127.5),B.u.q()>>>16&255,B.u.q()>>>8&255,B.u.q()&255),s,s),A.nV(B.IU,"/login","Log Out")],n),s,B.be,s,!1),s)}}
+return new A.S5(A.aW9(A.b([A.aH(new A.S9(new A.cm(B.k,s,s,s,s,s,B.a4),new A.ag(p,o,p,o),B.be,A.c4(A.b([A.aH(A.EX("assets/images/lii-01-01.png",s,B.cb,s,s),56,52),A.aH(s,A.J(a)/2,s),A.aK("Welcome to Shabaka Hub",1,B.a6,s,A.aT(s,s,B.i,s,s,s,s,s,s,s,s,A.J(a)*0.875,s,s,B.a5,s,s,!0,s,s,s,s,s,s,s,s),s,s),A.aK("Learn, Grow, share your work",s,s,s,A.aT(s,s,A.ak(204,B.i.q()>>>16&255,B.i.q()>>>8&255,B.i.q()&255),s,s,s,s,s,s,s,s,A.J(a)*0.875,s,s,s,s,s,!0,s,s,s,s,s,s,s,s),s,s)],n),B.aj,s,B.hI,B.x),s),q*13,s),A.nV(B.oH,"/home","Home"),A.nV(B.J1,"/category","Courses"),A.nV(B.Jd,"/all_instructors","Instructors"),A.nV(B.Jb,"/free_videos_categories","Videos"),A.nV(B.IN,"/blender_models","Models"),A.nV(B.IZ,"/CMA_AI","Finance Lab"),A.nV(B.IP,"/about_us","About Us"),A.nV(B.IX,r,"Contact Us"),A.nV(B.J4,s,"Share Your Work"),A.nV(B.ki,"/home","Profile"),A.aUd(A.ak(B.c.V(127.5),B.u.q()>>>16&255,B.u.q()>>>8&255,B.u.q()&255),s,s),(function(){try{var z=$.Z==null?($.Z=B.m):$.Z;return z.aU(0,null,t.nT).ch.gn(0)!=null}catch(e){return false}})()?A.nV(B.IU,"/login","Log Out"):null].filter(function(x){return x!=null}),n),s,B.be,s,!1),s)}}
 A.UW.prototype={
 I(a){var s=null
 return new A.U8(A.dO(this.d,B.i,s,s),A.aK(this.c,s,s,s,A.aT(s,s,B.i,s,s,s,s,s,s,s,s,A.J(a)*0.875,s,s,s,s,s,!0,s,s,s,s,s,s,s,s),s,s),new A.arS(this),s)}}
