@@ -46,7 +46,7 @@ const RESOURCES = {"assets/AssetManifest.bin": "49045b9b033a8f06d2efb6a630c4b233
 "icons/Icon-maskable-512.png": "f70f39d03ecb97a09f2654987a3e9d7e",
 "index.html": "c223d225dcda7b614ea7af7735273e8e",
 "/": "c223d225dcda7b614ea7af7735273e8e",
-"main.dart.js": "d3b63fb05b9580365e88d2ec55ba1d7f",
+"main.dart.js": "cc9a8025cd918042b02943cd6ad2840e",
 "manifest.json": "12e5d8bdc352285f48f4a2d3ecfa6f92",
 "version.json": "1518004904c3deb808910ad76d7ff30d"};
 // The application shell files that are downloaded before a service worker can
