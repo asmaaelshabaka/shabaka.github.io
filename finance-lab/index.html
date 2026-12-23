@@ -686,10 +686,10 @@ let user = null;                // signed-in account, set by the Firebase script
 let paid = false;
 const needs = n => (n >= PAID_FROM && !paid) ? 'pay' : (n >= SIGNIN_FROM && !user) ? 'signin' : '';
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// Paid plans (shown as Coming soon; no payment on the site yet). Owner set EGP prices Dec 22; USD prices not set.
-const PLANS = [{ n: 50, egp: '200 EGP' }, { n: 100, egp: '350 EGP' }, { n: 200, egp: '600 EGP' }];
+// Paid plans (shown as Coming soon; no payment on the site yet). Owner set EGP prices Dec 22 and USD prices Dec 23.
+const PLANS = [{ n: 50, egp: '200 EGP', usd: '$5' }, { n: 100, egp: '350 EGP', usd: '$9' }, { n: 200, egp: '600 EGP', usd: '$15' }];
 const inEgypt = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Cairo'; } catch (e) { return true; } })();
-const planPrice = p => inEgypt ? p.egp : 'USD soon';
+const planPrice = p => inEgypt ? p.egp : p.usd;
 const LOCK = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 
 /* ---------- sound: small synth sounds in the spirit of the videos ---------- */
