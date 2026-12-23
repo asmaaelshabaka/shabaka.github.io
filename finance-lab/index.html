@@ -221,6 +221,10 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 .cnt.paid:hover{background:var(--or);color:#fff;border-color:var(--or)}
 .psoon{font-weight:800;font-size:13px;color:var(--ortxt)}
 .pnote{margin:6px 0 0;font-weight:700;color:var(--ortxt)}
+.counts.al{display:grid;grid-template-columns:4.8em repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;max-width:420px}
+.counts.al>span:first-child{align-self:center}
+.counts.al .cnt{width:100%;min-width:0}
+.counts.al .psoon{grid-column:2/-1;align-self:center}
 </style>
 <!-- Google Analytics (same property as the main site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M6CVTJTX9D"></script>
@@ -811,10 +815,10 @@ function renderHome() {
     <div class="th"><div class="ic">${svgIcon(t.ic)}</div><h2>${t.name}</h2></div>
     <p>${t.desc}</p>
     ${t.soon ? '<span class="soon">Coming soon</span>' : `<div class="meta">${t.qs.length} sample questions ready</div>
-    <div class="counts"><span>Questions:</span>${[5, 10, 15].map(n => n > t.qs.length ? `<button class="cnt" disabled title="Needs more questions">${n}</button>`
+    <div class="counts al"><span>Questions:</span>${[5, 10, 15].map(n => n > t.qs.length ? `<button class="cnt" disabled title="Needs more questions">${n}</button>`
       : needs(n) ? `<button class="cnt locked tall" data-t="${t.id}" data-n="${n}" data-lock="1" aria-label="${n} questions, ${needs(n) === 'pay' ? 'subscribers only' : 'log in to open'}"><span class="pt">${LOCK}${n}</span><span class="pp2">${needs(n) === 'pay' ? 'Paid' : 'Log in'}</span></button>`
       : `<button class="cnt tall" data-t="${t.id}" data-n="${n}"><span class="pt">${n}</span><span class="pp2">${n === 5 ? 'Free' : 'Open'}</span></button>`).join('')}</div>
-    <div class="counts paidrow"><span>Plans:</span>${PLANS.map(p => `<button class="cnt paid" data-plan="${p.n}" aria-label="${p.n} questions, paid plan, ${esc(planPrice(p))}, coming soon"><span class="pt">${LOCK}${p.n}</span><span class="pp2">${esc(planPrice(p))}</span></button>`).join('')}<span class="psoon">Coming soon</span></div>
+    <div class="counts al paidrow"><span>Plans:</span>${PLANS.map(p => `<button class="cnt paid" data-plan="${p.n}" aria-label="${p.n} questions, paid plan, ${esc(planPrice(p))}, coming soon"><span class="pt">${LOCK}${p.n}</span><span class="pp2">${esc(planPrice(p))}</span></button>`).join('')}<span class="psoon">Coming soon</span></div>
     <div class="meta">${user ? 'Signed in: 5, 10 and 15 are open.' : '5 questions are free. Sign in for 10 and 15.'} 50, 100 and 200 come with a paid plan.</div>
     <p class="pnote" hidden>Paid plans of 50, 100 and 200 questions are coming soon.</p>`}
   </div>`).join('');
