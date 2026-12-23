@@ -212,6 +212,15 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 .bar .menu{display:none;cursor:pointer}
 @media(max-width:1080px){.bar .menu{display:grid}.bar nav.open{display:flex;position:absolute;top:84px;left:12px;right:12px;z-index:40;flex-direction:column;gap:2px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.12)}.bar nav.open a{padding:12px 14px;border-radius:8px}.bar nav.open a.on{box-shadow:none;background:var(--paleor)}}
 .bar{position:relative}
+.counts.paidrow{margin-top:8px}
+.cnt.tall,.cnt.paid{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 14px;border-radius:14px;line-height:1.15}
+.cnt.tall .pt,.cnt.paid .pt{display:inline-flex;align-items:center;gap:5px}
+.cnt.tall .pp2,.cnt.paid .pp2{font-size:12px;font-weight:800}
+.cnt.locked.tall{border-color:var(--navy);color:var(--navy);background:var(--rowhl)}
+.cnt.paid{border-color:var(--or);color:var(--ortxt);background:var(--paleor)}
+.cnt.paid:hover{background:var(--or);color:#fff;border-color:var(--or)}
+.psoon{font-weight:800;font-size:13px;color:var(--ortxt)}
+.pnote{margin:6px 0 0;font-weight:700;color:var(--ortxt)}
 </style>
 <!-- Google Analytics (same property as the main site) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M6CVTJTX9D"></script>
@@ -677,6 +686,10 @@ let user = null;                // signed-in account, set by the Firebase script
 let paid = false;
 const needs = n => (n >= PAID_FROM && !paid) ? 'pay' : (n >= SIGNIN_FROM && !user) ? 'signin' : '';
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Paid plans (shown as Coming soon; no payment on the site yet). Owner set EGP prices Dec 22; USD prices not set.
+const PLANS = [{ n: 50, egp: '200 EGP' }, { n: 100, egp: '350 EGP' }, { n: 200, egp: '600 EGP' }];
+const inEgypt = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Cairo'; } catch (e) { return true; } })();
+const planPrice = p => inEgypt ? p.egp : 'USD soon';
 const LOCK = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 
 /* ---------- sound: small synth sounds in the spirit of the videos ---------- */
@@ -799,14 +812,17 @@ function renderHome() {
     <p>${t.desc}</p>
     ${t.soon ? '<span class="soon">Coming soon</span>' : `<div class="meta">${t.qs.length} sample questions ready</div>
     <div class="counts"><span>Questions:</span>${[5, 10, 15].map(n => n > t.qs.length ? `<button class="cnt" disabled title="Needs more questions">${n}</button>`
-      : needs(n) ? `<button class="cnt locked" data-t="${t.id}" data-n="${n}" data-lock="1" aria-label="${n} questions, ${needs(n) === 'pay' ? 'subscribers only' : 'sign in to open'}">${LOCK}${n}</button>`
-      : `<button class="cnt" data-t="${t.id}" data-n="${n}">${n}</button>`).join('')}</div>
-    <div class="meta">${user ? 'Signed in: every session is open.' : '5 questions are free. Sign in for 10 and 15.'}</div>`}
+      : needs(n) ? `<button class="cnt locked tall" data-t="${t.id}" data-n="${n}" data-lock="1" aria-label="${n} questions, ${needs(n) === 'pay' ? 'subscribers only' : 'log in to open'}"><span class="pt">${LOCK}${n}</span><span class="pp2">${needs(n) === 'pay' ? 'Paid' : 'Log in'}</span></button>`
+      : `<button class="cnt tall" data-t="${t.id}" data-n="${n}"><span class="pt">${n}</span><span class="pp2">${n === 5 ? 'Free' : 'Open'}</span></button>`).join('')}</div>
+    <div class="counts paidrow"><span>Plans:</span>${PLANS.map(p => `<button class="cnt paid" data-plan="${p.n}" aria-label="${p.n} questions, paid plan, ${esc(planPrice(p))}, coming soon"><span class="pt">${LOCK}${p.n}</span><span class="pp2">${esc(planPrice(p))}</span></button>`).join('')}<span class="psoon">Coming soon</span></div>
+    <div class="meta">${user ? 'Signed in: 5, 10 and 15 are open.' : '5 questions are free. Sign in for 10 and 15.'} 50, 100 and 200 come with a paid plan.</div>
+    <p class="pnote" hidden>Paid plans of 50, 100 and 200 questions are coming soon.</p>`}
   </div>`).join('');
 }
 $('topics').addEventListener('click', e => {
   const b = e.target.closest('.cnt'); if (!b || b.disabled) return;
   snd('tap');
+  if (b.dataset.plan) { const note = b.closest('.topic').querySelector('.pnote'); if (note) note.hidden = false; return; }
   if (b.dataset.lock) { pending = { t: b.dataset.t, n: +b.dataset.n }; openLock(+b.dataset.n); return; }
   startSession(b.dataset.t, +b.dataset.n);
 });
