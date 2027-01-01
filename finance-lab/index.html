@@ -314,7 +314,8 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 /* ---------- drag and drop statements ---------- */
 .ddhead h2{margin:4px 0 2px;font:700 clamp(21px,2.6vw,28px)/1.2 Roboto,Arial,sans-serif;color:var(--ink)}
 .ddhead p{margin:0 0 12px;color:var(--grey)}
-.ddbank{position:sticky;top:0;z-index:30;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:10px 12px 12px;margin:0 0 10px;box-shadow:0 8px 22px rgba(30,54,101,.10);max-height:40vh;overflow:auto;transition:opacity .3s}
+.ddtop{position:sticky;top:0;z-index:30;background:var(--card);padding:6px 0 2px}
+.ddbank{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:10px 12px 12px;margin:0 0 10px;box-shadow:0 8px 22px rgba(30,54,101,.10);max-height:40vh;overflow:auto;transition:opacity .3s}
 .ddbank.empty{display:none}
 .ddbh{display:flex;justify-content:space-between;align-items:center;font:700 13px Roboto,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ortxt);margin-bottom:8px}
 .ddbh span{letter-spacing:0;text-transform:none;color:var(--grey);font-weight:700}
@@ -332,7 +333,7 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 .ddchip.ghost{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;cursor:grabbing;box-shadow:0 14px 30px rgba(0,0,0,.25);background:var(--card);margin:0}
 .ddchip.shake{animation:ddshake .5s}
 @keyframes ddshake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
-.ddmsg{min-height:26px;margin:0 0 12px;padding:6px 12px;border-radius:10px;font-size:15px;color:var(--grey)}
+.ddmsg{min-height:26px;margin:0 0 6px;padding:6px 12px;border-radius:10px;font-size:15px;color:var(--grey)}
 .ddmsg.ok{background:light-dark(#e6f4ec,#173224);color:light-dark(#1f6b43,#9fe0bb)}
 .ddmsg.bad{background:light-dark(#fde8e6,#3a1c1a);color:light-dark(#b3261e,#ffb4ab)}
 .ddsts{display:grid;gap:clamp(10px,1.4vw,16px);align-items:start}
@@ -476,8 +477,8 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
     <div class="card ddc">
       <div class="sbar"><button class="back" id="ddback">← Topics</button><span class="tn" id="ddname"></span><span class="qn" id="ddprog"></span><span class="sc" id="ddtime">0:00</span></div>
       <div class="ddhead"><h2 id="ddtitle"></h2><p id="ddintro"></p></div>
-      <div class="ddbank" id="ddbank"></div>
-      <div class="ddmsg" id="ddmsg" aria-live="polite"></div>
+      <div class="ddtop"><div class="ddbank" id="ddbank"></div>
+      <div class="ddmsg" id="ddmsg" aria-live="polite"></div></div>
       <div class="ddsts" id="ddsts"></div>
       <div class="ddend" id="ddend" hidden></div>
     </div>
@@ -3221,7 +3222,7 @@ function ddUpdate(quiet) {
   $('ddprog').textContent = `${P.size} of ${its.length} placed`;
   if ($('ddleft')) $('ddleft').textContent = `${its.length - P.size} left`;
   if (sh.is) {
-    const r = ddIS(), has = k => its.some(i => P.has(i[0]) && DDZ.is.findIndex(z => z[0] === i[2].slice(3)) <= DDZ.is.findIndex(z => z[0] === k));
+    const r = ddIS(), has = k => its.some(i => P.has(i[0]) && i[2].startsWith('is.') && DDZ.is.findIndex(z => z[0] === i[2].slice(3)) <= DDZ.is.findIndex(z => z[0] === k));
     ddSet($('ddc-gp').querySelector('b'), r.gp, has('=gp'), quiet);
     ddSet($('ddc-op').querySelector('b'), r.op, has('=op'), quiet);
     ddSet($('ddc-pbt').querySelector('b'), r.pbt, has('=pbt'), quiet);
