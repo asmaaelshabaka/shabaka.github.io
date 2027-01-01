@@ -28381,7 +28381,7 @@ q=d==null?A.ak(51,B.ck.q()>>>16&255,B.ck.q()>>>8&255,B.ck.q()&255):d
 p=new A.IA(new A.bF(o,t.JF),new A.EC(o,o,n,s,q,o,o,o,o,!0,o,o,B.jS,!1,o,o,o,!0,o,B.HG,B.jW,15,o,o,r,B.AV,B.jG,B.jG,B.bU,7,0,B.A,o,o),new A.bd(new A.aq($.as,t.LR),t.zh),A.b([],t.wi))
 $.aNO().Ar(p)
 return p},
-m5(a,b,c,d,e){if(typeof b==="string"&&(b.indexOf("/for-")===0||b.indexOf("/finance-lab")===0)){window.location.href=b;return null}var s=null,r=$.ci().to.a
+m5(a,b,c,d,e){if(typeof b==="string"&&(b.indexOf("/for-")===0||b.indexOf("/finance-lab")===0||b.indexOf("mailto:")===0)){window.location.href=b;return null}var s=null,r=$.ci().to.a
 if(b===r)return s
 if(d!=null)b=A.rt(s,b,d).gmO()
 r=A.aj7(a,s).gL()
@@ -107886,15 +107886,16 @@ A.ab_.prototype={
 $0(){A.m5($.ai(),this.a.d,null,null,t.z)},
 $S:0}
 A.Sr.prototype={
-I(a){var h=null,P=[{a:"co",d:"/assets/partners/for-companies.png",r7:function(){return "For companies"},f:{a:1},PA:function(){return "Train your finance team"},PB:function(){return "Construction, real estate, trading and more"},e:"See how \u2192",shUrl:"/for-companies/"},{a:"tc",d:"/assets/partners/for-centers.png",r7:function(){return "For training centers"},f:{a:1},PA:function(){return "Send us your questions"},PB:function(){return "Your center\u2019s name and logo on its own tab"},e:"See how \u2192",shUrl:"/for-training-centers/"}]
-return A.ck(h,A.c4(A.b([A.aK("Practical training on financial statements from real companies",h,h,h,A.aT(h,h,B.i,h,h,h,h,h,h,h,h,A.J(a)*1.25,h,h,B.a5,h,h,!0,h,h,h,h,h,h,h,h),h,h),A.aH(h,A.J(a)*0.5,h),A.aK("Pick the one that fits you.",h,h,h,A.aT(h,h,B.u,h,h,h,h,h,h,h,h,A.J(a),h,h,h,h,h,!0,h,h,h,h,h,h,h,h),h,h),A.aH(h,A.J(a)*1.5,h),new A.md(new A.agA(P),h)],t.p),B.aj,h,B.z,B.x),B.n,h,h,h,h,h,h,new A.ag(0,0,0,A.J(a)*2),h,h,h,h)}}
+I(a){var h=null,P=[{a:"tc",d:"/assets/partners/sample-center.png",r7:function(){return "Demo Training Center"},f:{a:1},PA:function(){return "Sample partner: its students practise here"},PB:function(){return "\u0645\u0631\u0643\u0632 \u062a\u062f\u0631\u064a\u0628 \u062a\u062c\u0631\u064a\u0628\u064a"},e:"Open its tab \u2192",shUrl:"/finance-lab/?co=center"},{a:"re",d:"/assets/partners/sample-realestate.png",r7:function(){return "Demo Real Estate Co."},f:{a:1},PA:function(){return "Sample partner: its accountants practise here"},PB:function(){return "\u0634\u0631\u0643\u0629 \u0639\u0642\u0627\u0631\u0627\u062a \u062a\u062c\u0631\u064a\u0628\u064a\u0629"},e:"Open its tab \u2192",shUrl:"/finance-lab/?co=realestate"},{a:"it",d:"/assets/partners/sample-importer.png",r7:function(){return "Demo Import & Trade Co."},f:{a:1},PA:function(){return "Sample partner: its accountants practise here"},PB:function(){return "\u0634\u0631\u0643\u0629 \u0627\u0633\u062a\u064a\u0631\u0627\u062f \u062a\u062c\u0631\u064a\u0628\u064a\u0629"},e:"Open its tab \u2192",shUrl:"/finance-lab/?co=importer"},{a:"you",d:"/assets/partners/your-logo.png",r7:function(){return "Your logo here"},f:{a:1},PA:function(){return "Train your team or students with us"},PB:function(){return "\u062d\u0637 \u0627\u0644\u0644\u0648\u062c\u0648 \u0628\u062a\u0627\u0639\u0643 \u0645\u0639\u0627\u0646\u0627"},e:"Request a demo \u2192",shUrl:"mailto:info@shabakahub.com?subject=Request%20a%20demo"}]
+return A.ck(h,A.c4(A.b([A.aK("Our partners\u2019 practice tabs",h,h,h,A.aT(h,h,B.i,h,h,h,h,h,h,h,h,A.J(a)*1.25,h,h,B.a5,h,h,!0,h,h,h,h,h,h,h,h),h,h),A.aH(h,A.J(a)*0.5,h),A.aK("Sample partners: open one to see its own tab, with the questions ready to start.  \u0634\u0631\u0643\u0627\u0621 \u062a\u062c\u0631\u064a\u0628\u064a\u064a\u0646: \u0627\u0641\u062a\u062d \u0623\u064a \u0648\u0627\u062d\u062f \u0648\u0634\u0648\u0641 \u0627\u0644\u062a\u0627\u0628 \u0628\u062a\u0627\u0639\u0647",h,h,h,A.aT(h,h,B.u,h,h,h,h,h,h,h,h,A.J(a),h,h,h,h,h,!0,h,h,h,h,h,h,h,h),h,h),A.aH(h,A.J(a)*1.5,h),new A.md(new A.agA(P),h)],t.p),B.aj,h,B.z,B.x),B.n,h,h,h,h,h,h,new A.ag(0,0,0,A.J(a)*2),h,h,h,h)}}
 A.agB.prototype={
 $0(){var s=this.a.ay
 return new A.md(new A.agA(s.dD(s)),null)},
 $S:707}
 A.agA.prototype={
 $2(a,b){var s,r,q,p=b.b
-s=2
+if(p>=1100)s=4
+else s=2
 r=A.J(a)
 q=this.a
 return A.cj(A.aWm(s,A.J(a)*2,new A.agz(q),q.length,r*2,null,B.vK,!0),null,null)},
