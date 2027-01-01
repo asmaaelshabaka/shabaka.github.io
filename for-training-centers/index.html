@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Training Centers | Shabaka Hub</title>
+<meta name="description" content="Send us your questions or topics and your students practise them on Shabaka Hub, as drag and drop statements and step-by-step questions.">
+<link rel="icon" type="image/png" href="/assets/assets/images/lii-01-01.png">
+<!-- Google Analytics (same property as the main site) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M6CVTJTX9D"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-M6CVTJTX9D');</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3f0,#0f1420);--card:light-dark(#fff,#161e2e);--ink:light-dark(#1e2936,#e8ecf3);--txt:light-dark(#2b2f36,#d5dbe5);--navy:light-dark(#1e3665,#a9c2f0);--or:#f68027;--paleor:light-dark(#fde2c8,#4a3018);--ortxt:light-dark(#c25a0c,#ffb070);--pale:light-dark(#e2ebf6,#20304d);--grey:light-dark(#6b717b,#98a1af);--border:light-dark(#d4d9de,#33405a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 Lato,Carlito,Calibri,Arial,sans-serif}
+a{color:inherit}
+.bar{position:relative;display:flex;align-items:center;gap:14px;padding:18px clamp(14px,3vw,28px);font-family:Roboto,Arial,sans-serif;color:var(--ink)}
+.bar .logo img{display:block;width:54px;height:54px;object-fit:contain}
+.bar .menu{width:40px;height:40px;border:0;background:none;display:none;place-items:center;color:inherit;cursor:pointer}
+.bar nav{flex:1;display:flex;justify-content:center;gap:clamp(10px,2vw,30px);font-size:15px;font-weight:500}
+.bar nav a{text-decoration:none;padding:6px 2px;white-space:nowrap}
+.bar nav a.on{color:var(--or);box-shadow:inset 0 -3px 0 var(--or)}
+.bar .login{background:#111;color:#fff;border-radius:6px;padding:9px 14px;font-weight:500;font-size:13px;text-decoration:none}
+.bar .here{display:none;font-weight:700;color:var(--or)}
+@media(max-width:1180px){.bar nav{display:none}.bar .here{display:block;flex:1}.bar .menu{display:grid}
+.bar nav.open{display:flex;position:absolute;top:84px;left:12px;right:12px;z-index:40;flex-direction:column;gap:2px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.bar nav.open a{padding:12px 14px;border-radius:8px}.bar nav.open a.on{box-shadow:none;background:var(--paleor)}}
+main{max-width:1080px;margin:0 auto;padding:8px clamp(14px,3vw,28px) 56px}
+.kick{color:var(--or);font:700 14px Roboto,Arial,sans-serif;letter-spacing:.22em;margin-top:18px}
+h1{margin:8px 0 10px;font:700 clamp(30px,4.6vw,46px)/1.08 Roboto,Arial,sans-serif;color:var(--ink);max-width:22ch}
+.lead{font-size:clamp(18px,2vw,20px);max-width:60ch;margin:0 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;font:600 16px Roboto,Arial,sans-serif;text-decoration:none}
+.btn.main{background:linear-gradient(90deg,#f0703e,#f5ad48);color:#1b1b1b}
+.btn.alt{border:1.5px solid var(--border);background:var(--card);color:var(--ink)}
+h2{font:700 clamp(22px,2.6vw,28px)/1.2 Roboto,Arial,sans-serif;color:var(--ink);margin:44px 0 14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px 18px 18px 64px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:700 16px Roboto,Arial,sans-serif}
+.steps b{display:block;color:var(--ink);margin-bottom:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:var(--or);transform:translateY(-2px);outline:none}
+.card b{color:var(--ink);font:700 18px Roboto,Arial,sans-serif}
+.card span{color:var(--grey);font-size:15px}
+.card em{font-style:normal;color:var(--ortxt);font-weight:700;margin-top:auto;padding-top:8px;font-size:15px}
+.shot{border-radius:10px;border:1px solid var(--border);width:100%;height:auto;margin:6px 0 8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{border:1.5px solid var(--border);background:var(--card);border-radius:18px;padding:7px 14px;text-decoration:none;font-size:15px;color:var(--ink)}
+.chips a:hover{border-color:var(--or)}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;padding:0;margin:0;list-style:none}
+.inc li{padding-left:28px;position:relative}
+.inc li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:10px;border-left:3px solid var(--or);border-bottom:3px solid var(--or);transform:rotate(-45deg)}
+.end{margin-top:46px;background:var(--pale);border-radius:18px;padding:26px clamp(18px,3vw,32px)}
+.end h2{margin-top:0}
+.end p{margin:0 0 16px;max-width:60ch}
+.small{color:var(--grey);font-size:15px}
+</style>
+</head>
+<body>
+<header class="bar">
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false"><svg width="22" height="16" viewBox="0 0 22 16"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2"/></svg></button>
+  <a class="logo" href="/#/home" aria-label="Shabaka Hub home"><img src="/assets/assets/images/lii-01-01.png" alt="Shabaka Hub" width="54" height="54"></a>
+  <span class="here">For Training Centers</span>
+  <nav aria-label="Site" id="nav"><a href="/#/home">Home</a><a href="/#/free_videos_categories">Videos</a><a href="/finance-lab/">Finance Lab</a><a href="/for-companies/">For Companies</a><a href="/for-training-centers/" class="on" aria-current="page">For Training Centers</a><a href="/#/about_us">About Us</a><a href="/#/contact_us">Contact</a></nav>
+  <a class="login" href="/#/login">Login</a>
+</header>
+<main>
+<div class="kick">FOR TRAINING CENTERS</div>
+<h1>Send us your questions. Your students practise them here.</h1>
+<p class="lead">Send us your questions, or the topics and question style your courses go through. We turn them into interactive practice in a tab with your center’s name, built on real companies’ statements.</p>
+<div class="cta"><a class="btn main" data-ev="aud_send_center" href="mailto:info@shabakahub.com?subject=Questions%20for%20our%20students">Send us your questions</a><a class="btn alt" href="#formats">See how they look</a></div>
+
+<h2>How it works</h2>
+<ol class="steps">
+<li><b>Send your questions or topics</b>A file, a past exam, or just the course outline and the style you use.</li>
+<li><b>We build them in your tab</b>With your center’s name and logo, split by course and level.</li>
+<li><b>Your students practise</b>On the site, one question after another, with a score for each set.</li>
+</ol>
+
+<h2 id="formats">How your questions can look</h2>
+<div class="cards">
+<a class="card" href="/finance-lab/?ind=re"><b>Drag and drop statements</b><span>Students drag items into the income statement, balance sheet and cash flow. A wrong place flashes red and says why.</span><em>Try one →</em></a>
+<a class="card" href="/finance-lab/?tab=t-b3"><b>Step-by-step questions</b><span>Students pick an answer, then see the working build up step by step.</span><em>Try one →</em></a>
+<a class="card" href="/finance-lab/?tab=t-fs"><b>Pro forma statements</b><span>Students build next year’s statements from a set of assumptions.</span><em>Try one →</em></a>
+</div>
+
+<h2>Sample topics from our bank</h2>
+<div class="chips">
+<a href="/finance-lab/?tab=t-b3">The three statements</a>
+<a href="/finance-lab/?tab=t-bde">Debits, credits and the equation</a>
+<a href="/finance-lab/?tab=t-bac">Accruals versus cash</a>
+<a href="/finance-lab/?tab=t-fs">Pro forma statements</a>
+<a href="/finance-lab/?tab=t-bud">Budgeting</a>
+<a href="/finance-lab/?tab=t-var">Variance analysis</a>
+<a href="/finance-lab/?tab=t-cb">Cost behaviour</a>
+<a href="/finance-lab/?tab=t-cm">Costing methods</a>
+<a href="/finance-lab/?tab=t-pj">Process & joint costing</a>
+<a href="/finance-lab/?tab=t-perf">Performance & pricing</a>
+</div>
+
+<h2>What your center gets</h2>
+<ul class="inc">
+<li>A tab with your center’s name and logo</li>
+<li>Your own questions, in your style and your levels</li>
+<li>Our ready questions on top, if you want them</li>
+<li>A hint on every wrong answer, and a score for each set</li>
+</ul>
+
+<div class="end">
+<h2>Send us a few questions to start</h2>
+<p>Attach a few of your questions, or tell us the course and level, and we’ll send you back a sample tab to look at.</p>
+<div class="cta"><a class="btn main" data-ev="aud_send_center" href="mailto:info@shabakahub.com?subject=Questions%20for%20our%20students">Send us your questions</a><a class="btn alt" href="/finance-lab/">Try Finance Lab free</a></div>
+<p class="small">info@shabakahub.com</p>
+</div>
+</main>
+<script>document.getElementById('menu').addEventListener('click',()=>{const n=document.getElementById('nav'),o=n.classList.toggle('open');document.getElementById('menu').setAttribute('aria-expanded',String(o));});
+document.querySelectorAll('a[data-ev]').forEach(a=>a.addEventListener('click',()=>{try{gtag('event',a.dataset.ev,{page:location.pathname})}catch(e){}}));</script>
+</body>
+</html>

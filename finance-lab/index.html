@@ -444,7 +444,7 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
   <span class="here">Finance Lab</span>
   <nav aria-label="Site" id="nav">
     <a href="/#/home">Home</a><a href="/#/free_videos_categories">Videos</a>
-    <a href="/finance-lab/" class="on" aria-current="page">Finance Lab</a><a href="/#/about_us">About Us</a><a href="/#/contact_us">Contact</a>
+    <a href="/finance-lab/" class="on" aria-current="page">Finance Lab</a><a href="/for-companies/">For Companies</a><a href="/for-training-centers/">For Training Centers</a><a href="/#/about_us">About Us</a><a href="/#/contact_us">Contact</a>
   </nav>
   <a class="login" href="/#/login">Login To Course</a>
 </header>
@@ -3454,6 +3454,7 @@ $('dd').addEventListener('click', e => {
 const DDPLAY = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>`;
 let DDI = 're';
 try { const v = localStorage.getItem('flDDI'); if (v && DDINDN[v]) DDI = v; } catch (e) {}
+try { const v = new URLSearchParams(location.search).get('ind'); if (v && DDINDN[v]) DDI = v; } catch (e) {}
 function ddTabs() {
   return `<div class="ddtabs" role="tablist" aria-label="Industries">${Object.entries(DDINDN).map(([k, n]) => `<button role="tab" data-ddi="${k}" aria-selected="${k === DDI}">${n}<span>${ddList(k).length}</span></button>`).join('')}</div>`;
 }
@@ -3515,7 +3516,7 @@ const SECS = [
   const co = out.filter(x => x.id === 'co'), tp = out.filter(x => x.id !== 'co');
   SECS.splice(0, SECS.length, ...co, ...(dd ? [dd] : []), ...tp, ...rest);
 })();
-let SEC = (() => { if (CO && /[?&]co=/.test(location.search)) return 'co'; try { const s = localStorage.getItem('flSec'); if (SECS.some(x => x.id === s)) return s; } catch (e) {} return SECS.find(x => x.id !== 'co').id; })();
+let SEC = (() => { if (CO && /[?&]co=/.test(location.search)) return 'co'; try { const q = new URLSearchParams(location.search); if (DDINDN[q.get('ind')] && SECS.some(x => x.id === 'dd')) return 'dd'; const t = q.get('tab'); if (t && SECS.some(x => x.id === t)) return t; } catch (e) {} try { const s = localStorage.getItem('flSec'); if (SECS.some(x => x.id === s)) return s; } catch (e) {} return SECS.find(x => x.id !== 'co').id; })();
 
 
 /* ---------- locks ----------
@@ -3727,10 +3728,7 @@ function renderHome() {
     <div class="counts al"><span>Questions:</span>${[5, 10, 15].map(n => n > t.qs.length ? `<button class="cnt" disabled title="Needs more questions">${n}</button>`
       : needs(n) ? `<button class="cnt locked tall" data-t="${t.id}" data-n="${n}" data-lock="1" aria-label="${n} questions, ${needs(n) === 'pay' ? 'subscribers only' : 'log in to open'}"><span class="pt">${LOCK}${n}</span><span class="pp2">${needs(n) === 'pay' ? 'Paid' : 'Log in'}</span></button>`
       : `<button class="cnt tall" data-t="${t.id}" data-n="${n}"><span class="pt">${n}</span><span class="pp2">${n === 5 ? 'Free' : 'Open'}</span></button>`).join('')}</div>
-    <div class="counts al paidrow"><span>Plans:</span>${PLANS.map(p => tier >= p.n ? `<span class="cnt paid on" title="Active on your account">${p.n}</span>`
-      : `<button class="cnt paid" data-plan="${p.n}" aria-label="${p.n} questions, paid plan, ${esc(priceOf(p))}${PLANS_ON ? '' : ', coming soon'}"><span class="pt">${LOCK}${p.n}</span><span class="pp2">${esc(priceOf(p).replace('USD price to be set', 'USD soon'))}</span></button>`).join('')}${PLANS_ON ? '' : '<span class="psoon">Coming soon</span>'}</div>
-    <div class="meta">${user ? 'Signed in: 5, 10 and 15 are open.' : '5 questions are free. Sign in for 10 and 15.'} 50, 100 and 200 come with a paid plan.</div>
-    <p class="pnote" hidden>Paid plans of 50, 100 and 200 questions are coming soon.</p>`}
+    <div class="meta">${user ? 'Signed in: 5, 10 and 15 are open.' : '5 questions are free. Sign in for 10 and 15.'}</div>`}
   </div>`).join('');
 }
 $('topics').addEventListener('click', e => {
