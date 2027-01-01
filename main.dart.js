@@ -107492,7 +107492,7 @@ l.toString
 l=J.h7(l,new A.akf(),t.N)
 l=A.a_(l,!0,l.$ti.i("am.E"))
 for(var _i=l.length-1;_i>=0;--_i)if(/blender/i.test(l[_i]))l.splice(_i,1)
-l=["/assets/slides/centers.png","/assets/slides/companies.png","/assets/slides/try-free.png"]
+l=["/assets/slides/centers.png?v=2","/assets/slides/co-realestate.png?v=2","/assets/slides/co-trading.png?v=2","/assets/slides/co-factory.png?v=2","/assets/slides/co-services.png?v=2","/assets/slides/try-free.png?v=2"]
 m.st(0,0)
 k=m.cz$
 k===$&&A.a()
@@ -107931,7 +107931,7 @@ A.aki.prototype={
 $2(a,b){this.a.CW.sn(0,a)},
 $S:710}
 A.akh.prototype={
-$1(a){var u=/centers/.test(a)?"/for-training-centers/":/companies/.test(a)?"/for-companies/":"/finance-lab/"
+$1(a){var u=/centers/.test(a)?"/for-training-centers/":/\/co-/.test(a)?"/for-companies/":"/finance-lab/"
 return A.hL(null,A.Tw(a,null,B.cb,null,1/0),B.a1,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,new A.ab_({d:u}),null,null,null,null,null,null)},
 $S:711}
 A.TH.prototype={
