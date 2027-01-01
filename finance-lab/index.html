@@ -3503,7 +3503,7 @@ const TOPICS = [
   { sec: 'ifrs', id: 'ifrs1', name: 'IFRS in practice', ic: 'doc', desc: 'Leases, investment property and amortised cost, with the same animated walk-throughs.', qs: [], soon: true }
 ];
 const SECS = [
-  ...(CO ? [{ id: 'co', name: COMPANY.name, logo: true, kick: COMPANY.name.toUpperCase(), intro: 'Practice picked by ' + COMPANY.name + ' for its ' + COMPANY.who + ': multiple choice and drag and drop.', note: 'Sample partner: a company or training center adds its own questions, figures and logo here.' }] : []),
+  ...(CO ? [{ id: 'co', name: COMPANY.name, logo: true, kick: COMPANY.name.toUpperCase(), intro: 'Practice picked by ' + COMPANY.name + ' for its ' + COMPANY.who + ': multiple choice and drag and drop.', note: 'Demo Training Lab, open to everyone. A real partner’s Training Lab opens only for the emails of its own students or staff.' }] : []),
   { id: 'basics', name: 'Accounting Basics', kick: 'ACCOUNTING BASICS', intro: 'Start here: the building blocks of accounting, step by step.', note: 'Original practice questions written for Shabaka Hub, with fictional companies and simple numbers.' },
   { id: 'dd', name: 'Drag & drop statements', kick: 'DRAG AND DROP', intro: 'Pick an industry and go through its questions one after another. Drag each item into the income statement, the balance sheet and the cash flow.', note: 'Built on real companies’ published statements, with new numbers and made-up names. A wrong place flashes red and tells you why.' },
   { id: 'cma', name: 'CMA Part 1', kick: 'CMA PART 1', intro: 'Exam-style practice for CMA Part 1.', note: 'Questions rewritten from CMA practice material, with new numbers and fictional companies.' },
@@ -3721,7 +3721,7 @@ function renderSecs() {
   $('kick').innerHTML = sc.kick + ' &nbsp;|&nbsp; PRACTICE';
   $('hnote').textContent = sc.note; $('hnote').hidden = !sc.note;
   $('cob').hidden = SEC !== 'co';
-  if (SEC === 'co') $('cob').innerHTML = `${COMPANY.logo}<div><b>${esc(COMPANY.lab || COMPANY.name)}</b><span>${esc(COMPANY.tagline)} · powered by Shabaka Hub Finance Lab</span></div><span class="demo">Demo partner</span>`;
+  if (SEC === 'co') $('cob').innerHTML = `${COMPANY.logo}<div><b>${esc(COMPANY.lab || COMPANY.name)}</b><span>${esc(COMPANY.tagline)} · powered by Shabaka Hub Finance Lab</span></div><span class="demo">Demo, open to all</span>`;
 }
 $('secs').addEventListener('click', e => {
   const b = e.target.closest('[data-sec]'); if (!b || b.dataset.sec === SEC) return;
