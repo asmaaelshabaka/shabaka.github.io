@@ -427,6 +427,8 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 .ddql .qn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pale);color:var(--navy);display:grid;place-items:center;font:900 14px Roboto,Arial,sans-serif}
 .ddql .qc b{display:block;font:700 14.5px Roboto,Arial,sans-serif;color:var(--ink)}
 .ddql .qc span{font-size:12.5px;color:var(--grey)}
+.ddstart svg,.ddgo svg{width:13px;height:13px;flex:none}
+.ddstart{display:inline-flex;align-items:center;gap:10px}
 
 .bar .logo img{display:block;width:54px;height:54px;object-fit:contain}
 .bar a.login{text-decoration:none;display:inline-block}
@@ -3493,7 +3495,7 @@ const TOPICS = [
 const SECS = [
   ...(CO ? [{ id: 'co', name: COMPANY.name, logo: true, kick: COMPANY.name.toUpperCase(), intro: 'Practice picked by ' + COMPANY.name + ' for its team: multiple choice and drag and drop.', note: 'Demo: a partner company or training centre adds its own questions, figures and logo here.' }] : []),
   { id: 'basics', name: 'Accounting Basics', kick: 'ACCOUNTING BASICS', intro: 'Start here: the building blocks of accounting, step by step.', note: 'Original practice questions written for Shabaka Hub, with fictional companies and simple numbers.' },
-  { id: 'dd', name: 'Drag & drop statements', kick: 'DRAG AND DROP', intro: 'Pick an industry and go through its questions one after another. Drag each item into the income statement, the balance sheet and the cash flow.', note: 'Original practice with fictional companies. A wrong place flashes red and tells you why.' },
+  { id: 'dd', name: 'Drag & drop statements', kick: 'DRAG AND DROP', intro: 'Pick an industry and go through its questions one after another. Drag each item into the income statement, the balance sheet and the cash flow.', note: 'Built on real companies’ published statements, with new numbers and made-up names. A wrong place flashes red and tells you why.' },
   { id: 'cma', name: 'CMA Part 1', kick: 'CMA PART 1', intro: 'Exam-style practice for CMA Part 1.', note: 'Questions rewritten from CMA practice material, with new numbers and fictional companies.' },
   { id: 'ifrs', name: 'IFRS', kick: 'IFRS', intro: 'IFRS standards in practice. This section is being built.', note: '' }
 ];
@@ -3509,8 +3511,9 @@ const SECS = [
     });
   });
   const dd = later.find(x => x.id === 'dd'); const rest = later.filter(x => x.id !== 'dd');
-  if (dd) { dd.name = 'Statements by industry (drag & drop)'; out.push(dd); }
-  SECS.splice(0, SECS.length, ...out, ...rest);
+  if (dd) dd.name = 'Statements by industry (drag & drop)';
+  const co = out.filter(x => x.id === 'co'), tp = out.filter(x => x.id !== 'co');
+  SECS.splice(0, SECS.length, ...co, ...(dd ? [dd] : []), ...tp, ...rest);
 })();
 let SEC = (() => { if (CO && /[?&]co=/.test(location.search)) return 'co'; try { const s = localStorage.getItem('flSec'); if (SECS.some(x => x.id === s)) return s; } catch (e) {} return SECS.find(x => x.id !== 'co').id; })();
 
