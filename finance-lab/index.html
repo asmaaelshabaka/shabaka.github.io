@@ -311,6 +311,101 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 @keyframes tein{from{transform:translateY(-14px) scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.tacc .te.in{animation:none}}
 
+/* ---------- drag and drop statements ---------- */
+.ddhead h2{margin:4px 0 2px;font:700 clamp(21px,2.6vw,28px)/1.2 Roboto,Arial,sans-serif;color:var(--ink)}
+.ddhead p{margin:0 0 12px;color:var(--grey)}
+.ddbank{position:sticky;top:0;z-index:30;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:10px 12px 12px;margin:0 0 10px;box-shadow:0 8px 22px rgba(30,54,101,.10);max-height:40vh;overflow:auto;transition:opacity .3s}
+.ddbank.empty{display:none}
+.ddbh{display:flex;justify-content:space-between;align-items:center;font:700 13px Roboto,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ortxt);margin-bottom:8px}
+.ddbh span{letter-spacing:0;text-transform:none;color:var(--grey);font-weight:700}
+.ddchips{display:flex;flex-wrap:wrap;gap:8px}
+.ddchip{touch-action:none;user-select:none;-webkit-user-select:none;display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:44px;border:2px solid var(--navyf);background:var(--pale);color:var(--ink);border-radius:12px;padding:6px 12px;text-align:left;cursor:grab;transition:transform .15s,box-shadow .15s,background .2s}
+.ddchip:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(30,54,101,.18)}
+.ddchip .dl{font:700 14.5px/1.25 Roboto,Arial,sans-serif}
+.ddchip .dv{font:900 13.5px Roboto,Arial,sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
+.ddchip .dv i{font-style:normal;font-weight:700;color:var(--grey);font-size:11.5px}
+.ddchip .dv em{font-style:normal;color:var(--grey);margin:0 6px}
+.ddchip.sel{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 0 0 4px var(--paleor)}
+.ddchip.sel .dv,.ddchip.sel .dv i,.ddchip.sel .dv em{color:#fff}
+.ddchip.wrongc{border-color:#d93b2b}
+.ddchip.lifted{opacity:.3}
+.ddchip.ghost{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;cursor:grabbing;box-shadow:0 14px 30px rgba(0,0,0,.25);background:var(--card);margin:0}
+.ddchip.shake{animation:ddshake .5s}
+@keyframes ddshake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.ddmsg{min-height:26px;margin:0 0 12px;padding:6px 12px;border-radius:10px;font-size:15px;color:var(--grey)}
+.ddmsg.ok{background:light-dark(#e6f4ec,#173224);color:light-dark(#1f6b43,#9fe0bb)}
+.ddmsg.bad{background:light-dark(#fde8e6,#3a1c1a);color:light-dark(#b3261e,#ffb4ab)}
+.ddsts{display:grid;gap:clamp(10px,1.4vw,16px);align-items:start}
+.ddsts.n1{grid-template-columns:minmax(0,560px);justify-content:center}
+.ddsts.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ddsts.n3{grid-template-columns:1fr 1.15fr 1.15fr}
+@media(max-width:1000px){.ddsts.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.ddsts.n3 .ddcf{grid-column:1/-1}}
+@media(max-width:700px){.ddsts.n2,.ddsts.n3{grid-template-columns:minmax(0,1fr)}}
+.ddst{padding:12px 12px 14px}
+.ddst h3{margin:0}
+.ddyh{display:grid;grid-template-columns:1fr repeat(var(--yc,1),72px);font:700 12px Roboto,Arial,sans-serif;color:var(--grey);text-align:right;margin:6px 0 2px;padding:0 8px}
+#dd-bs .ddyh{--yc:2}
+.dz{border:2px dashed var(--border);border-radius:10px;padding:6px 8px 8px;margin:8px 0;transition:border-color .2s,background .2s,box-shadow .2s;outline:none}
+.dz .zh{font:700 11.5px Roboto,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ortxt)}
+.dz .zslot{font-size:13px;color:var(--grey);opacity:.75;padding:4px 0 0;text-align:center}
+.picking .dz{border-color:var(--navy);background:light-dark(#f3f7fc,#182338)}
+.dz.over,.picking .dz:hover,.dz:focus-visible{border-color:var(--or);border-style:solid;background:var(--paleor);box-shadow:0 0 0 3px var(--paleor)}
+.dz.bad{border-color:#d93b2b !important;border-style:solid;background:light-dark(#fde8e6,#3a1c1a) !important;animation:ddshake .5s}
+.ddrow{display:grid;grid-template-columns:1fr 72px;align-items:center;gap:6px;padding:5px 2px;border-bottom:1px solid var(--sep);font-size:14.5px}
+#dd-bs .ddrow{grid-template-columns:1fr 72px 72px}
+.ddrow b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ddrow b.neg{color:var(--ortxt)}
+.ddrow.in{animation:ddin .5s cubic-bezier(.2,.8,.3,1.2)}
+.ddrow.in{background:light-dark(#e6f4ec,#173224);transition:background 1.6s}
+.ddrow.late span::after{content:' ·  after a retry';font-size:11.5px;color:#d93b2b}
+@keyframes ddin{from{transform:translateY(-10px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.ddtot{display:grid;grid-template-columns:1fr 72px;gap:6px;padding:7px 8px;border-top:2px solid var(--navy);font:700 15px Roboto,Arial,sans-serif;color:var(--ink)}
+#dd-bs .ddtot{grid-template-columns:1fr 72px 72px}
+.ddtot b{text-align:right;font-variant-numeric:tabular-nums;color:var(--grey)}
+.ddtot.on b{color:var(--navy)}
+.ddtot b.neg{color:var(--ortxt)}
+.ddtot.fin{background:var(--navyf);color:#fff;border-radius:8px;border-top:0;margin-top:6px}
+.ddtot.fin b{color:#fff}
+.pop{animation:ddpop .5s}
+@keyframes ddpop{40%{background:var(--paleor)}}
+.ddchk{display:flex;gap:8px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--tip);color:var(--grey);font-weight:700;font-size:14px}
+.ddchk .ci{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--todo);flex:none}
+.ddchk.ok{background:light-dark(#e6f4ec,#173224);color:light-dark(#1f6b43,#9fe0bb)}
+.ddchk.ok .ci{background:#2f8f5b;color:#fff}
+.ddchk.bad{background:light-dark(#fde8e6,#3a1c1a);color:light-dark(#b3261e,#ffb4ab)}
+.ddcf .cfh{font:700 11.5px Roboto,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ortxt);margin:12px 0 2px}
+.cfr{display:grid;grid-template-columns:1fr 78px;gap:6px;padding:5px 4px;border-bottom:1px solid var(--sep);font-size:14.5px;color:var(--grey);transition:color .3s}
+.cfr small{display:block;font-size:11.5px;color:var(--grey)}
+.cfr b{text-align:right;font-variant-numeric:tabular-nums;color:var(--grey)}
+.cfr.on{color:var(--ink)}.cfr.on b{color:var(--ink)}.cfr.on b.neg{color:var(--ortxt)}
+.cfr.tot{font-weight:700;border-top:2px solid var(--navy);border-bottom:0}
+.cfr.tot.on b{color:var(--navy)}
+.cfr.big.on{background:var(--navyf);color:#fff;border-radius:8px}.cfr.big.on b{color:#fff}
+.ddfly{font-size:16px;padding:2px 10px}
+.ddend{margin-top:18px;border-top:2px solid var(--sep);padding-top:16px}
+.ddeh{display:flex;gap:18px;align-items:center}
+.ddeh h2{margin:0;font:700 24px Roboto,Arial,sans-serif;color:var(--ink)}
+.ddeh p{margin:4px 0 0}
+.dds{flex:none;width:96px;height:96px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:900 26px Roboto,Arial,sans-serif;animation:ddin .6s}
+/* topic cards for the drag and drop section */
+.ddlv{align-self:flex-start;font:700 12px Roboto,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:12px;padding:3px 10px;background:var(--paleor);color:var(--ortxt)}
+.ddgos{display:flex;flex-wrap:wrap;gap:8px}
+.ddgo{min-height:44px;border:2px solid var(--navyf);background:var(--card);color:var(--navy);border-radius:22px;padding:0 16px;font:700 14.5px Roboto,Arial,sans-serif;display:inline-flex;align-items:center;gap:8px}
+.ddgo:hover{background:var(--navyf);color:#fff}
+.ddgo svg{width:12px;height:12px}
+.ddmini{display:flex;gap:6px;margin:2px 0}
+.ddmini span{flex:1;height:42px;border-radius:6px;border:2px dashed var(--border);display:grid;place-items:center;font:700 11px Roboto,Arial,sans-serif;color:var(--grey)}
+.ddmini span.on{border-style:solid;border-color:var(--navy);color:var(--navy);background:var(--pale)}
+/* partner banner */
+.cob{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.cob svg{width:52px;height:52px;flex:none}
+.cob b{display:block;font:700 19px Roboto,Arial,sans-serif;color:var(--ink)}
+.cob span{color:var(--grey);font-size:14px}
+.cob .demo{margin-left:auto;font:700 12px Roboto,Arial,sans-serif;background:var(--todo);color:var(--grey);border-radius:12px;padding:4px 10px;white-space:nowrap}
+.secs button .lg{width:22px;height:22px;display:inline-grid}
+.secs button .lg svg{width:22px;height:22px}
+@media(prefers-reduced-motion:reduce){.ddrow.in,.dds,.dz.bad,.ddchip.shake,.pop{animation:none}}
+
 .bar .logo img{display:block;width:54px;height:54px;object-fit:contain}
 .bar a.login{text-decoration:none;display:inline-block}
 .bar .menu{display:none;cursor:pointer}
@@ -324,7 +419,7 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
   <a class="logo" href="/#/home" aria-label="Shabaka Hub home"><img src="/assets/assets/images/lii-01-01.png" alt="Shabaka Hub" width="54" height="54"></a>
   <span class="here">Finance Lab</span>
   <nav aria-label="Site" id="nav">
-    <a href="/#/home">Home</a><a href="/#/category">Courses</a><a href="/#/all_instructors">Instructors</a><a href="/#/free_videos_categories">Videos</a><a href="/#/blender_models">Models</a>
+    <a href="/#/home">Home</a><a href="/#/free_videos_categories">Videos</a>
     <a href="/finance-lab/" class="on" aria-current="page">Finance Lab</a><a href="/#/about_us">About Us</a><a href="/#/contact_us">Contact</a>
   </nav>
   <a class="login" href="/#/login">Login To Course</a>
@@ -346,6 +441,7 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 
   <!-- topics -->
   <section class="view on" id="home">
+    <div class="cob" id="cob" hidden></div>
     <div class="secs" id="secs" role="tablist" aria-label="Sections"></div>
     <p class="secintro" id="secintro"></p>
     <div class="topics" id="topics"></div>
@@ -371,6 +467,18 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
         <button class="cta" id="next">Next question</button>
         <button class="cta alt" id="replay">Watch the steps again</button>
       </div>
+    </div>
+  </section>
+
+  <!-- drag and drop statements -->
+  <section class="view" id="dd">
+    <div class="card ddc">
+      <div class="sbar"><button class="back" id="ddback">← Topics</button><span class="tn" id="ddname"></span><span class="qn" id="ddprog"></span><span class="sc" id="ddtime">0:00</span></div>
+      <div class="ddhead"><h2 id="ddtitle"></h2><p id="ddintro"></p></div>
+      <div class="ddbank" id="ddbank"></div>
+      <div class="ddmsg" id="ddmsg" aria-live="polite"></div>
+      <div class="ddsts" id="ddsts"></div>
+      <div class="ddend" id="ddend" hidden></div>
     </div>
   </section>
 
@@ -2864,6 +2972,437 @@ const BAC_Q = [
     tip: 'Prepaid expense: asset. Unearned revenue: liability.' }
 ];
 
+/* ---------- drag and drop: build the three statements ----------
+   Items sit in a bank on top. The student drags each one to its place
+   (or taps it, then taps the place). A wrong place flashes red and the
+   item goes back with a hint. When balance sheet items are placed, the
+   cash flow statement works itself out from the change between the years. */
+const DDZ = {
+  is: [['rev', 'Revenue', 1], ['cos', 'Cost of sales', -1], ['=gp', 'Gross profit'], ['opex', 'Operating expenses', -1], ['=op', 'Operating profit'],
+       ['fin', 'Finance items', -1], ['=pbt', 'Profit before tax'], ['tax', 'Income tax', -1], ['=np', 'Net profit for the year']],
+  bs: [['nca', 'Non-current assets'], ['ca', 'Current assets'], ['=ta', 'Total assets'], ['eq', 'Equity'], ['ncl', 'Non-current liabilities'], ['cl', 'Current liabilities'], ['=tel', 'Total equity and liabilities']]
+};
+const DDZN = { 'is.rev': 'revenue', 'is.cos': 'cost of sales', 'is.opex': 'operating expenses', 'is.fin': 'finance items', 'is.tax': 'income tax',
+  'bs.nca': 'non-current assets', 'bs.ca': 'current assets', 'bs.eq': 'equity', 'bs.ncl': 'non-current liabilities', 'bs.cl': 'current liabilities' };
+const DDLEV = { short: 'Short', medium: 'Medium', long: 'Long' };
+
+/* items: [id, label, zone, value (IS, signed) or [2025, 2026] / 2026 (BS), role, hint]
+   roles: nc = non-cash cost added back; wc = operating working capital; ppe:<id> = fixed asset bought (with its depreciation item);
+          fin = borrowing; cap = share capital; re = retained earnings; cash */
+const DD_P = [
+  { id: 's1', lev: 'short', co: 'Cedar Bakery', t: 'Cedar Bakery: build the income statement', years: [2026],
+    intro: 'Five lines from Cedar Bakery’s books. Put each one in the right part of the income statement.',
+    items: [
+      ['rev', 'Sales of bread and cakes', 'is.rev', 1200, '', 'Sales to customers are revenue, the top line.'],
+      ['cos', 'Flour, butter and baking costs', 'is.cos', -700, '', 'Costs of making the goods sold go in cost of sales.'],
+      ['opex', 'Shop rent and salaries', 'is.opex', -250, '', 'Rent and office salaries are operating expenses, below gross profit.'],
+      ['int', 'Interest on the bank loan', 'is.fin', -30, '', 'Interest is a finance cost, shown after operating profit.'],
+      ['tax', 'Income tax expense', 'is.tax', -50, '', 'Tax on the year’s profit comes last, after profit before tax.']] },
+  { id: 's2', lev: 'short', co: 'Blue Nile Logistics', t: 'Blue Nile Logistics: build the income statement', years: [2026],
+    intro: 'A delivery company with a little interest income too. Where does each line belong?',
+    items: [
+      ['rev', 'Delivery fees earned', 'is.rev', 3400, '', 'Fees for the service the company sells are revenue.'],
+      ['cos', 'Fuel and drivers’ wages', 'is.cos', -2100, '', 'For a delivery company, fuel and drivers are the direct cost of the service: cost of sales.'],
+      ['opex', 'Head office costs', 'is.opex', -600, '', 'Head office costs are operating expenses.'],
+      ['fi', 'Interest earned on deposits', 'is.fin', 20, '', 'Interest earned is a finance item, below operating profit. It adds to profit.'],
+      ['int', 'Interest on borrowings', 'is.fin', -90, '', 'Interest paid on loans is a finance cost.'],
+      ['tax', 'Income tax expense', 'is.tax', -150, '', 'Tax goes after profit before tax.']] },
+  { id: 'm1', lev: 'medium', co: 'Sunrise Pharmacy', t: 'Sunrise Pharmacy: income statement and balance sheet', years: [2026],
+    intro: 'Twelve items for 2026. Build the income statement, then the balance sheet, and see it balance.',
+    items: [
+      ['rev', 'Sales of medicines', 'is.rev', 2000, '', 'Sales are revenue.'],
+      ['cos', 'Cost of medicines sold', 'is.cos', -1200, '', 'The cost of the stock that was sold is cost of sales.'],
+      ['opex', 'Staff and rent', 'is.opex', -400, '', 'Staff and rent are operating expenses.'],
+      ['dep', 'Depreciation', 'is.opex', -100, 'nc', 'Depreciation spreads the cost of equipment over its life. It is an operating expense.'],
+      ['tax', 'Income tax expense', 'is.tax', -60, '', 'Tax on profit comes last in the income statement.'],
+      ['ppe', 'Shop fittings and equipment (net)', 'bs.nca', 900, '', 'Equipment used for years is a non-current asset.'],
+      ['inv', 'Inventory of medicines', 'bs.ca', 300, '', 'Stock that will be sold soon is a current asset.'],
+      ['ar', 'Trade receivables', 'bs.ca', 250, '', 'Money customers owe, due within months, is a current asset.'],
+      ['cash', 'Cash at bank', 'bs.ca', 150, '', 'Cash is a current asset.'],
+      ['ap', 'Trade payables', 'bs.cl', 200, '', 'Amounts owed to suppliers, due soon, are current liabilities.'],
+      ['loan', 'Bank loan due in 2029', 'bs.ncl', 500, '', 'A loan due after more than a year is a non-current liability.'],
+      ['sc', 'Share capital', 'bs.eq', 600, '', 'Money put in by the owners is equity.'],
+      ['re', 'Retained earnings', 'bs.eq', 300, '', 'Profits kept in the business are equity.']] },
+  { id: 'm2', lev: 'medium', co: 'Orbit Electronics', t: 'Orbit Electronics: income statement and balance sheet', years: [2026],
+    intro: 'Thirteen items, with a few trickier ones: software, prepaid and accrued costs.',
+    items: [
+      ['rev', 'Revenue', 'is.rev', 4500, '', 'Revenue is the top line.'],
+      ['cos', 'Cost of goods sold', 'is.cos', -2900, '', 'The cost of the products sold is cost of sales.'],
+      ['opex', 'Selling and admin expenses', 'is.opex', -800, '', 'Selling and admin costs are operating expenses.'],
+      ['dep', 'Depreciation', 'is.opex', -150, 'nc', 'Depreciation is an operating expense.'],
+      ['int', 'Finance cost', 'is.fin', -70, '', 'Interest is a finance cost.'],
+      ['tax', 'Income tax expense', 'is.tax', -130, '', 'Tax comes after profit before tax.'],
+      ['ppe', 'Property, plant and equipment', 'bs.nca', 1800, '', 'Long-term assets used in the business are non-current.'],
+      ['soft', 'Software licences (intangible)', 'bs.nca', 200, '', 'Software used for years is an intangible non-current asset.'],
+      ['inv', 'Inventory', 'bs.ca', 600, '', 'Inventory is a current asset.'],
+      ['pre', 'Prepaid insurance', 'bs.ca', 50, '', 'Paid in advance for the coming months: a current asset.'],
+      ['ar', 'Trade receivables', 'bs.ca', 400, '', 'Money owed by customers is a current asset.'],
+      ['cash', 'Cash', 'bs.ca', 250, '', 'Cash is a current asset.'],
+      ['ap', 'Trade payables', 'bs.cl', 350, '', 'Owed to suppliers and due soon: a current liability.'],
+      ['acc', 'Accrued expenses', 'bs.cl', 100, '', 'Costs used but not yet paid are a current liability.'],
+      ['loan', 'Long-term bank loan', 'bs.ncl', 900, '', 'A loan due after a year is non-current.'],
+      ['sc', 'Share capital', 'bs.eq', 1000, '', 'Owners’ money is equity.'],
+      ['re', 'Retained earnings', 'bs.eq', 950, '', 'Profits kept are equity.']] },
+  { id: 'l1', lev: 'long', co: 'Delta Furniture', t: 'Delta Furniture: all three statements, 2025 and 2026', years: [2025, 2026],
+    intro: 'Place the income statement for 2026 and the balance sheet for both years. The cash flow builds itself from the changes.',
+    items: [
+      ['rev', 'Revenue', 'is.rev', 5000, '', 'Revenue is the top line.'],
+      ['cos', 'Cost of sales', 'is.cos', -3000, '', 'Cost of sales sits right under revenue.'],
+      ['opex', 'Selling and admin expenses', 'is.opex', -700, '', 'Selling and admin costs are operating expenses.'],
+      ['dep', 'Depreciation', 'is.opex', -300, 'nc', 'Depreciation is an operating expense. It uses no cash, so the cash flow adds it back.'],
+      ['int', 'Finance cost', 'is.fin', -100, '', 'Interest is a finance cost.'],
+      ['ctax', 'Current tax expense', 'is.tax', -160, '', 'Current tax is the tax payable on this year’s taxable profit. It goes in income tax.'],
+      ['dtax', 'Deferred tax expense', 'is.tax', -40, '', 'Deferred tax is also part of the income tax line. It comes from timing differences, not this year’s tax bill.'],
+      ['ppe', 'Property, plant and equipment (net)', 'bs.nca', [2400, 2900], 'ppe:dep', 'Long-term assets are non-current.'],
+      ['inv', 'Inventory', 'bs.ca', [600, 700], 'wc', 'Inventory is a current asset.'],
+      ['ar', 'Trade receivables', 'bs.ca', [500, 650], 'wc', 'Money owed by customers is a current asset.'],
+      ['cash', 'Cash', 'bs.ca', [300, 290], 'cash', 'Cash is a current asset.'],
+      ['ap', 'Trade payables', 'bs.cl', [400, 480], 'wc', 'Owed to suppliers and due soon: a current liability.'],
+      ['ctp', 'Current tax payable', 'bs.cl', [80, 100], 'wc', 'Tax still owed to the tax authority, due within a year: a current liability.'],
+      ['loan', 'Bank loan (long-term)', 'bs.ncl', [1000, 1200], 'fin', 'A loan due after a year is non-current.'],
+      ['dtl', 'Deferred tax liability', 'bs.ncl', [120, 160], 'wc', 'Deferred tax liability is tax to be paid in later years: a non-current liability.'],
+      ['sc', 'Share capital', 'bs.eq', [1500, 1500], 'cap', 'Owners’ money is equity.'],
+      ['re', 'Retained earnings', 'bs.eq', [700, 1100], 're', 'Profits kept in the business are equity.']] },
+  { id: 'l2', lev: 'long', co: 'Horizon Telecom', t: 'Horizon Telecom: all three statements, 2025 and 2026', years: [2025, 2026],
+    intro: 'Twenty-one items with amortisation, prepaid and accrued costs and deferred tax. Watch every movement reach the cash flow.',
+    items: [
+      ['rev', 'Service revenue', 'is.rev', 8000, '', 'Revenue is the top line.'],
+      ['cos', 'Network and content costs', 'is.cos', -4800, '', 'The direct cost of the service sold is cost of sales.'],
+      ['opex', 'Operating expenses', 'is.opex', -1300, '', 'General running costs are operating expenses.'],
+      ['dep', 'Depreciation', 'is.opex', -500, 'nc', 'Depreciation is an operating expense, added back in the cash flow.'],
+      ['amo', 'Amortisation of licences', 'is.opex', -100, 'nc', 'Amortisation is depreciation for intangible assets: an operating expense with no cash.'],
+      ['int', 'Finance cost', 'is.fin', -200, '', 'Interest is a finance cost.'],
+      ['ctax', 'Current tax expense', 'is.tax', -230, '', 'Current tax belongs in the income tax line.'],
+      ['dtax', 'Deferred tax expense', 'is.tax', -50, '', 'Deferred tax expense is part of income tax too.'],
+      ['ppe', 'Property, plant and equipment', 'bs.nca', [3000, 3400], 'ppe:dep', 'Network equipment is a non-current asset.'],
+      ['lic', 'Licences (intangible assets)', 'bs.nca', [600, 700], 'ppe:amo', 'Licences used for years are intangible non-current assets.'],
+      ['inv', 'Inventory of handsets', 'bs.ca', [900, 800], 'wc', 'Inventory is a current asset.'],
+      ['ar', 'Trade receivables', 'bs.ca', [1100, 1300], 'wc', 'Money owed by customers is a current asset.'],
+      ['pre', 'Prepaid expenses', 'bs.ca', [100, 150], 'wc', 'Costs paid in advance for the next months are a current asset.'],
+      ['cash', 'Cash', 'bs.ca', [800, 570], 'cash', 'Cash is a current asset.'],
+      ['ap', 'Trade payables', 'bs.cl', [700, 760], 'wc', 'Owed to suppliers: a current liability.'],
+      ['acc', 'Accrued expenses', 'bs.cl', [150, 120], 'wc', 'Costs used but not yet paid are a current liability.'],
+      ['ctp', 'Current tax payable', 'bs.cl', [90, 110], 'wc', 'Tax owed within a year is a current liability.'],
+      ['loan', 'Bank loan (long-term)', 'bs.ncl', [2000, 1700], 'fin', 'A loan due after a year is non-current.'],
+      ['dtl', 'Deferred tax liability', 'bs.ncl', [200, 250], 'wc', 'Tax to be paid in later years is a non-current liability.'],
+      ['sc', 'Share capital', 'bs.eq', [2000, 2200], 'cap', 'Owners’ money is equity.'],
+      ['re', 'Retained earnings', 'bs.eq', [1360, 1780], 're', 'Profits kept are equity.']] }
+];
+
+/* demo partner: every name, logo and number here is a placeholder */
+const COMPANY = { id: 'demo', name: 'Demo Training Co.', tagline: 'Practice space for our team',
+  logo: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#1e3665"/><text x="22.5" y="31" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="700" font-size="19" fill="#fff">DT</text><circle cx="38.5" cy="36.5" r="3.6" fill="#f68027"/></svg>` };
+const CO = (() => { try { return new URLSearchParams(location.search).get('co') === COMPANY.id || !/shabakahub\.com$/.test(location.hostname); } catch (e) { return false; } })();
+DD_P.push({ id: 'c1', lev: 'medium', co: COMPANY.name, own: true, t: 'Demo Training Co.: our month-end statements', years: [2026],
+  intro: 'Our own numbers for 2026. Place each line, then check that the balance sheet balances.',
+  items: [
+    ['rev', 'Training fees earned', 'is.rev', 1800, '', 'Fees for courses delivered are revenue.'],
+    ['cos', 'Trainer fees', 'is.cos', -900, '', 'Trainers deliver the service we sell, so their fees are cost of sales.'],
+    ['opex', 'Rent and admin', 'is.opex', -350, '', 'Rent and admin are operating expenses.'],
+    ['dep', 'Depreciation of equipment', 'is.opex', -80, 'nc', 'Depreciation is an operating expense.'],
+    ['tax', 'Income tax expense', 'is.tax', -110, '', 'Tax comes last.'],
+    ['eqp', 'Training equipment (net)', 'bs.nca', 500, '', 'Equipment used for years is a non-current asset.'],
+    ['ar', 'Fees owed by clients', 'bs.ca', 260, '', 'Money clients owe is a current asset.'],
+    ['cash', 'Cash at bank', 'bs.ca', 340, '', 'Cash is a current asset.'],
+    ['unf', 'Course fees received in advance', 'bs.cl', 120, '', 'Fees paid for courses not yet delivered are a liability until we deliver: current.'],
+    ['ap', 'Payables to trainers', 'bs.cl', 80, '', 'Amounts owed soon are current liabilities.'],
+    ['sc', 'Share capital', 'bs.eq', 400, '', 'Owners’ money is equity.'],
+    ['re', 'Retained earnings', 'bs.eq', 500, '', 'Profits kept are equity.']] });
+const ddPuz = id => DD_P.find(p => p.id === id);
+const ddList = lev => DD_P.filter(p => p.lev === lev && !p.own);
+
+/* ---------- state ---------- */
+let D = null;   // { p, placed:Set, miss:{}, first, sel, t0, tick }
+const ddf = n => n < 0 ? `(${fmt(-n)})` : fmt(n);
+const ddIt = id => D.p.items.find(i => i[0] === id);
+const ddVal = (it, y) => Array.isArray(it[3]) ? it[3][D.p.years.indexOf(y)] : it[3];
+const ddHas = s => D.p.items.some(i => i[2].startsWith(s + '.'));
+const ddShow = () => ({ is: ddHas('is'), bs: ddHas('bs'), cf: D.p.years.length > 1 });
+
+function ddStart(pid) {
+  const p = ddPuz(pid); if (!p) return;
+  clearInterval(D && D.tick);
+  D = { p, placed: new Set(), miss: {}, wrong: 0, sel: null, t0: Date.now(), tick: 0, done: false };
+  view('dd');
+  $('ddname').textContent = (p.own ? COMPANY.name : DDLEV[p.lev] + ' · ' + p.co);
+  $('ddtitle').textContent = p.t; $('ddintro').textContent = p.intro;
+  $('ddend').hidden = true; $('ddmsg').textContent = ''; $('ddmsg').className = 'ddmsg';
+  ddBank(); ddSheets(); ddUpdate(true);
+  D.tick = setInterval(ddClock, 1000); ddClock();
+  try { if (window.gtag) gtag('event', 'finance_lab_dd_start', { puzzle: pid }); } catch (e) {}
+}
+function ddClock() {
+  if (!D || D.done) return;
+  const s = Math.floor((Date.now() - D.t0) / 1000);
+  $('ddtime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function ddBank() {
+  const left = shuffle(D.p.items.filter(i => !D.placed.has(i[0])));
+  $('ddbank').innerHTML = `<div class="ddbh"><b>Items to place</b><span id="ddleft"></span></div><div class="ddchips">${left.map(i => `<button class="ddchip" data-i="${i[0]}" aria-pressed="false"><span class="dl">${esc(i[1])}</span><span class="dv">${Array.isArray(i[3]) ? D.p.years.map((y, k) => `<i>${y}</i> ${fmt(i[3][k])}`).join('<em>·</em>') : ddf(i[3])}</span></button>`).join('')}</div>`;
+}
+function ddZone(s, k, lab) {
+  return `<div class="dz" data-z="${s}.${k}" tabindex="0" role="button" aria-label="Place in ${lab}"><div class="zh">${lab}</div><div class="zr" id="dzr-${s}-${k}"></div><div class="zslot">Drop here</div></div>`;
+}
+function ddSheets() {
+  const sh = ddShow(), Y = D.p.years, last = Y[Y.length - 1];
+  const yh = cols => `<div class="ddyh"><span></span>${cols.map(y => `<span>${y}</span>`).join('')}</div>`;
+  let h = '';
+  if (sh.is) h += `<div class="st ddst" id="dd-is"><h3>Income statement</h3><div class="per">For the year ${last}</div>${yh([last])}
+    ${DDZ.is.map(([k, l]) => k[0] === '=' ? `<div class="ddtot" id="ddc-${k.slice(1)}"><span>${l}</span><b data-v="">—</b></div>` : ddZone('is', k, l)).join('')}</div>`;
+  if (sh.bs) h += `<div class="st ddst" id="dd-bs"><h3>Balance sheet</h3><div class="per">At 31 December</div>${yh(Y)}
+    ${DDZ.bs.map(([k, l]) => k[0] === '=' ? `<div class="ddtot" id="ddc-${k.slice(1)}"><span>${l}</span>${Y.map(y => `<b data-y="${y}">—</b>`).join('')}</div>` : ddZone('bs', k, l)).join('')}
+    <div class="ddchk" id="ddchk"><span class="ci">⚖</span><span id="ddchkt">Balance check: place the balance sheet items</span></div></div>`;
+  if (sh.cf) h += `<div class="st ddst ddcf" id="dd-cf"><h3>Cash flow statement</h3><div class="per">For the year ${last}, indirect method · works itself out</div><div id="ddcfb"></div></div>`;
+  $('ddsts').className = 'ddsts n' + [sh.is, sh.bs, sh.cf].filter(Boolean).length;
+  $('ddsts').innerHTML = h;
+  if (sh.cf) ddCFBuild();
+}
+
+/* ---------- cash flow lines ---------- */
+function ddCFBuild() {
+  const its = D.p.items, L = [];
+  L.push({ g: 'op', h: 'Operating activities' });
+  L.push({ g: 'op', id: 'np', l: 'Net profit for the year', need: its.filter(i => i[2].startsWith('is.')).map(i => i[0]), f: () => ddIS().np });
+  its.filter(i => i[4] === 'nc').forEach(i => L.push({ g: 'op', id: 'nc-' + i[0], l: 'Add back: ' + i[1].toLowerCase(), need: [i[0]], f: () => -i[3] }));
+  its.filter(i => i[4] === 'wc').forEach(i => {
+    const asset = /bs\.(n?ca)$/.test(i[2]), d = i[3][1] - i[3][0], v = asset ? -d : d;
+    const word = d === 0 ? 'No change in' : d > 0 ? 'Increase in' : 'Decrease in';
+    L.push({ g: 'op', id: 'wc-' + i[0], l: `${word} ${i[1].toLowerCase()}`, need: [i[0]], f: () => v, from: i[0] });
+  });
+  L.push({ g: 'op', tot: 'cfo', l: 'Cash from operating activities' });
+  L.push({ g: 'inv', h: 'Investing activities' });
+  its.filter(i => /^ppe:/.test(i[4])).forEach(i => {
+    const dep = ddIt(i[4].slice(4));
+    L.push({ g: 'inv', id: 'pp-' + i[0], l: 'Bought: ' + i[1].replace(/ \(.*\)$/, '').toLowerCase(), need: [i[0], dep[0]], f: () => -(i[3][1] - i[3][0] - dep[3]), from: i[0], hint: `change ${fmt(i[3][1] - i[3][0])} + ${dep[1].toLowerCase()} ${fmt(-dep[3])}` });
+  });
+  L.push({ g: 'inv', tot: 'cfi', l: 'Cash used in investing activities' });
+  L.push({ g: 'fin', h: 'Financing activities' });
+  its.filter(i => i[4] === 'fin' || i[4] === 'cap').forEach(i => {
+    const d = i[3][1] - i[3][0];
+    if (i[4] === 'cap' && d === 0) { L.push({ g: 'fin', id: 'f-' + i[0], l: 'New shares issued', need: [i[0]], f: () => 0, from: i[0] }); return; }
+    L.push({ g: 'fin', id: 'f-' + i[0], l: i[4] === 'cap' ? 'New shares issued' : d >= 0 ? 'New borrowing: ' + i[1].toLowerCase() : 'Repaid: ' + i[1].toLowerCase(), need: [i[0]], f: () => d, from: i[0] });
+  });
+  const re = its.find(i => i[4] === 're');
+  if (re) L.push({ g: 'fin', id: 'div', l: 'Dividends paid', need: [re[0], ...its.filter(i => i[2].startsWith('is.')).map(i => i[0])], f: () => -(ddIS().np - (re[3][1] - re[3][0])), from: re[0], hint: 'profit minus the rise in retained earnings' });
+  L.push({ g: 'fin', tot: 'cff', l: 'Cash from financing activities' });
+  L.push({ g: 'end', tot: 'net', l: 'Net change in cash', big: 1 });
+  const cash = its.find(i => i[4] === 'cash');
+  L.push({ g: 'end', id: 'c0', l: `Cash at 1 January ${D.p.years[1]}`, need: [cash[0]], f: () => cash[3][0], from: cash[0], plain: 1 });
+  L.push({ g: 'end', tot: 'c1', l: `Cash at 31 December ${D.p.years[1]}` });
+  D.cf = L;
+  $('ddcfb').innerHTML = L.map((x, n) => x.h ? `<div class="cfh">${x.h}</div>`
+    : `<div class="cfr${x.tot ? ' tot' : ''}${x.big ? ' big' : ''}" id="cf-${n}"><span>${esc(x.l)}${x.hint ? `<small>${esc(x.hint)}</small>` : ''}</span><b>—</b></div>`).join('')
+    + '<div class="ddchk cfchk" id="cfchk"><span class="ci">✓</span><span id="cfchkt">Cash check: waiting for the movements</span></div>';
+}
+function ddIS() {
+  const v = k => D.p.items.filter(i => i[2] === 'is.' + k && D.placed.has(i[0])).reduce((a, i) => a + i[3], 0);
+  const gp = v('rev') + v('cos'), op = gp + v('opex'), pbt = op + v('fin'), np = pbt + v('tax');
+  return { gp, op, pbt, np };
+}
+
+/* ---------- refresh totals, checks and cash flow ---------- */
+function ddSet(el, v, show, quiet) {
+  if (!el) return;
+  const key = show ? String(v) : '';
+  if (el.dataset.v === key) return;
+  el.dataset.v = key;
+  el.classList.toggle('neg', show && v < 0);
+  if (!show) { el.textContent = '—'; el.parentElement.classList.remove('on'); return; }
+  el.parentElement.classList.add('on');
+  if (quiet || reduced) { el.textContent = ddf(v); return; }
+  const from = 0, t0 = performance.now(), ms = 520;
+  el.parentElement.classList.remove('pop'); void el.offsetWidth; el.parentElement.classList.add('pop');
+  const step = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3; el.textContent = ddf(Math.round(from + (v - from) * e)); if (k < 1 && el.dataset.v === key) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function ddUpdate(quiet) {
+  const sh = ddShow(), its = D.p.items, P = D.placed;
+  $('ddprog').textContent = `${P.size} of ${its.length} placed`;
+  if ($('ddleft')) $('ddleft').textContent = `${its.length - P.size} left`;
+  if (sh.is) {
+    const r = ddIS(), has = k => its.some(i => P.has(i[0]) && DDZ.is.findIndex(z => z[0] === i[2].slice(3)) <= DDZ.is.findIndex(z => z[0] === k));
+    ddSet($('ddc-gp').querySelector('b'), r.gp, has('=gp'), quiet);
+    ddSet($('ddc-op').querySelector('b'), r.op, has('=op'), quiet);
+    ddSet($('ddc-pbt').querySelector('b'), r.pbt, has('=pbt'), quiet);
+    const isAll = its.filter(i => i[2].startsWith('is.')).every(i => P.has(i[0]));
+    ddSet($('ddc-np').querySelector('b'), r.np, isAll, quiet);
+    $('ddc-np').classList.toggle('fin', isAll);
+  }
+  if (sh.bs) {
+    const bsI = its.filter(i => i[2].startsWith('bs.')), bsAll = bsI.every(i => P.has(i[0]));
+    const res = [];
+    D.p.years.forEach(y => {
+      const sum = re => bsI.filter(i => re.test(i[2]) && P.has(i[0])).reduce((a, i) => a + ddVal(i, y), 0);
+      const ta = sum(/bs\.n?ca$/), tel = sum(/bs\.(eq|ncl|cl)$/);
+      const anyA = bsI.some(i => /bs\.n?ca$/.test(i[2]) && P.has(i[0])), anyL = bsI.some(i => /bs\.(eq|ncl|cl)$/.test(i[2]) && P.has(i[0]));
+      ddSet($('ddc-ta').querySelector(`[data-y="${y}"]`), ta, anyA, quiet);
+      ddSet($('ddc-tel').querySelector(`[data-y="${y}"]`), tel, anyL, quiet);
+      res.push([y, ta, tel]);
+    });
+    const c = $('ddchk');
+    if (bsAll) {
+      const ok = res.every(r => r[1] === r[2]);
+      c.className = 'ddchk ' + (ok ? 'ok' : 'bad');
+      $('ddchkt').textContent = ok ? `Balanced: assets = equity + liabilities (${res.map(r => `${r[0]}: ${fmt(r[1])}`).join(', ')})` : 'Not balanced yet';
+    } else {
+      c.className = 'ddchk';
+      const gap = res.map(r => `${r[0]}: ${fmt(Math.abs(r[1] - r[2]))}`).join(', ');
+      $('ddchkt').textContent = P.size && bsI.some(i => P.has(i[0])) ? `Balance check: still ${gap} apart` : 'Balance check: place the balance sheet items';
+    }
+  }
+  if (sh.cf) ddCFUpdate(quiet);
+}
+function ddCFUpdate(quiet) {
+  const L = D.cf, P = D.placed, tot = {};
+  L.forEach((x, n) => {
+    if (x.h || x.tot) return;
+    const ok = x.need.every(id => P.has(id)); x.ok = ok; x.v = ok ? x.f() : 0;
+    const el = $('cf-' + n).querySelector('b');
+    const was = el.dataset.v;
+    ddSet(el, x.v, ok, quiet);
+    if (ok && was === '' && !quiet && x.from && !reduced) ddFly(document.querySelector(`#dd-bs .ddrow[data-i="${x.from}"]`), $('cf-' + n));
+  });
+  const grp = g => L.filter(x => x.g === g && !x.h && !x.tot);
+  const sumOk = g => ({ ok: grp(g).every(x => x.ok), v: grp(g).reduce((a, x) => a + x.v, 0) });
+  ['op', 'inv', 'fin'].forEach(g => { tot[g] = sumOk(g); });
+  const set = (name, v, ok) => { const n = L.findIndex(x => x.tot === name); ddSet($('cf-' + n).querySelector('b'), v, ok, quiet); };
+  set('cfo', tot.op.v, tot.op.ok); set('cfi', tot.inv.v, tot.inv.ok); set('cff', tot.fin.v, tot.fin.ok);
+  const netOk = tot.op.ok && tot.inv.ok && tot.fin.ok, net = tot.op.v + tot.inv.v + tot.fin.v;
+  set('net', net, netOk);
+  const c0 = L.find(x => x.id === 'c0');
+  set('c1', c0.v + net, netOk && c0.ok);
+  const cash = D.p.items.find(i => i[4] === 'cash'), chk = $('cfchk');
+  if (netOk && c0.ok) {
+    const ok = c0.v + net === cash[3][1];
+    chk.className = 'ddchk cfchk ' + (ok ? 'ok' : 'bad');
+    $('cfchkt').textContent = ok ? `Cash check: ${fmt(c0.v)} ${net < 0 ? '−' : '+'} ${fmt(Math.abs(net))} = ${fmt(cash[3][1])}, the same as the balance sheet` : 'Cash check: does not match the balance sheet';
+  } else { chk.className = 'ddchk cfchk'; $('cfchkt').textContent = `Cash check: ${L.filter(x => !x.h && !x.tot && !x.ok).length} movements still waiting`; }
+}
+function ddFly(from, to) {
+  if (!from || !to) return;
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+  if (!a.width || !b.width) return;
+  const c = document.createElement('div'); c.className = 'fly n ddfly'; c.textContent = '→';
+  document.body.append(c);
+  const x0 = a.right - 30, y0 = a.top + a.height / 2 - 14, x1 = b.right - 40, y1 = b.top + b.height / 2 - 14;
+  const cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - 60, kf = [];
+  for (let i = 0; i <= 14; i++) { const t = i / 14, u = 1 - t; kf.push({ transform: `translate(${u * u * x0 + 2 * u * t * cx + t * t * x1}px,${u * u * y0 + 2 * u * t * cy + t * t * y1}px)`, opacity: t < .1 ? t * 10 : t > .9 ? (1 - t) * 10 : 1 }); }
+  c.animate(kf, { duration: 800 * K, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }).finished.then(() => c.remove());
+}
+
+/* ---------- placing ---------- */
+function ddPlace(id, zone, fromEl) {
+  if (!D || D.done || D.placed.has(id)) return;
+  const it = ddIt(id), z = document.querySelector(`.dz[data-z="${zone}"]`);
+  const chip = document.querySelector(`.ddchip[data-i="${id}"]`);
+  if (it[2] !== zone) {
+    D.wrong++; D.miss[id] = (D.miss[id] || 0) + 1;
+    if (z) { z.classList.remove('bad'); void z.offsetWidth; z.classList.add('bad'); setTimeout(() => z.classList.remove('bad'), 900); }
+    if (chip) { chip.classList.remove('shake'); void chip.offsetWidth; chip.classList.add('shake', 'wrongc'); setTimeout(() => chip.classList.remove('shake'), 600); }
+    $('ddmsg').className = 'ddmsg bad';
+    $('ddmsg').innerHTML = `<b>Not in ${DDZN[zone] || 'that place'}.</b> ${esc(it[5])}`;
+    snd('soft'); ddSel(null); return;
+  }
+  D.placed.add(id); ddSel(null);
+  if (chip) chip.remove();
+  const s = zone.slice(0, 2), k = zone.slice(3), row = document.createElement('div');
+  row.className = 'ddrow' + (reduced ? '' : ' in') + (D.miss[id] ? ' late' : '');
+  row.dataset.i = id;
+  row.innerHTML = `<span>${esc(it[1])}</span>` + (Array.isArray(it[3]) ? it[3].map(v => `<b>${fmt(v)}</b>`).join('') : `<b class="${it[3] < 0 ? 'neg' : ''}">${ddf(it[3])}</b>`);
+  $(`dzr-${s}-${k}`).append(row);
+  $('ddmsg').className = 'ddmsg ok';
+  $('ddmsg').innerHTML = `<b>Right: ${esc(it[1])} goes in ${DDZN[zone]}.</b> ${esc(it[5])}`;
+  snd('tick');
+  ddUpdate(false);
+  if (D.placed.size === D.p.items.length) setTimeout(ddFinish, reduced ? 0 : 900);
+}
+function ddFinish() {
+  if (!D || D.done) return;
+  D.done = true; clearInterval(D.tick);
+  const n = D.p.items.length, first = D.p.items.filter(i => !D.miss[i[0]]).length;
+  const s = Math.floor((Date.now() - D.t0) / 1000);
+  document.querySelectorAll('#ddsts .zslot').forEach(e => e.remove());
+  $('ddbank').classList.add('empty');
+  const next = DD_P.filter(p => !p.own && p.id !== D.p.id && p.lev === D.p.lev)[0] || DD_P.find(p => !p.own && p.lev === (D.p.lev === 'short' ? 'medium' : 'long'));
+  $('ddend').hidden = false;
+  $('ddend').innerHTML = `<div class="ddeh"><div class="dds">${first}/${n}</div><div><h2>${first === n ? 'Perfect: every item on the first try!' : first / n >= .8 ? 'Great work!' : 'All placed. Keep practicing!'}</h2>
+    <p>${first} of ${n} items on the first try · ${D.wrong} wrong drop${D.wrong === 1 ? '' : 's'} · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}</p>
+    ${D.wrong ? `<p class="meta">Tricky ones: ${D.p.items.filter(i => D.miss[i[0]]).map(i => esc(i[1])).join(', ')}.</p>` : ''}</div></div>
+    <div class="after show"><button class="cta" id="ddagain">Try it again</button>${next ? `<button class="cta alt" data-ddgo="${next.id}">Next: ${esc(next.co)} (${DDLEV[next.lev].toLowerCase()})</button>` : ''}<button class="cta alt" id="ddhome">Back to topics</button></div>`;
+  snd('chime');
+  setTimeout(() => $('ddend').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }), 300);
+}
+function ddSel(id) {
+  if (!D) return;
+  D.sel = id;
+  document.querySelectorAll('.ddchip').forEach(c => { const on = c.dataset.i === id; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', String(on)); });
+  $('ddsts').classList.toggle('picking', !!id);
+  if (id) { $('ddmsg').className = 'ddmsg'; $('ddmsg').textContent = 'Now tap the part of a statement where it belongs.'; }
+}
+
+/* ---------- pointer dragging (mouse, pen and touch) ---------- */
+let DG = null;
+$('ddbank').addEventListener('pointerdown', e => {
+  const c = e.target.closest('.ddchip'); if (!c || !D || D.done) return;
+  DG = { id: c.dataset.i, el: c, x: e.clientX, y: e.clientY, on: false, pid: e.pointerId, over: null, vy: 0 };
+  try { c.setPointerCapture(e.pointerId); } catch (x) {}
+});
+document.addEventListener('pointermove', e => {
+  if (!DG || e.pointerId !== DG.pid) return;
+  if (!DG.on && Math.hypot(e.clientX - DG.x, e.clientY - DG.y) < 7) return;
+  if (!DG.on) {
+    DG.on = true; ddSel(null);
+    const r = DG.el.getBoundingClientRect();
+    DG.dx = e.clientX - r.left; DG.dy = e.clientY - r.top;
+    DG.g = DG.el.cloneNode(true); DG.g.className = 'ddchip ghost'; DG.g.style.width = r.width + 'px';
+    document.body.append(DG.g); DG.el.classList.add('lifted'); $('ddsts').classList.add('picking'); snd('tap');
+    const loop = () => { if (!DG || !DG.on) return; if (DG.vy) scrollBy(0, DG.vy); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  }
+  e.preventDefault();
+  DG.g.style.transform = `translate(${e.clientX - DG.dx}px,${e.clientY - DG.dy}px) rotate(-2deg)`;
+  const z = document.elementFromPoint(e.clientX, e.clientY)?.closest('.dz');
+  if (z !== DG.over) { DG.over?.classList.remove('over'); z?.classList.add('over'); DG.over = z; }
+  DG.vy = e.clientY < 70 ? -14 : e.clientY > innerHeight - 70 ? 14 : 0;
+}, { passive: false });
+function ddDrop(e, cancel) {
+  if (!DG || (e && e.pointerId !== DG.pid)) return;
+  const g = DG; DG = null;
+  g.over?.classList.remove('over'); $('ddsts').classList.remove('picking');
+  if (!g.on) { if (!cancel) ddSel(D.sel === g.id ? null : g.id); return; }
+  g.g.remove(); g.el.classList.remove('lifted');
+  if (!cancel && g.over) ddPlace(g.id, g.over.dataset.z);
+}
+document.addEventListener('pointerup', e => ddDrop(e, false));
+document.addEventListener('pointercancel', e => ddDrop(e, true));
+$('ddbank').addEventListener('keydown', e => {
+  const c = e.target.closest('.ddchip'); if (!c || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault(); ddSel(D.sel === c.dataset.i ? null : c.dataset.i);
+});
+$('ddsts').addEventListener('click', e => {
+  const z = e.target.closest('.dz'); if (!z || !D || !D.sel) return;
+  ddPlace(D.sel, z.dataset.z);
+});
+$('ddsts').addEventListener('keydown', e => {
+  const z = e.target.closest('.dz'); if (!z || !D || !D.sel || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault(); ddPlace(D.sel, z.dataset.z);
+  const nx = document.querySelector('.ddchip'); if (nx) nx.focus();
+});
+$('dd').addEventListener('click', e => {
+  const b = e.target.closest('[data-ddgo]'); if (b) { snd('tap'); ddStart(b.dataset.ddgo); scrollTo({ top: 0 }); return; }
+  if (e.target.closest('#ddagain')) { snd('tap'); ddStart(D.p.id); scrollTo({ top: 0 }); return; }
+  if (e.target.closest('#ddhome') || e.target.closest('#ddback')) { if (D) { clearInterval(D.tick); D.done = true; } view('home'); }
+});
+const DDPLAY = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>`;
+function ddCard(t) {
+  const p0 = t.qs[0], n = p0 ? p0.items.length : 0, lo = Math.min(...t.qs.map(p => p.items.length)), hi = Math.max(...t.qs.map(p => p.items.length));
+  const sh = { is: t.qs.some(p => p.items.some(i => i[2].startsWith('is.'))), bs: t.qs.some(p => p.items.some(i => i[2].startsWith('bs.'))), cf: t.qs.some(p => p.years.length > 1) };
+  return `<span class="ddlv">${DDLEV[t.lev]} · ${lo === hi ? lo : lo + '–' + hi} items</span>
+    <div class="ddmini" aria-hidden="true"><span class="${sh.is ? 'on' : ''}">Income</span><span class="${sh.bs ? 'on' : ''}">Balance${sh.cf ? ' ×2' : ''}</span><span class="${sh.cf ? 'on' : ''}">Cash flow</span></div>
+    <div class="ddgos">${t.qs.map(p => `<button class="ddgo" data-ddgo="${p.id}">${DDPLAY}${esc(p.co)}</button>`).join('')}</div>
+    <div class="meta">Drag with a mouse or finger, or tap an item and then its place. Free for everyone.</div>`;
+}
+$('topics').addEventListener('click', e => { const b = e.target.closest('[data-ddgo]'); if (b) { snd('tap'); ddStart(b.dataset.ddgo); } });
+
 const TOPICS = [
   { sec: 'basics', id: 'b3', name: 'The three statements', ic: 'doc', desc: 'Income statement, balance sheet and cash flow: what each one shows and how they connect.', qs: B3_Q, kind: 'ws' },
   { sec: 'basics', id: 'bde', name: 'Debits, credits and the equation', ic: 'scale', desc: 'Assets = liabilities + equity, and everyday entries posted to T accounts.', qs: BDE_Q, kind: 'ws' },
@@ -2877,14 +3416,21 @@ const TOPICS = [
   { sec: 'cma', id: 'cm', name: 'Costing methods', ic: 'stack', desc: 'Product costs, cost flows, job costing, overhead, and absorption versus variable costing.', qs: CM_Q, kind: 'ws' },
   { sec: 'cma', id: 'pj', name: 'Process & joint costing', ic: 'doc', desc: 'Equivalent units, FIFO and weighted average, joint costs and service department allocation.', qs: PJ_Q, kind: 'ws' },
   { sec: 'cma', id: 'perf', name: 'Performance & pricing', ic: 'arrow', desc: 'Return on investment, residual income, transfer prices and throughput margin.', qs: PERF_Q, kind: 'ws' },
+  { sec: 'dd', id: 'dds', name: 'Short: one statement', ic: 'doc', desc: 'Put five or six lines in the right place in an income statement.', qs: ddList('short'), kind: 'dd', lev: 'short' },
+  { sec: 'dd', id: 'ddm', name: 'Medium: income statement and balance sheet', ic: 'scale', desc: 'About a dozen items across two statements, with a live balance check.', qs: ddList('medium'), kind: 'dd', lev: 'medium' },
+  { sec: 'dd', id: 'ddl', name: 'Long: all three statements, two years', ic: 'chart', desc: 'Deferred tax, current tax, accruals and more. The cash flow builds itself from the changes.', qs: ddList('long'), kind: 'dd', lev: 'long' },
+  { sec: 'co', id: 'comcq', name: 'Team check: the three statements', ic: 'doc', desc: 'Questions our finance team picked for new joiners, each with an animated walk-through.', qs: [...B3_Q.slice(0, 6), ...BAC_Q.slice(0, 4)], kind: 'ws' },
+  { sec: 'co', id: 'codd', name: 'Our month-end statements', ic: 'scale', desc: 'Drag our own figures into the income statement and the balance sheet.', qs: [ddPuz('c1')], kind: 'dd', lev: 'medium' },
   { sec: 'ifrs', id: 'ifrs1', name: 'IFRS in practice', ic: 'doc', desc: 'Leases, investment property and amortised cost, with the same animated walk-throughs.', qs: [], soon: true }
 ];
 const SECS = [
+  ...(CO ? [{ id: 'co', name: COMPANY.name, logo: true, kick: COMPANY.name.toUpperCase(), intro: 'Practice picked by ' + COMPANY.name + ' for its team: multiple choice and drag and drop.', note: 'Demo: a partner company or training centre adds its own questions, figures and logo here.' }] : []),
   { id: 'basics', name: 'Accounting Basics', kick: 'ACCOUNTING BASICS', intro: 'Start here: the building blocks of accounting, step by step.', note: 'Original practice questions written for Shabaka Hub, with fictional companies and simple numbers.' },
+  { id: 'dd', name: 'Drag & drop statements', kick: 'DRAG AND DROP', intro: 'Drag each item into the income statement, the balance sheet and the cash flow. Pick short, medium or long.', note: 'Original practice with fictional companies. A wrong place flashes red and tells you why.' },
   { id: 'cma', name: 'CMA Part 1', kick: 'CMA PART 1', intro: 'Exam-style practice for CMA Part 1.', note: 'Questions rewritten from CMA practice material, with new numbers and fictional companies.' },
   { id: 'ifrs', name: 'IFRS', kick: 'IFRS', intro: 'IFRS standards in practice. This section is being built.', note: '' }
 ];
-let SEC = (() => { try { const s = localStorage.getItem('flSec'); if (SECS.some(x => x.id === s)) return s; } catch (e) {} return 'basics'; })();
+let SEC = (() => { if (CO && /[?&]co=/.test(location.search)) return 'co'; try { const s = localStorage.getItem('flSec'); if (SECS.some(x => x.id === s)) return s; } catch (e) {} return 'basics'; })();
 
 
 /* ---------- locks ----------
@@ -2911,7 +3457,7 @@ const INSTAPAY = '01152972076';      // InstaPay and WhatsApp (owner confirmed D
 const WA_INTL = '201152972076';
 let tier = 0;                        // questions unlocked for this account (0, 50, 100 or 200)
 let isAdmin = false;
-const BANK = () => TOPICS.filter(t => !t.soon).reduce((a, t) => a + t.qs.length, 0);
+const BANK = () => TOPICS.filter(t => !t.soon && t.kind !== 'dd').reduce((a, t) => a + t.qs.length, 0);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LOCK = `<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 
@@ -3023,8 +3569,8 @@ const topic = () => TOPICS.find(t => t.id === S.topic);
 
 function view(v) {
   S.view = v; save();
-  ['home', 'sess', 'end'].forEach(k => $(k).classList.toggle('on', k === v));
-  $('lead').textContent = v === 'home' ? 'Pick a section, a topic and how many questions. Every answer comes with an animated walk-through.' : v === 'sess' ? 'Pick an answer, then watch the numbers move.' : 'Here is how the session went.';
+  ['home', 'sess', 'end', 'dd'].forEach(k => $(k).classList.toggle('on', k === v));
+  $('lead').textContent = v === 'home' ? 'Pick a section, a topic and how many questions. Every answer comes with an animated walk-through.' : v === 'dd' ? 'Drag each item to its place and watch the statements build.' : v === 'sess' ? 'Pick an answer, then watch the numbers move.' : 'Here is how the session went.';
   scrollTo({ top: 0, behavior: 'auto' });
 }
 
@@ -3074,11 +3620,13 @@ function renderSecs() {
   const sc = SECS.find(x => x.id === SEC);
   $('secs').innerHTML = SECS.map(x => {
     const n = TOPICS.filter(t => t.sec === x.id && !t.soon).reduce((a, t) => a + t.qs.length, 0);
-    return `<button role="tab" data-sec="${x.id}" aria-selected="${x.id === SEC}">${x.name}${n ? `<span class="${x.id === 'basics' ? 'sn' : 'ss'}">${n}</span>` : '<span class="ss">Soon</span>'}</button>`;
+    return `<button role="tab" data-sec="${x.id}" aria-selected="${x.id === SEC}">${x.logo ? `<span class="lg">${COMPANY.logo}</span>` : ''}${x.name}${n ? `<span class="${x.id === 'basics' ? 'sn' : 'ss'}">${n}</span>` : '<span class="ss">Soon</span>'}</button>`;
   }).join('');
   $('secintro').textContent = sc.intro;
   $('kick').innerHTML = sc.kick + ' &nbsp;|&nbsp; PRACTICE';
   $('hnote').textContent = sc.note; $('hnote').hidden = !sc.note;
+  $('cob').hidden = SEC !== 'co';
+  if (SEC === 'co') $('cob').innerHTML = `${COMPANY.logo}<div><b>${esc(COMPANY.name)}</b><span>${esc(COMPANY.tagline)} · powered by Shabaka Hub Finance Lab</span></div><span class="demo">Demo partner</span>`;
 }
 $('secs').addEventListener('click', e => {
   const b = e.target.closest('[data-sec]'); if (!b || b.dataset.sec === SEC) return;
@@ -3090,7 +3638,7 @@ function renderHome() {
   $('topics').innerHTML = TOPICS.filter(t => t.sec === SEC).map(t => `<div class="topic${t.soon ? ' off' : ''}">
     <div class="th"><div class="ic">${svgIcon(t.ic)}</div><h2>${t.name}</h2></div>
     <p>${t.desc}</p>
-    ${t.soon ? '<span class="soon">Coming soon</span>' : `<div class="meta">${t.qs.length} sample questions ready</div>
+    ${t.kind === 'dd' ? ddCard(t) : t.soon ? '<span class="soon">Coming soon</span>' : `<div class="meta">${t.qs.length} sample questions ready</div>
     <div class="counts al"><span>Questions:</span>${[5, 10, 15].map(n => n > t.qs.length ? `<button class="cnt" disabled title="Needs more questions">${n}</button>`
       : needs(n) ? `<button class="cnt locked tall" data-t="${t.id}" data-n="${n}" data-lock="1" aria-label="${n} questions, ${needs(n) === 'pay' ? 'subscribers only' : 'log in to open'}"><span class="pt">${LOCK}${n}</span><span class="pp2">${needs(n) === 'pay' ? 'Paid' : 'Log in'}</span></button>`
       : `<button class="cnt tall" data-t="${t.id}" data-n="${n}"><span class="pt">${n}</span><span class="pp2">${n === 5 ? 'Free' : 'Open'}</span></button>`).join('')}</div>
