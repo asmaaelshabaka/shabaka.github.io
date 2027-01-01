@@ -430,6 +430,31 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
 .ddstart svg,.ddgo svg{width:13px;height:13px;flex:none}
 .ddstart{display:inline-flex;align-items:center;gap:10px}
 
+/* journal entries */
+.jec .jetx{background:var(--tip);border-radius:12px;padding:14px 16px;margin:6px 0 14px;font-size:17px}
+.jec .jeco{color:var(--grey);font-size:14px}
+.jerows{display:flex;flex-direction:column;gap:8px}
+.jer{display:grid;grid-template-columns:minmax(0,1fr) 140px 140px;gap:8px;border-radius:10px;padding:4px;transition:background .2s}
+.jer select,.jer input{min-height:46px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;padding:0 10px}
+.jer input{text-align:right}
+.jer.good{background:light-dark(#dff3e6,#173b27)}.jer.good select,.jer.good input{border-color:#2e9d5b}
+.jer.bad{background:light-dark(#fde3e1,#4a1f1c)}.jer.bad select,.jer.bad input{border-color:#d9483b}
+@media(max-width:620px){.jer{grid-template-columns:1fr 1fr}.jer select{grid-column:1/-1}}
+.jetot{display:flex;flex-wrap:wrap;gap:16px;margin:10px 4px;font-size:15px;color:var(--grey)}
+.jetot b{color:var(--ink)}.jetot .ok{color:#2e9d5b;font-weight:700}.jetot .no{color:var(--ortxt);font-weight:700}
+.jebtns{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.jebtns button{min-height:46px;border-radius:23px;padding:0 20px;font-weight:700;border:1.5px solid var(--border);background:var(--card)}
+.jebtns .main{background:linear-gradient(90deg,#f0703e,#f5ad48);border:0;color:#1b1b1b}
+.jebtns [hidden]{display:none}
+.jemsg{margin:10px 0;min-height:1.5em}.jemsg.ok{color:light-dark(#1f7a45,#7fd6a0)}.jemsg.bad{color:light-dark(#b3362b,#ff9d94)}
+.jeshow{margin-left:8px;border:1.5px solid var(--border);background:var(--card);border-radius:16px;padding:4px 12px;font-weight:700}
+.jesum{margin-top:8px;font-weight:700;color:var(--ink)}
+.jeans{margin-top:10px}.jeans[hidden]{display:none}
+.jeans .jeh{font-weight:700;color:var(--ink);margin-bottom:6px}
+.jeans table{border-collapse:collapse;width:100%;max-width:560px}
+.jeans th,.jeans td{border-bottom:1px solid var(--sep);padding:8px 10px;text-align:right}
+.jeans th:first-child,.jeans td:first-child{text-align:left}.jeans td.cr{padding-left:34px}
+
 .bar .logo img{display:block;width:54px;height:54px;object-fit:contain}
 .bar a.login{text-decoration:none;display:inline-block}
 .bar .menu{display:none;cursor:pointer}
@@ -503,6 +528,19 @@ h1{margin:4px 0 2px;font:700 clamp(30px,4.4vw,44px)/1.05 Roboto,Arial,sans-serif
       <div class="ddmsg" id="ddmsg" aria-live="polite"></div></div>
       <div class="ddsts" id="ddsts"></div>
       <div class="ddend" id="ddend" hidden></div>
+    </div>
+  </section>
+
+  <section class="view" id="je">
+    <div class="card ddc jec">
+      <div class="sbar"><button class="back" id="jeback">← Topics</button><span class="tn" id="jename"></span><span class="sc" id="jetime">0:00</span></div>
+      <div class="ddhead"><h2 id="jetitle"></h2><p class="jeco" id="jeco"></p></div>
+      <div class="jetx" id="jetx"></div>
+      <div class="jerows" id="jerows"></div>
+      <div class="jetot" id="jetot"></div>
+      <div class="jebtns"><button id="jeadd">+ Add a line</button><button class="main" id="jecheck">Check my entry</button><button class="main" id="jenext" hidden>Next question →</button></div>
+      <div class="jemsg" id="jemsg" aria-live="polite"></div>
+      <div class="jeans" id="jeans" hidden></div>
     </div>
   </section>
 
@@ -3479,9 +3517,169 @@ $('topics').addEventListener('click', e => { const b = e.target.closest('[data-d
 
 
 
+/* ---------- journal entries: read a transaction, pick accounts, enter debit and credit ---------- */
+/* Transactions follow what listed Egyptian developers, contractors, importers, factories and hotels
+   record (letters of credit, goods in transit, retentions, customer advances); names and numbers are made up. */
+const JE_Q = [
+  { id: 'j1', ind: 're', topic: 'A down payment on a unit sold off-plan', co: 'Nilegate Developments',
+    t: 'Nilegate signs a contract for an apartment that will be delivered in 2028 and collects a down payment of <b>250,000</b> in cash. The rest is due in instalments.',
+    accts: ['Cash', 'Advances from customers', 'Sales revenue', 'Notes receivable', 'Units under construction'],
+    ans: [['Cash', 250000, 0], ['Advances from customers', 0, 250000]],
+    why: 'The unit is not delivered yet, so the cash is owed back as a unit: it is an advance (a liability), not revenue.' },
+  { id: 'j2', ind: 're', topic: 'Delivering a unit: revenue and its cost', co: 'Lotus Valley Estates',
+    t: 'Lotus Valley hands over a villa. The customer had paid <b>1,800,000</b> in advance. The villa cost <b>1,260,000</b> to build and sits in completed units.',
+    accts: ['Advances from customers', 'Sales revenue', 'Cost of sales', 'Completed units', 'Cash', 'Notes receivable'],
+    ans: [['Advances from customers', 1800000, 0], ['Sales revenue', 0, 1800000], ['Cost of sales', 1260000, 0], ['Completed units', 0, 1260000]],
+    why: 'On delivery the advance turns into revenue, and the cost of the villa leaves inventory and becomes cost of sales.' },
+  { id: 'j3', ind: 'trd', topic: 'Opening a letter of credit', co: 'Bluedock Trading',
+    t: 'Bluedock opens a letter of credit to import spare parts and the bank takes a <b>15%</b> cash margin on an LC of <b>800,000</b>.',
+    accts: ['Letters of credit (margin)', 'Cash at bank', 'Inventory', 'Trade payables', 'Goods in transit'],
+    ans: [['Letters of credit (margin)', 120000, 0], ['Cash at bank', 0, 120000]],
+    why: 'The 120,000 margin is still Bluedock’s money, held by the bank against the LC: move it from cash to an LC margin account.' },
+  { id: 'j4', ind: 'trd', topic: 'Goods shipped under the letter of credit', co: 'Bluedock Trading',
+    t: 'The parts are shipped. The bank pays the supplier <b>800,000</b>: it uses the <b>120,000</b> margin and lends the rest as a short-term facility.',
+    accts: ['Goods in transit', 'Letters of credit (margin)', 'Short-term bank facilities', 'Inventory', 'Trade payables', 'Cash at bank'],
+    ans: [['Goods in transit', 800000, 0], ['Letters of credit (margin)', 0, 120000], ['Short-term bank facilities', 0, 680000]],
+    why: 'The goods are bought but still at sea, so they sit in goods in transit. The margin is used up and the bank financed the rest.' },
+  { id: 'j5', ind: 'trd', topic: 'Clearing the goods at customs', co: 'Harbourline Motors',
+    t: 'Goods in transit of <b>800,000</b> arrive and clear customs. Harbourline pays customs duty and clearing of <b>64,000</b> in cash and moves the goods to the warehouse.',
+    accts: ['Inventory', 'Goods in transit', 'Cash at bank', 'Customs expense', 'Trade payables'],
+    ans: [['Inventory', 864000, 0], ['Goods in transit', 0, 800000], ['Cash at bank', 0, 64000]],
+    why: 'Duty and clearing are part of the cost of getting the goods ready to sell, so they go into inventory, not expenses.' },
+  { id: 'j6', ind: 'con', topic: 'An advance payment from a client', co: 'Basalt Contracting',
+    t: 'Basalt signs a road contract and receives an advance payment of <b>3,000,000</b> before starting work.',
+    accts: ['Cash at bank', 'Advance payments from customers', 'Contract revenue', 'Contract work in progress', 'Trade receivables'],
+    ans: [['Cash at bank', 3000000, 0], ['Advance payments from customers', 0, 3000000]],
+    why: 'No work is done yet, so nothing is earned: the advance is a liability until it is deducted from future bills.' },
+  { id: 'j7', ind: 'con', topic: 'Billing a certificate with retention', co: 'Marsa Roads & Bridges',
+    t: 'Marsa bills the client for work certified at <b>2,000,000</b>, already recognised as contract work in progress. The client keeps a <b>5%</b> retention until handover.',
+    accts: ['Trade receivables', 'Retentions receivable', 'Contract work in progress', 'Contract revenue', 'Cash at bank'],
+    ans: [['Trade receivables', 1900000, 0], ['Retentions receivable', 100000, 0], ['Contract work in progress', 0, 2000000]],
+    why: 'Billing turns work in progress into amounts the client owes: 95% now and the 5% retention later, at handover.' },
+  { id: 'j8', ind: 'mfg', topic: 'Buying raw materials on credit', co: 'Delta Furniture Works',
+    t: 'Delta buys timber for <b>450,000</b> from a supplier on 60-day terms.',
+    accts: ['Raw materials', 'Trade payables', 'Cash at bank', 'Cost of sales', 'Finished goods'],
+    ans: [['Raw materials', 450000, 0], ['Trade payables', 0, 450000]],
+    why: 'The timber is an asset (raw materials) until it is used, and Delta owes the supplier until it pays.' },
+  { id: 'j9', ind: 'mfg', topic: 'Depreciation of factory machines', co: 'Delta Furniture Works',
+    t: 'At month end Delta records depreciation of <b>36,000</b> on its factory machines.',
+    accts: ['Manufacturing overhead', 'Accumulated depreciation', 'Machines', 'Cash at bank', 'Administrative expenses'],
+    ans: [['Manufacturing overhead', 36000, 0], ['Accumulated depreciation', 0, 36000]],
+    why: 'Factory depreciation is a production cost, so it goes to manufacturing overhead. No cash moves, and the machines are reduced through accumulated depreciation.' },
+  { id: 'j10', ind: 'svc', topic: 'A deposit from hotel guests', co: 'Redsea Bay Hotel',
+    t: 'A tour operator pays a deposit of <b>180,000</b> for rooms it will use next month.',
+    accts: ['Cash at bank', 'Deposits received from guests', 'Room revenue', 'Trade receivables', 'Prepaid expenses'],
+    ans: [['Cash at bank', 180000, 0], ['Deposits received from guests', 0, 180000]],
+    why: 'The rooms are not used yet, so the hotel owes the service: the deposit is a liability until the guests stay.' },
+  { id: 'j11', ind: 'svc', topic: 'Wages earned but not yet paid', co: 'Redsea Bay Hotel',
+    t: 'Staff earned <b>95,000</b> in the last week of December. They will be paid on 5 January.',
+    accts: ['Staff costs', 'Accrued wages', 'Cash at bank', 'Prepaid expenses', 'Trade payables'],
+    ans: [['Staff costs', 95000, 0], ['Accrued wages', 0, 95000]],
+    why: 'The work was done in December, so the cost belongs to December even though the cash goes out in January.' },
+  { id: 'j12', ind: 'svc', topic: 'Paying a year’s rent in advance', co: 'Cairo Lens Studio',
+    t: 'The studio pays <b>240,000</b> on 1 July for twelve months of office rent.',
+    accts: ['Prepaid rent', 'Cash at bank', 'Rent expense', 'Accrued expenses', 'Trade payables'],
+    ans: [['Prepaid rent', 240000, 0], ['Cash at bank', 0, 240000]],
+    why: 'The rent covers future months, so it is an asset now and becomes an expense month by month (20,000 each month).' }
+];
+const JEIND = { re: 'Real estate', con: 'Construction', trd: 'Importing & trading', mfg: 'Manufacturing', svc: 'Services' };
+function jeList(ind) { return ind ? JE_Q.filter(q => q.ind === ind) : JE_Q; }
+let J = null;   // { qs, idx, res:[], t0, tick, tries, done }
+const jeFmt = n => n ? Number(n).toLocaleString('en-US') : '';
+function jeStart(tid, from) {
+  const t = TOPICS.find(x => x.id === tid); if (!t) return;
+  J = { ind: t.ind || '', qs: t.qs, idx: +from || 0, res: [], t0: Date.now(), tick: 0 };
+  jeLoad();
+}
+function jeLoad() {
+  clearInterval(J.tick);
+  const q = J.qs[J.idx]; J.tries = 0; J.done = false; J.q0 = Date.now();
+  $('jename').textContent = (J.ind ? JEIND[J.ind] + ' · ' : '') + `Question ${J.idx + 1} of ${J.qs.length}`;
+  $('jetitle').textContent = 'Practice: ' + q.topic;
+  $('jeco').textContent = q.co;
+  $('jetx').innerHTML = q.t;
+  const rows = Math.max(2, q.ans.length);
+  $('jerows').innerHTML = Array.from({ length: rows }, (_, i) => jeRow(q, i)).join('');
+  $('jemsg').innerHTML = ''; $('jemsg').className = 'jemsg'; $('jeans').hidden = true; $('jeans').innerHTML = '';
+  $('jecheck').hidden = false; $('jenext').hidden = true; $('jeadd').hidden = rows >= 4;
+  jeTotals(); view('je');
+  J.tick = setInterval(jeClock, 1000); jeClock();
+  try { if (window.gtag) gtag('event', 'finance_lab_je_start', { q: q.id }); } catch (e) {}
+}
+function jeRow(q, i) {
+  const opts = [...q.accts].sort((a, b) => a.localeCompare(b));
+  return `<div class="jer" data-r="${i}"><select aria-label="Account, line ${i + 1}"><option value="">Choose the account…</option>${opts.map(a => `<option>${esc(a)}</option>`).join('')}</select>
+    <input inputmode="numeric" aria-label="Debit, line ${i + 1}" placeholder="Debit"><input inputmode="numeric" aria-label="Credit, line ${i + 1}" placeholder="Credit"></div>`;
+}
+function jeNum(v) { const n = +String(v).replace(/[^\d.]/g, ''); return isFinite(n) ? n : 0; }
+function jeLines() {
+  return [...document.querySelectorAll('#jerows .jer')].map(r => { const [s, d, c] = r.querySelectorAll('select,input'); return { r, a: s.value, dr: jeNum(d.value), cr: jeNum(c.value) }; });
+}
+function jeTotals() {
+  const L = jeLines(); const dr = L.reduce((a, l) => a + l.dr, 0), cr = L.reduce((a, l) => a + l.cr, 0);
+  $('jetot').innerHTML = `<span>Total debit <b>${jeFmt(dr) || 0}</b></span><span>Total credit <b>${jeFmt(cr) || 0}</b></span><span class="${dr && dr === cr ? 'ok' : 'no'}">${dr && dr === cr ? 'Balanced' : 'Not balanced yet'}</span>`;
+}
+function jeClock() {
+  if (!J || J.done) return;
+  const s = Math.floor((Date.now() - J.q0) / 1000);
+  $('jetime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function jeCheck() {
+  const q = J.qs[J.idx], L = jeLines().filter(l => l.a || l.dr || l.cr);
+  const need = q.ans.map(([a, d, c]) => ({ a, d, c, used: false }));
+  let allOk = L.length === need.length;
+  L.forEach(l => {
+    const m = need.find(n => !n.used && n.a === l.a && n.d === l.dr && n.c === l.cr);
+    l.r.classList.remove('good', 'bad');
+    if (m) { m.used = true; l.r.classList.add('good'); } else { allOk = false; l.r.classList.add('bad'); }
+  });
+  J.tries++;
+  const dr = L.reduce((a, l) => a + l.dr, 0), cr = L.reduce((a, l) => a + l.cr, 0);
+  if (allOk) {
+    J.done = true; clearInterval(J.tick); snd('chime');
+    J.res[J.idx] = J.tries === 1;
+    $('jemsg').className = 'jemsg ok'; $('jemsg').innerHTML = `<b>Right${J.tries === 1 ? ', first try' : ''}.</b> ${esc(q.why)}`;
+    jeShowAns(q); jeDone();
+  } else {
+    snd('soft');
+    const hint = !L.length ? 'Fill in at least one line first.' : dr !== cr ? 'Debits and credits are not equal yet. Every entry has to balance.' :
+      L.length !== need.length ? `This entry needs ${need.length} lines.` : 'The red lines have the wrong account or amount. Try again.';
+    $('jemsg').className = 'jemsg bad'; $('jemsg').textContent = hint;
+    if (J.tries >= 2) { $('jemsg').innerHTML += ' <button class="jeshow" id="jeshow">Show the answer</button>'; }
+  }
+}
+function jeShowAns(q) {
+  $('jeans').hidden = false;
+  $('jeans').innerHTML = `<div class="jeh">The entry</div><table><thead><tr><th>Account</th><th>Debit</th><th>Credit</th></tr></thead><tbody>${q.ans.map(([a, d, c]) => `<tr><td class="${c ? 'cr' : ''}">${esc(a)}</td><td>${jeFmt(d)}</td><td>${jeFmt(c)}</td></tr>`).join('')}</tbody></table>`;
+}
+function jeDone() {
+  $('jecheck').hidden = true; $('jeadd').hidden = true;
+  const last = J.idx >= J.qs.length - 1;
+  $('jenext').hidden = false;
+  if (last) { const ok = J.res.filter(Boolean).length; $('jenext').textContent = 'Back to topics'; $('jemsg').innerHTML += `<div class="jesum">Set finished: ${ok} of ${J.qs.length} right on the first try.</div>`; }
+  else $('jenext').textContent = 'Next question →';
+}
+function jeCard(t) {
+  const ps = t.qs;
+  return `<button class="cta ddstart" data-jeset="${t.id}" data-from="0">${DDPLAY} Start: ${ps.length} entries, one after another</button>
+    <ol class="ddql">${ps.map((p, i) => `<li><button data-jeset="${t.id}" data-from="${i}"><span class="qn">${i + 1}</span><span class="qc"><b>Practice: ${esc(p.topic)}</b><span>${esc(p.co)} · ${p.ans.length} lines</span></span></button></li>`).join('')}</ol>
+    <div class="meta">Pick the accounts, type the debit and credit, and check. A timer runs on each entry, and a wrong line turns red.</div>`;
+}
+$('topics').addEventListener('click', e => { const b = e.target.closest('[data-jeset]'); if (b) { snd('tap'); jeStart(b.dataset.jeset, b.dataset.from); scrollTo({ top: 0 }); } });
+$('je').addEventListener('input', () => jeTotals());
+$('je').addEventListener('click', e => {
+  if (e.target.closest('#jecheck')) { jeCheck(); return; }
+  if (e.target.closest('#jeshow')) { const q = J.qs[J.idx]; J.done = true; clearInterval(J.tick); J.res[J.idx] = false; jeShowAns(q); $('jemsg').className = 'jemsg'; $('jemsg').textContent = q.why; jeDone(); return; }
+  if (e.target.closest('#jeadd')) { const n = document.querySelectorAll('#jerows .jer').length; if (n < 4) { $('jerows').insertAdjacentHTML('beforeend', jeRow(J.qs[J.idx], n)); } if (n + 1 >= 4) $('jeadd').hidden = true; return; }
+  if (e.target.closest('#jenext')) { if (J.idx >= J.qs.length - 1) { view('home'); return; } J.idx++; jeLoad(); scrollTo({ top: 0 }); return; }
+  if (e.target.closest('#jeback')) { clearInterval(J && J.tick); view('home'); }
+});
+
+
 const TOPICS = [
   { sec: 'basics', id: 'b3', name: 'The three statements', ic: 'doc', desc: 'Income statement, balance sheet and cash flow: what each one shows and how they connect.', qs: B3_Q, kind: 'ws' },
   { sec: 'basics', id: 'bde', name: 'Debits, credits and the equation', ic: 'scale', desc: 'Assets = liabilities + equity, and everyday entries posted to T accounts.', qs: BDE_Q, kind: 'ws' },
+  { sec: 'basics', id: 'je', name: 'Journal entries', ic: 'doc', desc: 'Read a real-world transaction, pick the accounts and type the debit and credit: letters of credit, customer advances, retentions, accruals.', qs: jeList(), kind: 'je' },
   { sec: 'basics', id: 'bac', name: 'Accruals versus cash', ic: 'cal', desc: 'Revenue when earned, expenses when used: prepaid, accrued and unearned items, and depreciation.', qs: BAC_Q, kind: 'ws' },
   { sec: 'basics', id: 'binv', name: 'Inventory and cost of sales', ic: 'stack', desc: 'Purchases, sales, FIFO and weighted average.', qs: [], soon: true },
   { sec: 'basics', id: 'brat', name: 'Reading the numbers: ratios', ic: 'pct', desc: 'Margins, liquidity and returns from the three statements.', qs: [], soon: true },
@@ -3498,6 +3696,7 @@ const TOPICS = [
   { sec: 'dd', id: 'ddmfg', name: 'Manufacturing', ic: 'chart', desc: 'Factories: three kinds of inventory, development costs, deferred tax and loans split into their parts.', qs: ddList('mfg'), kind: 'dd', ind: 'mfg' },
   { sec: 'dd', id: 'ddsvc', name: 'Services', ic: 'doc', desc: 'Hotels, agencies, logistics and telecom: guest deposits, accrued wages, amortisation.', qs: ddList('svc'), kind: 'dd', ind: 'svc' },
   ...(COMPANY.kind === 'own' ? [] : [{ sec: 'co', id: 'coind', name: COMPANY.ddname || (COMPANY.kind === 're' ? 'Our kind of statements: real estate' : 'Our kind of statements: importing and trading'), ic: COMPANY.kind === 're' ? 'scale' : 'stack', desc: COMPANY.who === 'students' ? 'Drag the items of real companies’ statements into the income statement, the balance sheet and the cash flow, one question after another.' : 'Drag the items of statements like ours into the income statement, the balance sheet and the cash flow, one question after another.', qs: ddList(COMPANY.kind), kind: 'dd', ind: COMPANY.kind }]),
+  { sec: 'co', id: 'coje', name: 'Journal entries', ic: 'doc', desc: COMPANY.who === 'students' ? 'Entries our instructors picked: pick the accounts and type the debit and credit.' : 'Entries like the ones we post every month: pick the accounts and type the debit and credit.', qs: (JEIND[COMPANY.kind] && COMPANY.who !== 'students') ? [...jeList(COMPANY.kind), ...jeList('svc').slice(1)] : jeList(), kind: 'je', ind: (JEIND[COMPANY.kind] && COMPANY.who !== 'students') ? COMPANY.kind : '' },
   { sec: 'co', id: 'comcq', name: COMPANY.who === 'students' ? 'Course check: the three statements' : 'Team check: the three statements', ic: 'doc', desc: COMPANY.who === 'students' ? 'Questions our instructors picked for this course, each with an animated walk-through.' : 'Questions our finance team picked for new joiners, each with an animated walk-through.', qs: [...B3_Q.slice(0, 6), ...BAC_Q.slice(0, 4)], kind: 'ws' },
   ...(COMPANY.kind === 'own' ? [{ sec: 'co', id: 'codd', name: 'Our month-end statements', ic: 'scale', desc: 'Drag our own figures into the income statement and the balance sheet.', qs: [ddPuz('c1')], kind: 'dd', own: true }] : []),
   { sec: 'ifrs', id: 'ifrs1', name: 'IFRS in practice', ic: 'doc', desc: 'Leases, investment property and amortised cost, with the same animated walk-throughs.', qs: [], soon: true }
@@ -3664,8 +3863,8 @@ const topic = () => TOPICS.find(t => t.id === S.topic);
 
 function view(v) {
   S.view = v; save();
-  ['home', 'sess', 'end', 'dd'].forEach(k => $(k).classList.toggle('on', k === v));
-  $('lead').textContent = v === 'home' ? 'Pick a section, a topic and how many questions. Every answer comes with an animated walk-through.' : v === 'dd' ? 'Drag each item to its place and watch the statements build.' : v === 'sess' ? 'Pick an answer, then watch the numbers move.' : 'Here is how the session went.';
+  ['home', 'sess', 'end', 'dd', 'je'].forEach(k => $(k).classList.toggle('on', k === v));
+  $('lead').textContent = v === 'home' ? 'Pick a section, a topic and how many questions. Every answer comes with an animated walk-through.' : v === 'dd' ? 'Drag each item to its place and watch the statements build.' : v === 'je' ? 'Pick the accounts, type the amounts and check your entry.' : v === 'sess' ? 'Pick an answer, then watch the numbers move.' : 'Here is how the session went.';
   scrollTo({ top: 0, behavior: 'auto' });
 }
 
@@ -3733,7 +3932,7 @@ function renderHome() {
   $('topics').innerHTML = (SEC === 'dd' ? ddTabs() : '') + TOPICS.filter(t => t.sec === SEC && (SEC !== 'dd' || t.ind === DDI)).map(t => `<div class="topic${t.soon ? ' off' : ''}${SEC === 'dd' || SEC.startsWith('t-') ? ' ddwide' : ''}">
     <div class="th"><div class="ic">${svgIcon(t.ic)}</div><h2>${t.name}</h2></div>
     <p>${t.desc}</p>
-    ${t.kind === 'dd' ? ddCard(t) : t.soon ? '<span class="soon">Coming soon</span>' : `<div class="meta">${t.qs.length} sample questions ready</div>
+    ${t.kind === 'dd' ? ddCard(t) : t.kind === 'je' ? jeCard(t) : t.soon ? '<span class="soon">Coming soon</span>' : `<div class="meta">${t.qs.length} sample questions ready</div>
     <div class="counts al"><span>Questions:</span>${[5, 10, 15].map(n => n > t.qs.length ? `<button class="cnt" disabled title="Needs more questions">${n}</button>`
       : needs(n) ? `<button class="cnt locked tall" data-t="${t.id}" data-n="${n}" data-lock="1" aria-label="${n} questions, ${needs(n) === 'pay' ? 'subscribers only' : 'log in to open'}"><span class="pt">${LOCK}${n}</span><span class="pp2">${needs(n) === 'pay' ? 'Paid' : 'Log in'}</span></button>`
       : `<button class="cnt tall" data-t="${t.id}" data-n="${n}"><span class="pt">${n}</span><span class="pp2">${n === 5 ? 'Free' : 'Open'}</span></button>`).join('')}</div>

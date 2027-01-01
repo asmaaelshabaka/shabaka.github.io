@@ -55,6 +55,12 @@ h2{font:700 clamp(22px,2.6vw,28px)/1.2 Roboto,Arial,sans-serif;color:var(--ink);
 .end h2{margin-top:0}
 .end p{margin:0 0 16px;max-width:60ch}
 .small{color:var(--grey);font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.feat{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:14px 16px}
+.feat svg{width:34px;height:34px;display:block;margin-bottom:6px}
+.feat b{display:block;color:var(--ink);font:700 16px Roboto,Arial,sans-serif}
+.feat span{color:var(--grey);font-size:14px}
+.feat .ar{font-size:14px;margin:2px 0 2px}
 .ar{display:block;font-family:Tahoma,'Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Arial,sans-serif;text-align:left;color:var(--ortxt);font-weight:700}
 .arl{font-size:clamp(17px,1.9vw,20px);margin:-12px 0 20px}
 h2+.arl{margin:-8px 0 14px;font-size:17px}
@@ -76,6 +82,17 @@ h2+.arl{margin:-8px 0 14px;font-size:17px}
 <p class="ar arl" dir="rtl" lang="ar">درّب فريق الحسابات عندك على قوائم زي قوائم شركتك</p>
 <p class="lead">Your accountants practise on real companies’ statements from your industry, with new numbers. They drag each item into the income statement, balance sheet and cash flow, and a wrong place tells them why.</p>
 <div class="cta"><a class="btn main" data-ev="aud_demo_company" href="mailto:info@shabakahub.com?subject=Demo%20for%20our%20finance%20team">Request a demo</a></div>
+
+<h2>What makes it interactive</h2>
+<p class="ar arl" dir="rtl" lang="ar">إيه اللي بيخلي التدريب تفاعلي</p>
+<div class="feats">
+<div class="feat"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="7" width="12" height="8" rx="3" fill="#f68027"/><rect x="19" y="19" width="14" height="10" rx="2" fill="none" stroke="#1e3665" stroke-width="2.4" stroke-dasharray="3 2"/><path d="M14 14l8 8" stroke="#1e3665" stroke-width="2.4" stroke-linecap="round"/></svg><b>Drag and drop statements</b><span class="ar" dir="rtl" lang="ar">اسحب البنود لمكانها في القوائم</span><span>Items go into the income statement, balance sheet and cash flow.</span></div>
+<div class="feat"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="19" r="12" fill="none" stroke="#1e3665" stroke-width="2.6"/><path d="M18 12v7l5 3" stroke="#f68027" stroke-width="2.8" stroke-linecap="round" fill="none"/><rect x="15" y="3" width="6" height="3" rx="1" fill="#1e3665"/></svg><b>A timer on every question</b><span class="ar" dir="rtl" lang="ar">تايمر على كل سؤال</span><span>Trainees see how long each answer takes.</span></div>
+<div class="feat"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="11" cy="18" r="8" fill="#2e9d5b"/><path d="M7 18l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="26" cy="18" r="8" fill="#d9483b"/><path d="M23 15l6 6M29 15l-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><b>Right or wrong, at once</b><span class="ar" dir="rtl" lang="ar">صح ولا غلط على طول</span><span>A wrong answer turns red and says why.</span></div>
+<div class="feat"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="6" width="28" height="22" rx="4" fill="none" stroke="#1e3665" stroke-width="2.4"/><rect x="9" y="12" width="10" height="3" rx="1.5" fill="#f68027"/><rect x="9" y="18" width="16" height="3" rx="1.5" fill="#1e3665"/><path d="M27 24l5 5" stroke="#f68027" stroke-width="2.6" stroke-linecap="round"/></svg><b>Animated answers</b><span class="ar" dir="rtl" lang="ar">شرح متحرك للإجابة</span><span>The working builds up step by step after each answer.</span></div>
+<div class="feat"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="5" width="28" height="26" rx="4" fill="none" stroke="#1e3665" stroke-width="2.4"/><path d="M18 5v26M4 13h28" stroke="#1e3665" stroke-width="2"/><text x="11" y="25" font-size="8" font-weight="700" fill="#f68027" text-anchor="middle" font-family="Arial">Dr</text><text x="25" y="25" font-size="8" font-weight="700" fill="#1e3665" text-anchor="middle" font-family="Arial">Cr</text></svg><b>Journal entries</b><span class="ar" dir="rtl" lang="ar">قيود يومية</span><span>Pick the accounts and type the debit and credit.</span></div>
+<div class="feat"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 30V18M14 30V12M22 30V20M30 30V8" stroke="#1e3665" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="8" r="3" fill="#f68027"/></svg><b>A score for each set</b><span class="ar" dir="rtl" lang="ar">نتيجة في آخر كل مجموعة</span><span>See who got it right on the first try.</span></div>
+</div>
 
 <h2>How it works</h2>
 <p class="ar arl" dir="rtl" lang="ar">إزاي بنشتغل</p>
