@@ -28381,7 +28381,7 @@ q=d==null?A.ak(51,B.ck.q()>>>16&255,B.ck.q()>>>8&255,B.ck.q()&255):d
 p=new A.IA(new A.bF(o,t.JF),new A.EC(o,o,n,s,q,o,o,o,o,!0,o,o,B.jS,!1,o,o,o,!0,o,B.HG,B.jW,15,o,o,r,B.AV,B.jG,B.jG,B.bU,7,0,B.A,o,o),new A.bd(new A.aq($.as,t.LR),t.zh),A.b([],t.wi))
 $.aNO().Ar(p)
 return p},
-m5(a,b,c,d,e){if(typeof b==="string"&&b.indexOf("/for-")===0){window.location.href=b;return null}var s=null,r=$.ci().to.a
+m5(a,b,c,d,e){if(typeof b==="string"&&(b.indexOf("/for-")===0||b.indexOf("/finance-lab")===0)){window.location.href=b;return null}var s=null,r=$.ci().to.a
 if(b===r)return s
 if(d!=null)b=A.rt(s,b,d).gmO()
 r=A.aj7(a,s).gL()
@@ -107492,6 +107492,7 @@ l.toString
 l=J.h7(l,new A.akf(),t.N)
 l=A.a_(l,!0,l.$ti.i("am.E"))
 for(var _i=l.length-1;_i>=0;--_i)if(/blender/i.test(l[_i]))l.splice(_i,1)
+l=["/assets/slides/centers.png","/assets/slides/companies.png","/assets/slides/try-free.png"]
 m.st(0,0)
 k=m.cz$
 k===$&&A.a()
@@ -107930,7 +107931,8 @@ A.aki.prototype={
 $2(a,b){this.a.CW.sn(0,a)},
 $S:710}
 A.akh.prototype={
-$1(a){return A.Tw(a,null,B.cb,null,1/0)},
+$1(a){var u=/centers/.test(a)?"/for-training-centers/":/companies/.test(a)?"/for-companies/":"/finance-lab/"
+return A.hL(null,A.Tw(a,null,B.cb,null,1/0),B.a1,!1,null,null,null,null,null,null,null,null,null,null,null,null,null,new A.ab_({d:u}),null,null,null,null,null,null)},
 $S:711}
 A.TH.prototype={
 I(a){var s
