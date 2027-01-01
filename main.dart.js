@@ -107492,7 +107492,7 @@ l.toString
 l=J.h7(l,new A.akf(),t.N)
 l=A.a_(l,!0,l.$ti.i("am.E"))
 for(var _i=l.length-1;_i>=0;--_i)if(/blender/i.test(l[_i]))l.splice(_i,1)
-l=["/assets/slides/centers.jpg","/assets/slides/co-realestate.jpg","/assets/slides/co-trading.jpg","/assets/slides/co-factory.jpg","/assets/slides/co-services.jpg","/assets/slides/try-free.jpg"]
+l=["/assets/slides/centers.jpg?v=3","/assets/slides/co-realestate.jpg?v=3","/assets/slides/co-trading.jpg?v=3","/assets/slides/co-factory.jpg?v=3","/assets/slides/co-services.jpg?v=3","/assets/slides/try-free.jpg?v=3"]
 m.st(0,0)
 k=m.cz$
 k===$&&A.a()
